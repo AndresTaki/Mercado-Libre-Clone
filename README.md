@@ -10,14 +10,19 @@ El objetivo principal del sistema es ofrecer una plataforma robusta, escalable y
 
 El backend del proyecto está construido utilizando **Arquitectura Hexagonal** (también conocida como Arquitectura de Puertos y Adaptadores o Clean Architecture). 
 
+![Arquitectura Hexagonal](docs/img/arquitectura.png)
+
+
+
+
 Esta decisión arquitectónica se tomó para lograr los siguientes objetivos:
 - **Desacoplamiento:** El núcleo del negocio (dominio) no depende de ningún framework, base de datos o interfaz de usuario.
 - **Testabilidad:** Al tener las reglas de negocio aisladas, es mucho más sencillo realizar pruebas unitarias utilizando *mocks* para las dependencias externas.
 - **Mantenibilidad y Escalabilidad:** Permite cambiar componentes de infraestructura (ej. cambiar de PostgreSQL a MongoDB) sin alterar la lógica de negocio.
 
 ### Estructura de Capas (Backend)
-1. **Domain (`domain`):** Contiene los modelos de negocio puros y las interfaces de los puertos (`input` y `output`). No tiene dependencias externas.
-2. **Application (`application`):** Contiene los casos de uso (servicios) que implementan los puertos de entrada. Orquesta el flujo de datos utilizando los modelos de dominio.
+1. **Domain (`domain`):** Contiene los modelos de negocio puros y las interfaces de los puertos (`input` para casos de uso y `output` para persistencia/externos). No tiene dependencias externas a frameworks.
+2. **Application (`application`):** Contiene los casos de uso (servicios) que implementan los puertos de entrada. Orquesta el flujo de datos utilizando los modelos de dominio (ej. `ProductService` implementando `ProductUseCase`).
 3. **Infrastructure (`infrastructure`):** Contiene los adaptadores que implementan los puertos de salida (ej. repositorios de base de datos) y exponen la aplicación hacia afuera (ej. controladores REST). Aquí es donde interactúan los frameworks como Spring Boot, Spring Data JPA, JWT, etc.
 
 ---
@@ -71,7 +76,7 @@ Esta decisión arquitectónica se tomó para lograr los siguientes objetivos:
    ```
 2. Ejecuta la aplicación usando Maven:
    ```bash
-   mvn spring-boot:run
+   mvn clean spring-boot:run
    ```
 3. Una vez iniciado, puedes acceder a la documentación de la API (Swagger UI) típicamente en: `http://localhost:8080/swagger-ui.html`.
 
@@ -88,6 +93,15 @@ Dado que el frontend está construido con archivos HTML planos:
    python -m http.server 3000
    ```
 2. Abre tu navegador y dirígete a `http://localhost:3000` para navegar por las pantallas (ej. `index.html`, `login.html`, `dashboard.html`).
+
+---
+
+## 🛠️ Revisiones Recientes y Correcciones
+
+Tras examinar la base de código, se ha constatado que el programa tiene una estructura muy limpia, correcta y que sigue fielmente los principios de la Arquitectura Hexagonal. 
+
+**Correcciones aplicadas:**
+* **CORS Redundante:** Se detectó que existían dos configuraciones de CORS (una en `SecurityConfig` y otra en `CorsConfig`). Esto podía generar conflictos en los filtros de Spring Security al momento de evaluar los pre-flights (`OPTIONS`). Se ha corregido vaciando la clase `CorsConfig.java` para que la gestión de CORS recaiga centralmente en `SecurityConfig.java`.
 
 ---
 
