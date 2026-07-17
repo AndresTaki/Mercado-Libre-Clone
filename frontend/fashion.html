@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Libre - Moda</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <header class="nav-header">
+        <div class="nav-container">
+            <div class="nav-top">
+                <a href="index.html" class="nav-brand" style="display: flex; align-items: center; text-decoration: none; gap: 8px;">
+                    <div style="background: white; width: 45px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span style="font-weight: 800; font-size: 20px; color: #333; letter-spacing: -1px; line-height: 1.1; margin-top:2px;">
+                        mercado<br>libre
+                    </span>
+                </a>
+                <div class="nav-search">
+                    <input type="text" placeholder="Buscar productos, marcas y más...">
+                    <button><i class="ph ph-magnifying-glass" style="font-size: 1.2rem; color: #666;"></i></button>
+                </div>
+                <div class="promo-banner">
+                    <span style="color: #d1005a; font-weight: 800; font-style: italic; font-size: 18px;">meli+</span>
+                    <span style="color: #333; margin-left: 5px;">DESDE <strong>$9.900</strong>/MES</span>
+                    <span style="background: white; border-radius: 20px; padding: 5px 15px; font-weight: 700; margin-left: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 5px; color: #333;">
+                        <i class="ph-fill ph-truck" style="color: var(--meli-green); font-size: 18px;"></i> ENVÍOS GRATIS EN TUS COMPRAS
+                    </span>
+                </div>
+            </div>
+            <div class="nav-bottom">
+                <div class="nav-location">
+                    <i class="ph ph-map-pin" style="font-size: 24px;"></i>
+                    <div>
+                        <span class="small">Ingresa tu</span>
+                        <span class="city">ubicación</span>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <div class="dropdown-container">
+                        <a href="#">Categorías <i class="ph ph-caret-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="#">Vehículos</a>
+                            <a href="supermarket.html">Supermercado</a>
+                            <a href="#">Tecnología <i class="ph ph-caret-right" style="float: right;"></i></a>
+                            <a href="#">Farmacia</a>
+                            <a href="#">Electrodomésticos</a>
+                            <a href="#">Hogar y Muebles</a>
+                            <a href="#">Deportes y Fitness</a>
+                            <a href="#">Belleza y Cuidado Personal</a>
+                            <a href="#">Accesorios para Vehículos</a>
+                            <a href="#">Herramientas</a>
+                            <a href="#">Construcción</a>
+                            <a href="#">Mascotas</a>
+                            <a href="#">Inmuebles</a>
+                            <a href="#">Internacional</a>
+                            <a href="fashion.html">Moda</a>
+                            <a href="#">Juegos y Juguetes</a>
+                            <a href="#">Bebés</a>
+                            <a href="#">Productos Sustentables</a>
+                            <a href="#">Más vendidos</a>
+                            <a href="#">Salud y Equipamiento Médico</a>
+                            <a href="#">Industrias y Oficinas</a>
+                            <a href="#">Servicios</a>
+                        </div>
+                    </div>
+                    <a href="offers.html">Ofertas</a>
+                    <a href="coupons.html">Cupones</a>
+                    <a href="supermarket.html">Supermercado</a>
+                    <a href="fashion.html" style="font-weight:600;">Moda</a>
+                    <a href="#">Vender</a>
+                    <a href="help.html">Ayuda / PQR</a>
+                </div>
+                <div class="nav-user-links" id="auth-links">
+                    <a href="register.html">Crea tu cuenta</a>
+                    <a href="login.html">Ingresa</a>
+                    <a href="#">Mis compras</a>
+                    <a href="#"><i class="ph ph-shopping-cart" style="font-size: 1.2rem;"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="fashion-hero" style="position:relative; overflow:hidden; padding: 0;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 400px;">
+            <div style="flex:1; padding-left: 50px; text-align:left;">
+                <h3 style="font-size:18px; color:#5c4e3f; font-weight:600; text-transform:uppercase; margin:0 0 10px 0;">TU ESTILO EMPIEZA AQUÍ</h3>
+                <h1 style="font-size:64px; color:#5c4e3f; font-weight:800; margin:0 0 30px 0; letter-spacing:-2px;">MODA</h1>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:15px; max-width: 400px;">
+                    <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://http2.mlstatic.com/storage/logos-api-admin/0f04e8d0-e1e3-11ec-a9a3-5baabfeabfbf-m.svg" style="height:20px;"></div>
+                    <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://http2.mlstatic.com/storage/logos-api-admin/7dc8bfa0-e832-11ec-b08e-57ebbd1bba2f-m.svg" style="height:20px;"></div>
+                    <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://http2.mlstatic.com/storage/logos-api-admin/b9beebf0-4fc7-11ee-8eec-b530263f35c5-m.svg" style="height:20px;"></div>
+                    <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://http2.mlstatic.com/storage/logos-api-admin/b736b410-6701-11ee-aba7-cdeef4363573-m.svg" style="height:20px;"></div>
+                    <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://http2.mlstatic.com/storage/logos-api-admin/70e24da0-9989-11eb-9ad5-efdb68db6515-m.svg" style="height:20px;"></div>
+                    <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://http2.mlstatic.com/storage/logos-api-admin/7ca5dcf0-15bd-11eb-b31c-b72e12a472ec-m.svg" style="height:20px;"></div>
+                </div>
+            </div>
+            <div style="flex:1; height:100%; position:relative;">
+                <img src="https://http2.mlstatic.com/D_NQ_821733-MLA74424368482_022024-OO.webp" style="position:absolute; bottom:0; right:0; height:100%; object-fit:contain;">
+            </div>
+        </div>
+    </div>
+
+    <div class="fashion-gender-cards">
+        <div class="gender-card mujer">
+            <div class="gender-badge">Mujer</div>
+            <img src="https://http2.mlstatic.com/D_NQ_882046-MLA74424424074_022024-OO.webp" alt="Moda Mujer">
+        </div>
+        <div class="gender-card hombre">
+            <div class="gender-badge">Hombre</div>
+            <img src="https://http2.mlstatic.com/D_NQ_938634-MLA74070220681_012024-OO.webp" alt="Moda Hombre" style="right: 50px;">
+        </div>
+    </div>
+
+    <div class="fashion-categories">
+        <div class="fashion-cat">
+            <img src="https://http2.mlstatic.com/D_NQ_783151-MLA71391629871_092023-OO.webp" alt="Tenis">
+            <span>TENIS</span>
+        </div>
+        <div class="fashion-cat">
+            <img src="https://http2.mlstatic.com/D_NQ_960572-MLA71391629855_092023-OO.webp" alt="Básicos">
+            <span>BÁSICOS</span>
+        </div>
+        <div class="fashion-cat">
+            <img src="https://http2.mlstatic.com/D_NQ_678203-MLA71391629863_092023-OO.webp" alt="Accesorios">
+            <span>ACCESORIOS</span>
+        </div>
+        <div class="fashion-cat">
+            <img src="https://http2.mlstatic.com/D_NQ_954932-MLA71391629879_092023-OO.webp" alt="Ropa Infantil">
+            <span>ROPA INFANTIL</span>
+        </div>
+    </div>
+
+    <div style="max-width: 1200px; margin: 40px auto;">
+        <h2 style="font-size: 24px; color: #333; margin-bottom: 20px;">Tendencias y novedades en Moda</h2>
+        <div class="product-grid" id="product-list"></div>
+    </div>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/dashboard.js"></script>
+</body>
+</html>

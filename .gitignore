@@ -1,0 +1,25 @@
+# Backend
+/backend/target/
+/backend/classes/
+/backend/*.jar
+/backend/*.war
+/backend/.mvn/
+/backend/mvnw
+/backend/mvnw.cmd
+/backend/.idea/
+/backend/*.iml
+/backend/.settings/
+/backend/.project
+/backend/.classpath
+
+# Node/Frontend (if later needed)
+node_modules/
+dist/
+
+# OS/IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Env
+.env
