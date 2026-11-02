@@ -1,0 +1,21 @@
+{
+  "name": "mercado-libre-clone",
+  "version": "2.0.0",
+  "description": "Mercado Libre Clone con Catálogo Completo y Conexión a la API de Ventas de Mercado Libre",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test:links": "node frontend/scripts/find_missing.js",
+    "test:catalog": "node -e \"const { meliApi } = require('./frontend/js/meli-api.js'); meliApi.search({ limit: 5 }).then(r => console.log('Products:', r.results.length));\""
+  },
+  "keywords": [
+    "mercadolibre",
+    "mercadolibre-clone",
+    "mercadolibre-api",
+    "e-commerce",
+    "sales-catalog"
+  ],
+  "author": "Mercado Libre Clone Team",
+  "license": "MIT"
+}

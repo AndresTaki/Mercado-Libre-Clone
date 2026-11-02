@@ -439,6 +439,62 @@
             cursor: pointer;
         }
 
+        /* Technical Specs Table & Box Contents */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .specs-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .specs-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .specs-table td.spec-key {
+            font-weight: 600;
+            color: #475569;
+            width: 32%;
+            background-color: #f1f5f9;
+        }
+
+        .specs-table td.spec-val {
+            color: #1e293b;
+        }
+
+        .box-contents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .box-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .box-item i {
+            color: #00a650;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
         @media (max-width: 960px) {
             .product-sheet {
                 grid-template-columns: 1fr;
@@ -659,6 +715,24 @@
 
         </div>
 
+        <!-- Technical Specifications Card -->
+        <div class="product-lower-card" id="specsCard">
+            <h2>Características técnicas del producto</h2>
+            <div id="technicalSpecsWrapper">
+                <table class="specs-table" id="technicalSpecsTable">
+                    <!-- Populated dynamically via JS -->
+                </table>
+            </div>
+        </div>
+
+        <!-- Box Contents Card -->
+        <div class="product-lower-card" id="boxCard">
+            <h2>Contenido de la caja</h2>
+            <div class="box-contents-grid" id="boxContentsGrid">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
         <!-- Description Card -->
         <div class="product-lower-card">
             <h2>Descripción detallada</h2>
@@ -676,10 +750,7 @@
                 <button onclick="submitQuestion()">Preguntar</button>
             </div>
             <div id="qaList" style="margin-top: 24px; display: flex; flex-direction: column; gap: 14px;">
-                <div style="background: #f8fafc; padding: 14px 18px; border-radius: 6px; font-size: 14px;">
-                    <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">¿El producto viene sellado en caja original?</div>
-                    <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ¡Hola! Sí, producto 100% nuevo y sellado de fábrica con garantía nacional. Esperamos tu compra.</div>
-                </div>
+                <!-- Populated dynamically via JS -->
             </div>
         </div>
 
@@ -695,7 +766,9 @@
         <a href="../checkout/cart.html" class="ml-toast-btn">Ver carrito</a>
     </div>
 
-    <!-- Scripts -->
+    <!-- Scripts (Catalog & Mercado Libre Official API) -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
     <script src="../../js/cart.js"></script>
     <script>
@@ -793,7 +866,7 @@
             }
 
             const urlParams = new URLSearchParams(window.location.search);
-            const productId = urlParams.get('id') || 'ml-1';
+            const productId = urlParams.get('id') || 'prod-01';
 
             if (window.salesApi) {
                 currentProduct = await window.salesApi.getProductById(productId);
@@ -801,7 +874,7 @@
 
             // Fallback product if null
             if (!currentProduct) {
-                currentProduct = window.salesApi ? window.salesApi.fallbackProducts[0] : {
+                currentProduct = (window.MELI_CATALOG && window.MELI_CATALOG[0]) || {
                     id: productId,
                     title: 'Producto Seleccionado Mercado Libre',
                     price: 600219,
@@ -813,7 +886,10 @@
                     sold: 840,
                     description: 'Producto oficial con garantía nacional e inventario en bodega FULL.',
                     stock: 25,
-                    brand: 'Marca Oficial'
+                    brand: 'Marca Oficial',
+                    specs: { 'Marca': 'Oficial', 'Condición': 'Nuevo', 'Garantía': '12 meses' },
+                    boxContents: ['Producto sellado', 'Manual de usuario y garantía'],
+                    seller: { name: 'Tienda Oficial Mercado Libre', badge: 'MercadoLíder Platinum' }
                 };
             }
 
@@ -824,8 +900,12 @@
             document.getElementById('mainImage').src = currentProduct.image;
             document.getElementById('soldCount').textContent = currentProduct.sold || 840;
             document.getElementById('ratingScore').textContent = currentProduct.rating || '4.8';
+            document.getElementById('reviewsCount').textContent = `(${currentProduct.reviewsCount || 340} opiniones de compradores)`;
             document.getElementById('stockQuantity').textContent = `(${currentProduct.stock || 25} disponibles)`;
-            document.getElementById('sellerName').textContent = currentProduct.brand ? `Tienda Oficial ${currentProduct.brand}` : 'Tienda Oficial Verificada';
+            
+            // Seller info
+            const sellerObj = currentProduct.seller || {};
+            document.getElementById('sellerName').textContent = sellerObj.name || (currentProduct.brand ? `Tienda Oficial ${currentProduct.brand}` : 'Tienda Oficial Verificada');
 
             // Prices
             const formattedPrice = window.salesApi ? window.salesApi.formatCurrency(currentProduct.price) : `$ ${currentProduct.price}`;
@@ -853,6 +933,92 @@
             // Description
             document.getElementById('productFullDescription').textContent = currentProduct.description || 'Garantía extendida oficial. Envío en menos de 24 horas a ciudades principales de Colombia con empaque reforzado anti-golpes.';
 
+            // Highlighted bullets
+            const specsListEl = document.getElementById('specsList');
+            if (specsListEl) {
+                specsListEl.innerHTML = '';
+                const specEntries = Object.entries(currentProduct.specs || {});
+                if (specEntries.length > 0) {
+                    specEntries.slice(0, 4).forEach(([k, v]) => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<i class="ph-bold ph-check"></i> <strong>${k}:</strong> ${v}`;
+                        specsListEl.appendChild(li);
+                    });
+                } else {
+                    specsListEl.innerHTML = `
+                        <li><i class="ph-bold ph-check"></i> Garantía oficial nacional de 12 meses.</li>
+                        <li><i class="ph-bold ph-check"></i> Envío asegurado con embalaje certificado Mercado Envíos.</li>
+                        <li><i class="ph-bold ph-check"></i> Stock físico disponible para entrega inmediata.</li>
+                        <li><i class="ph-bold ph-check"></i> Producto 100% original con factura legal colombiana.</li>
+                    `;
+                }
+            }
+
+            // Dynamic Technical Specifications Table
+            const specsTable = document.getElementById('technicalSpecsTable');
+            if (specsTable) {
+                specsTable.innerHTML = '';
+                const specsData = currentProduct.specs || {};
+                const entries = Object.entries(specsData);
+                if (entries.length > 0) {
+                    entries.forEach(([key, val]) => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td class="spec-key">${key}</td>
+                            <td class="spec-val">${val}</td>
+                        `;
+                        specsTable.appendChild(row);
+                    });
+                } else {
+                    document.getElementById('specsCard').style.display = 'none';
+                }
+            }
+
+            // Dynamic Box Contents Grid
+            const boxGrid = document.getElementById('boxContentsGrid');
+            if (boxGrid) {
+                boxGrid.innerHTML = '';
+                const contents = currentProduct.boxContents || [];
+                if (contents.length > 0) {
+                    contents.forEach(item => {
+                        const el = document.createElement('div');
+                        el.className = 'box-item';
+                        el.innerHTML = `<i class="ph-bold ph-check-circle"></i><span>${item}</span>`;
+                        boxGrid.appendChild(el);
+                    });
+                } else {
+                    document.getElementById('boxCard').style.display = 'none';
+                }
+            }
+
+            // Dynamic Questions and Answers
+            const qaList = document.getElementById('qaList');
+            if (qaList) {
+                qaList.innerHTML = '';
+                const qaItems = currentProduct.qa || [];
+                if (qaItems.length > 0) {
+                    qaItems.forEach(item => {
+                        const qDiv = document.createElement('div');
+                        qDiv.style.background = '#f8fafc';
+                        qDiv.style.padding = '14px 18px';
+                        qDiv.style.borderRadius = '6px';
+                        qDiv.style.fontSize = '14px';
+                        qDiv.innerHTML = `
+                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 6px;">${item.q}</div>
+                            <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ${item.a}</div>
+                        `;
+                        qaList.appendChild(qDiv);
+                    });
+                } else {
+                    qaList.innerHTML = `
+                        <div style="background: #f8fafc; padding: 14px 18px; border-radius: 6px; font-size: 14px;">
+                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">¿El producto viene sellado en caja original?</div>
+                            <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ¡Hola! Sí, producto 100% nuevo y sellado de fábrica con garantía nacional. Esperamos tu compra.</div>
+                        </div>
+                    `;
+                }
+            }
+
             // Thumbnails
             const thumbsContainer = document.getElementById('galleryThumbs');
             const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [currentProduct.image];
@@ -862,7 +1028,8 @@
                 const btn = document.createElement('button');
                 btn.className = `thumb-btn ${idx === 0 ? 'active' : ''}`;
                 btn.onclick = () => switchMainImage(imgUrl, btn);
-                btn.innerHTML = `<img src="${imgUrl}" alt="Thumbnail ${idx + 1}">`;
+                btn.onmouseenter = () => switchMainImage(imgUrl, btn);
+                btn.innerHTML = `<img src="${imgUrl}" alt="Thumbnail ${idx + 1}" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80'">`;
                 thumbsContainer.appendChild(btn);
             });
         });
