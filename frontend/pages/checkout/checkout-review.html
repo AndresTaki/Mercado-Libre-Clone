@@ -53,7 +53,7 @@
                     
                     <div style="margin-bottom: 30px;">
                         <div style="font-weight: 600; color: #333; margin-bottom: 5px;">Detalle de entrega</div>
-                        <div style="color: #666; font-size: 14px;">Llega entre mañana y el lunes a Carrera 7 # 100 - 20, Bogotá D.C.</div>
+                        <div style="color: #666; font-size: 14px;" id="shipping-address-text">Llega entre mañana y el lunes a Carrera 7 # 100 - 20, Bogotá D.C.</div>
                     </div>
                     
                     <div style="margin-bottom: 30px;">
@@ -96,36 +96,60 @@
         </div>
     </main>
 
+    <script src="../../js/api.js"></script>
     <script src="../../js/cart.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const addrEl = document.getElementById('shipping-address-text');
+                if (addrEl) addrEl.textContent = `Llega mañana a tu dirección en ${savedLoc}`;
+            }
+
             const cart = getCart();
             const container = document.getElementById('review-items-container');
             
-            cart.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'review-item';
-                div.innerHTML = `
-                    <img src="${item.image}" alt="${item.title}">
-                    <div>
-                        <div style="font-size: 14px; color: #333; margin-bottom: 5px;">${item.title}</div>
-                        <div style="font-size: 13px; color: #999;">Cantidad: ${item.quantity}</div>
-                    </div>
-                    <div style="margin-left: auto; font-weight: 600; color: #333;">
-                        ${formatCurrency(item.price * item.quantity)}
-                    </div>
-                `;
-                container.appendChild(div);
-            });
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No hay productos en el carrito para procesar.</p>';
+            } else {
+                cart.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'review-item';
+                    div.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}">
+                        <div>
+                            <div style="font-size: 14px; color: #333; margin-bottom: 5px;">${item.title}</div>
+                            <div style="font-size: 13px; color: #999;">Cantidad: ${item.quantity}</div>
+                        </div>
+                        <div style="margin-left: auto; font-weight: 600; color: #333;">
+                            ${formatCurrency(item.price * item.quantity)}
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
             
             document.getElementById('review-subtotal').textContent = formatCurrency(getCartTotal());
             document.getElementById('review-total').textContent = formatCurrency(getCartTotal());
         });
         
         function confirmarCompra() {
+            const cart = getCart();
+            const total = getCartTotal();
+            let orderId = '';
+            
+            if (window.salesApi && cart.length > 0) {
+                const order = window.salesApi.createOrder({
+                    items: cart,
+                    total: total,
+                    address: localStorage.getItem('meli_saved_location') || 'Bogotá D.C., Colombia'
+                });
+                if (order && order.id) orderId = order.id;
+            }
+            
             // Empty the cart on success
             clearCart();
-            window.location.href = 'checkout-success.html';
+            window.location.href = orderId ? `checkout-success.html?orderId=${orderId}` : 'checkout-success.html';
         }
     </script>
 </body>

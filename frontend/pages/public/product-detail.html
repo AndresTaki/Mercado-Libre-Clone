@@ -3,57 +3,869 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - PRODUCT-DETAIL</title>
+    <title>Mercado Libre - Detalle de Producto</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body { 
+            background-color: #ededed; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .product-page-container {
+            max-width: 1240px;
+            margin: 20px auto 60px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .product-breadcrumbs {
+            font-size: 13px;
+            color: #737373;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .product-breadcrumbs a {
+            color: #3483fa;
+            text-decoration: none;
+        }
+
+        .product-breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Product Card */
+        .product-sheet {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 80px 1fr 340px;
+            gap: 24px;
+            padding: 28px;
+            box-sizing: border-box;
+        }
+
+        /* Column 1: Thumbnails */
+        .gallery-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .thumb-btn {
+            width: 70px;
+            height: 70px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 4px;
+            background: white;
+            cursor: pointer;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .thumb-btn.active, .thumb-btn:hover {
+            border-color: #3483fa;
+            box-shadow: 0 0 0 1px #3483fa;
+        }
+
+        .thumb-btn img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Column 2: Main Image and Details */
+        .product-main-showcase {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-image-viewport {
+            width: 100%;
+            height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .main-image-viewport img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image-viewport:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Middle Specs and Description Area */
+        .product-info-column {
+            padding: 0 10px;
+        }
+
+        .product-condition {
+            font-size: 13px;
+            color: #737373;
+            margin-bottom: 6px;
+        }
+
+        .product-main-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+            margin: 0 0 10px 0;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+        }
+
+        .rating-stars {
+            color: #3483fa;
+            font-size: 15px;
+        }
+
+        .price-section {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+
+        .price-old-striked {
+            font-size: 14px;
+            color: #94a3b8;
+            text-decoration: line-through;
+            margin-bottom: 4px;
+        }
+
+        .price-current-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .price-current-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+
+        .price-discount-pill {
+            background: #00a650;
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .installments-text {
+            color: #00a650;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .product-highlight-specs {
+            margin: 24px 0;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+        }
+
+        .product-highlight-specs h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: #1a1a1a;
+        }
+
+        .specs-bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .specs-bullet-list li {
+            font-size: 13.5px;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .specs-bullet-list li i {
+            color: #3483fa;
+            font-size: 16px;
+        }
+
+        /* Column 3: Buy Box (Caja de compra) */
+        .buy-box-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 22px;
+            background: white;
+            box-sizing: border-box;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .buy-shipping-badge {
+            color: #00a650;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .buy-shipping-sub {
+            color: #64748b;
+            font-size: 12.5px;
+            margin-bottom: 16px;
+        }
+
+        .buy-return-badge {
+            color: #00a650;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stock-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 18px 0 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .quantity-select-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .quantity-selector {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            background: white;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-buy-now {
+            width: 100%;
+            background: #3483fa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        .btn-buy-now:hover {
+            background: #2968c8;
+        }
+
+        .btn-add-detail-cart {
+            width: 100%;
+            background: rgba(52, 131, 250, 0.12);
+            color: #3483fa;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-sizing: border-box;
+        }
+
+        .btn-add-detail-cart:hover {
+            background: rgba(52, 131, 250, 0.22);
+        }
+
+        /* Seller box inside Buy Box */
+        .seller-summary-box {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .seller-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .seller-badge-platinium {
+            color: #00a650;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .trust-perks-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .trust-perk-item {
+            font-size: 12.5px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .trust-perk-item i {
+            color: #3483fa;
+            font-size: 16px;
+        }
+
+        /* Description & QA Section */
+        .product-lower-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-top: 24px;
+            padding: 32px;
+            box-sizing: border-box;
+        }
+
+        .product-lower-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 0 16px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-desc-body {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #4b5563;
+            white-space: pre-line;
+            max-width: 800px;
+        }
+
+        .qa-input-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            max-width: 750px;
+        }
+
+        .qa-input-row input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .qa-input-row button {
+            background: #3483fa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 960px) {
+            .product-sheet {
+                grid-template-columns: 1fr;
+            }
+            .gallery-thumbs {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            .buy-box-card {
+                position: static;
+            }
+        }
     </style>
 </head>
 <body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+
+    <!-- Unified Mercado Libre Navbar -->
+    <header class="ml-header">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-icon">
+                        <i class="ph-fill ph-handshake"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="./search.html" method="GET" class="ml-search-form">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        class="ml-search-input"
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="./history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="./help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../categories/supermarket.html" class="ml-nav-link">Supermercado</a>
+                    <a href="../categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>PRODUCT-DETAIL</h1>
+    <!-- Product Detail Container -->
+    <main class="product-page-container">
+        
+        <!-- Breadcrumbs -->
+        <div class="product-breadcrumbs" id="productBreadcrumbs">
+            <a href="../../index.html">Inicio</a>
+            <span>></span>
+            <a href="./search.html" id="breadcrumbCategory">Catálogo</a>
+            <span>></span>
+            <span id="breadcrumbTitle" style="color: #333; font-weight: 600;">Cargando producto...</span>
         </div>
-    </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: product-detail.html</h2>
+        <!-- Upper Product Card -->
+        <div class="product-sheet">
+            
+            <!-- Column 1: Thumbnails -->
+            <div class="gallery-thumbs" id="galleryThumbs">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Column 2: Main Image and Center Details -->
+            <div class="product-main-showcase">
+                <div class="main-image-viewport">
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&q=80" alt="Producto">
+                </div>
+
+                <div class="product-info-column">
+                    <div class="product-condition" id="productCondition">
+                        Nuevo | +<span id="soldCount">840</span> vendidos
+                    </div>
+                    <h1 class="product-main-title" id="productTitle">
+                        Cargando información del producto...
+                    </h1>
+                    
+                    <div class="rating-row">
+                        <div class="rating-stars" id="ratingStars">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star-half"></i>
+                        </div>
+                        <span style="color: #3483fa; font-weight: 700;" id="ratingScore">4.8</span>
+                        <span style="color: #64748b;" id="reviewsCount">(340 opiniones de compradores)</span>
+                    </div>
+
+                    <!-- Price Card -->
+                    <div class="price-section">
+                        <div class="price-old-striked" id="oldPriceText">$ 920.000</div>
+                        <div class="price-current-row">
+                            <span class="price-current-value" id="currentPriceText">$ 600.219</span>
+                            <span class="price-discount-pill" id="discountPill">34% OFF</span>
+                        </div>
+                        <div class="installments-text" id="installmentsText">
+                            en 12 cuotas de $ 50.018 con 0% de interés
+                        </div>
+                        <div style="font-size: 13px; color: #3483fa; margin-top: 8px; cursor: pointer;">
+                            <i class="ph ph-credit-card"></i> Ver los medios de pago disponibles
+                        </div>
+                    </div>
+
+                    <!-- Key Specifications -->
+                    <div class="product-highlight-specs">
+                        <h3>Lo que tienes que saber de este producto</h3>
+                        <ul class="specs-bullet-list" id="specsList">
+                            <li><i class="ph-bold ph-check"></i> Garantía oficial nacional de 12 meses.</li>
+                            <li><i class="ph-bold ph-check"></i> Envío con seguro y embalaje certificado Mercado Envíos.</li>
+                            <li><i class="ph-bold ph-check"></i> Stock físico disponible para entrega inmediata.</li>
+                            <li><i class="ph-bold ph-check"></i> Producto 100% original con factura legal colombiana.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3: Buy Box -->
+            <div class="buy-box-card">
+                <div class="buy-shipping-badge">
+                    <i class="ph-fill ph-truck"></i> Envío gratis a todo el país
+                </div>
+                <div class="buy-shipping-sub" id="shippingArrivalText">
+                    Llega gratis mañana comprando antes de las 3:00 PM. Beneficio <span style="font-weight: 800; font-style: italic; color: #00a650;"><i class="ph-fill ph-lightning"></i> FULL</span>
+                </div>
+
+                <div class="buy-return-badge">
+                    <i class="ph-bold ph-arrow-u-up-left"></i> Devolución gratis
+                </div>
+                <div class="buy-shipping-sub">
+                    Tienes 30 días desde que lo recibes para devolverlo gratis si no es lo que esperabas.
+                </div>
+
+                <div class="stock-badge-row">
+                    <span style="color: #00a650;"><i class="ph-fill ph-check-circle"></i> Stock disponible</span>
+                    <span style="color: #64748b; font-size: 12px; font-weight: normal;" id="stockQuantity">(25 disponibles)</span>
+                </div>
+
+                <div class="quantity-select-row">
+                    <label for="quantitySelect">Cantidad:</label>
+                    <select id="quantitySelect" class="quantity-selector">
+                        <option value="1">1 unidad</option>
+                        <option value="2">2 unidades</option>
+                        <option value="3">3 unidades</option>
+                        <option value="4">4 unidades</option>
+                        <option value="5">5 unidades</option>
+                    </select>
+                </div>
+
+                <button class="btn-buy-now" onclick="handleBuyNow()">
+                    Comprar ahora
+                </button>
+                <button class="btn-add-detail-cart" onclick="handleAddToCart()">
+                    <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al carrito
+                </button>
+
+                <!-- Seller Info -->
+                <div class="seller-summary-box">
+                    <div class="seller-title-row">
+                        <i class="ph-fill ph-medal" style="color: #00a650; font-size: 16px;"></i>
+                        <span id="sellerName">Tienda Oficial Mercado Libre</span>
+                    </div>
+                    <div class="seller-badge-platinium">MercadoLíder Platinum</div>
+                    <ul class="trust-perks-list">
+                        <li class="trust-perk-item">
+                            <i class="ph-bold ph-shield-check"></i>
+                            <span><strong>Compra Protegida:</strong> Recibe el producto que esperabas o te devolvemos tu dinero.</span>
+                        </li>
+                        <li class="trust-perk-item">
+                            <i class="ph-bold ph-sparkle"></i>
+                            <span><strong>Garantía:</strong> 1 año directo con el fabricante.</span>
+                        </li>
+                        <li class="trust-perk-item">
+                            <i class="ph-bold ph-medal"></i>
+                            <span><strong>Puntos Meli+:</strong> Suma puntos con esta compra.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
         </div>
+
+        <!-- Description Card -->
+        <div class="product-lower-card">
+            <h2>Descripción detallada</h2>
+            <div class="product-desc-body" id="productFullDescription">
+                Cargando descripción completa...
+            </div>
+        </div>
+
+        <!-- Questions Card -->
+        <div class="product-lower-card">
+            <h2>Preguntas y respuestas</h2>
+            <p style="color: #64748b; font-size: 14px; margin: 0 0 16px 0;">¿Tienes dudas sobre las especificaciones o compatibilidad? Pregúntale al vendedor.</p>
+            <div class="qa-input-row">
+                <input type="text" id="questionInput" placeholder="Escribe tu pregunta aquí..." onkeydown="if(event.key === 'Enter') submitQuestion()">
+                <button onclick="submitQuestion()">Preguntar</button>
+            </div>
+            <div id="qaList" style="margin-top: 24px; display: flex; flex-direction: column; gap: 14px;">
+                <div style="background: #f8fafc; padding: 14px 18px; border-radius: 6px; font-size: 14px;">
+                    <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">¿El producto viene sellado en caja original?</div>
+                    <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ¡Hola! Sí, producto 100% nuevo y sellado de fábrica con garantía nacional. Esperamos tu compra.</div>
+                </div>
+            </div>
+        </div>
+
     </main>
 
+    <!-- Floating Toast Notification -->
+    <div class="ml-toast" id="modernToast" role="alert" aria-live="polite">
+        <i class="ph-fill ph-check-circle" style="color: #00A650; font-size: 22px;"></i>
+        <div style="display: flex; flex-direction: column;">
+            <span style="font-weight: 700; font-size: 13px;" id="toastTitle">¡Producto agregado al carrito!</span>
+            <span style="font-size: 11.5px; color: #A0AEC0;">Listo para proceder con tu compra</span>
+        </div>
+        <a href="../checkout/cart.html" class="ml-toast-btn">Ver carrito</a>
+    </div>
+
+    <!-- Scripts -->
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        let currentProduct = null;
+
+        // Toast
+        let toastTimeout;
+        window.showModernToast = function(title) {
+            const toast = document.getElementById('modernToast');
+            const titleEl = document.getElementById('toastTitle');
+            if (!toast) return;
+
+            if (titleEl && title) {
+                titleEl.textContent = `¡${title.substring(0, 32)}... agregado!`;
+            }
+
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3500);
+
+            const counter = document.getElementById('cartCounter');
+            if (counter) {
+                counter.style.transform = 'scale(1.3)';
+                setTimeout(() => { counter.style.transform = 'scale(1)'; }, 250);
+            }
+        };
+
+        // Switch main image from thumbnails
+        function switchMainImage(url, thumbBtn) {
+            const mainImg = document.getElementById('mainImage');
+            if (mainImg && url) {
+                mainImg.src = url;
+            }
+            document.querySelectorAll('.thumb-btn').forEach(btn => btn.classList.remove('active'));
+            if (thumbBtn) thumbBtn.classList.add('active');
+        }
+
+        // Add to cart action
+        function handleAddToCart() {
+            if (!currentProduct) return;
+            const qty = parseInt(document.getElementById('quantitySelect')?.value || '1', 10);
+            addToCart({
+                id: currentProduct.id,
+                title: currentProduct.title,
+                price: currentProduct.price,
+                image: currentProduct.image,
+                quantity: qty
+            });
+            showModernToast(currentProduct.title);
+        }
+
+        // Buy now action (Adds to cart & goes to checkout review)
+        function handleBuyNow() {
+            if (!currentProduct) return;
+            const qty = parseInt(document.getElementById('quantitySelect')?.value || '1', 10);
+            addToCart({
+                id: currentProduct.id,
+                title: currentProduct.title,
+                price: currentProduct.price,
+                image: currentProduct.image,
+                quantity: qty
+            });
+            window.location.href = '../checkout/checkout-review.html';
+        }
+
+        // Submit user question
+        function submitQuestion() {
+            const input = document.getElementById('questionInput');
+            if (!input || !input.value.trim()) return;
+            
+            const questionText = input.value.trim();
+            const list = document.getElementById('qaList');
+            if (list) {
+                const item = document.createElement('div');
+                item.style.background = '#f8fafc';
+                item.style.padding = '14px 18px';
+                item.style.borderRadius = '6px';
+                item.style.fontSize = '14px';
+                item.innerHTML = `
+                    <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">${questionText}</div>
+                    <div style="color: #00a650; font-size: 13.5px;"><i class="ph-fill ph-clock"></i> Pregunta enviada al vendedor. Te notificaremos cuando responda.</div>
+                `;
+                list.insertBefore(item, list.firstChild);
+            }
+            input.value = '';
+        }
+
+        // Initialize Product
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Apply saved location
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id') || 'ml-1';
+
+            if (window.salesApi) {
+                currentProduct = await window.salesApi.getProductById(productId);
+            }
+
+            // Fallback product if null
+            if (!currentProduct) {
+                currentProduct = window.salesApi ? window.salesApi.fallbackProducts[0] : {
+                    id: productId,
+                    title: 'Producto Seleccionado Mercado Libre',
+                    price: 600219,
+                    originalPrice: 920000,
+                    discount: '34% OFF',
+                    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&q=80',
+                    images: ['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&q=80'],
+                    rating: 4.8,
+                    sold: 840,
+                    description: 'Producto oficial con garantía nacional e inventario en bodega FULL.',
+                    stock: 25,
+                    brand: 'Marca Oficial'
+                };
+            }
+
+            // Populate view
+            document.title = `${currentProduct.title} | Mercado Libre`;
+            document.getElementById('breadcrumbTitle').textContent = currentProduct.title;
+            document.getElementById('productTitle').textContent = currentProduct.title;
+            document.getElementById('mainImage').src = currentProduct.image;
+            document.getElementById('soldCount').textContent = currentProduct.sold || 840;
+            document.getElementById('ratingScore').textContent = currentProduct.rating || '4.8';
+            document.getElementById('stockQuantity').textContent = `(${currentProduct.stock || 25} disponibles)`;
+            document.getElementById('sellerName').textContent = currentProduct.brand ? `Tienda Oficial ${currentProduct.brand}` : 'Tienda Oficial Verificada';
+
+            // Prices
+            const formattedPrice = window.salesApi ? window.salesApi.formatCurrency(currentProduct.price) : `$ ${currentProduct.price}`;
+            document.getElementById('currentPriceText').textContent = formattedPrice;
+
+            if (currentProduct.originalPrice) {
+                const formattedOld = window.salesApi ? window.salesApi.formatCurrency(currentProduct.originalPrice) : `$ ${currentProduct.originalPrice}`;
+                document.getElementById('oldPriceText').textContent = formattedOld;
+                document.getElementById('oldPriceText').style.display = 'block';
+            } else {
+                document.getElementById('oldPriceText').style.display = 'none';
+            }
+
+            if (currentProduct.discount) {
+                document.getElementById('discountPill').textContent = currentProduct.discount;
+                document.getElementById('discountPill').style.display = 'inline-block';
+            } else {
+                document.getElementById('discountPill').style.display = 'none';
+            }
+
+            const installmentVal = Math.round(currentProduct.price / 12);
+            const installmentFormatted = window.salesApi ? window.salesApi.formatCurrency(installmentVal) : `$ ${installmentVal}`;
+            document.getElementById('installmentsText').textContent = `en 12 cuotas de ${installmentFormatted} con 0% de interés`;
+
+            // Description
+            document.getElementById('productFullDescription').textContent = currentProduct.description || 'Garantía extendida oficial. Envío en menos de 24 horas a ciudades principales de Colombia con empaque reforzado anti-golpes.';
+
+            // Thumbnails
+            const thumbsContainer = document.getElementById('galleryThumbs');
+            const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [currentProduct.image];
+            
+            thumbsContainer.innerHTML = '';
+            imagesList.forEach((imgUrl, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `thumb-btn ${idx === 0 ? 'active' : ''}`;
+                btn.onclick = () => switchMainImage(imgUrl, btn);
+                btn.innerHTML = `<img src="${imgUrl}" alt="Thumbnail ${idx + 1}">`;
+                thumbsContainer.appendChild(btn);
+            });
+        });
+    </script>
 </body>
 </html>

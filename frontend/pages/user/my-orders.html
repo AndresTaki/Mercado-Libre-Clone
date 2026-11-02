@@ -3,57 +3,596 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - MY-ORDERS</title>
+    <title>Mis compras | Mercado Libre</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body { 
+            background-color: #ededed; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .orders-page-container {
+            max-width: 1040px;
+            margin: 28px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .orders-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .orders-header-row h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .orders-search-input {
+            padding: 10px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13.5px;
+            width: 280px;
+            outline: none;
+            background: white;
+        }
+
+        /* Filter Tabs */
+        .orders-tabs {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        .order-tab {
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            text-decoration: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .order-tab.active {
+            color: #3483fa;
+            border-bottom-color: #3483fa;
+        }
+
+        /* Order Card */
+        .order-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+        }
+
+        .order-card-header {
+            background: #fafafa;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            color: #64748b;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-card-header strong {
+            color: #1e293b;
+        }
+
+        .order-card-body {
+            padding: 24px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .order-status-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .order-status-banner.transit {
+            color: #00a650;
+        }
+
+        .order-status-banner.delivered {
+            color: #3483fa;
+        }
+
+        .order-status-banner.pending {
+            color: #d97706;
+        }
+
+        .order-item-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .order-item-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .order-item-img {
+            width: 70px;
+            height: 70px;
+            border: 1px solid #f0f0f0;
+            border-radius: 6px;
+            padding: 6px;
+            object-fit: contain;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            text-decoration: none;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .order-item-title:hover {
+            color: #3483fa;
+        }
+
+        .order-item-meta {
+            font-size: 12.5px;
+            color: #64748b;
+        }
+
+        .order-actions-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 190px;
+        }
+
+        .btn-order-action {
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        .btn-order-primary {
+            background: #3483fa;
+            color: white;
+        }
+
+        .btn-order-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-order-secondary {
+            background: rgba(52, 131, 250, 0.1);
+            color: #3483fa;
+        }
+
+        .btn-order-secondary:hover {
+            background: rgba(52, 131, 250, 0.2);
+        }
+
+        /* Tracking Modal */
+        .tracking-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .tracking-modal.open {
+            display: flex;
+        }
+
+        .tracking-card {
+            background: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            padding: 28px;
+            box-sizing: border-box;
+        }
+
+        .timeline-step {
+            display: flex;
+            gap: 16px;
+            position: relative;
+            padding-bottom: 24px;
+        }
+
+        .timeline-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 30px;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-step.completed:not(:last-child)::after {
+            background: #00a650;
+        }
+
+        .timeline-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .timeline-step.completed .timeline-icon {
+            background: #00a650;
+            color: white;
+        }
+
+        .timeline-step.current .timeline-icon {
+            background: #3483fa;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(52, 131, 250, 0.2);
+        }
+
+        .empty-orders-card {
+            background: white;
+            border-radius: 8px;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
     </style>
 </head>
 <body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+
+    <!-- Unified Mercado Libre Navbar -->
+    <header class="ml-header">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-icon">
+                        <i class="ph-fill ph-handshake"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="../public/search.html" method="GET" class="ml-search-form">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        class="ml-search-input"
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="./my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../categories/supermarket.html" class="ml-nav-link">Supermercado</a>
+                    <a href="../categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="./my-orders.html" class="ml-user-link" style="font-weight: 700;">Mis compras</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>MY-ORDERS</h1>
+    <!-- Orders Container -->
+    <main class="orders-page-container">
+        
+        <div class="orders-header-row">
+            <h1>Mis compras</h1>
+            <input type="text" id="orderSearchInput" class="orders-search-input" placeholder="Buscar en mis compras..." oninput="filterOrders(this.value)">
+        </div>
+
+        <div class="orders-tabs">
+            <span class="order-tab active" onclick="switchTab('all', this)">Todas</span>
+            <span class="order-tab" onclick="switchTab('transit', this)">En camino</span>
+            <span class="order-tab" onclick="switchTab('delivered', this)">Entregadas</span>
+        </div>
+
+        <div id="ordersListContainer">
+            <!-- Dynamic order cards injected via JS -->
+        </div>
+
+        <div id="emptyOrdersBox" class="empty-orders-card" style="display: none;">
+            <i class="ph-bold ph-bag" style="font-size: 64px; color: #cbd5e1; margin-bottom: 16px; display: inline-block;"></i>
+            <h2 style="font-size: 20px; color: #1e293b; margin: 0 0 8px 0;">No tienes compras registradas</h2>
+            <p style="color: #64748b; font-size: 14px; margin: 0 0 24px 0;">¡Explora miles de productos con envío gratis en Mercado Libre!</p>
+            <a href="../../index.html" class="btn-order-action btn-order-primary" style="display: inline-block; padding: 12px 28px;">
+                Descubrir ofertas del día
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Tracking Modal -->
+    <div class="tracking-modal" id="trackingModal" onclick="closeTrackingModal(event)">
+        <div class="tracking-card" onclick="event.stopPropagation()">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-size: 18px; color: #1e293b;"><i class="ph-fill ph-truck" style="color: var(--meli-green);"></i> Seguimiento del envío</h3>
+                <button onclick="closeTrackingModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #888;">✕</button>
+            </div>
+            
+            <div style="background: #f8fafc; padding: 12px 16px; border-radius: 6px; font-size: 13px; color: #475569; margin-bottom: 24px;">
+                Guía de despacho: <strong id="modalTrackingNumber" style="font-family: monospace;">CO-123456789ML</strong><br>
+                Destino: <strong id="modalDestination">Bogotá D.C., Colombia</strong>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-step completed">
+                <div class="timeline-icon"><i class="ph-bold ph-check"></i></div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 700; color: #1e293b;">Compra confirmada</div>
+                    <div style="font-size: 12px; color: #64748b;">Pago aprobado con Mercado Pago</div>
+                </div>
+            </div>
+
+            <div class="timeline-step completed">
+                <div class="timeline-icon"><i class="ph-bold ph-check"></i></div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 700; color: #1e293b;">Paquete empaquetado</div>
+                    <div style="font-size: 12px; color: #64748b;">El vendedor preparó tu orden en centro FULL</div>
+                </div>
+            </div>
+
+            <div class="timeline-step current" id="timelineTransit">
+                <div class="timeline-icon"><i class="ph-bold ph-truck"></i></div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 700; color: #3483fa;">En camino a tu domicilio</div>
+                    <div style="font-size: 12px; color: #64748b;">El transportador está en ruta de entrega</div>
+                </div>
+            </div>
+
+            <div class="timeline-step" id="timelineDelivered">
+                <div class="timeline-icon"><i class="ph-bold ph-house-line"></i></div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 700; color: #64748b;">Entrega final</div>
+                    <div style="font-size: 12px; color: #94a3b8;">En espera de entrega</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px; text-align: right;">
+                <button onclick="closeTrackingModal()" class="btn-order-action btn-order-secondary">Cerrar</button>
+            </div>
         </div>
     </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: my-orders.html</h2>
-        </div>
-    </main>
-
+    <!-- Scripts -->
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        let allOrders = [];
+        let currentFilter = 'all';
+
+        function renderOrders(ordersToRender) {
+            const container = document.getElementById('ordersListContainer');
+            const emptyBox = document.getElementById('emptyOrdersBox');
+
+            container.innerHTML = '';
+
+            if (!ordersToRender || ordersToRender.length === 0) {
+                emptyBox.style.display = 'block';
+                return;
+            }
+
+            emptyBox.style.display = 'none';
+
+            ordersToRender.forEach(order => {
+                const card = document.createElement('div');
+                card.className = 'order-card';
+
+                const totalFormatted = window.salesApi ? window.salesApi.formatCurrency(order.total) : `$ ${order.total}`;
+                const isTransit = order.status.toLowerCase().includes('camino') || order.status.toLowerCase().includes('preparación');
+                const isDelivered = order.status.toLowerCase().includes('entregado');
+                const statusClass = isTransit ? 'transit' : (isDelivered ? 'delivered' : 'pending');
+
+                let itemsHtml = '';
+                if (order.items && order.items.length > 0) {
+                    itemsHtml = order.items.map(item => `
+                        <div class="order-item-row">
+                            <img src="${item.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80'}" class="order-item-img" alt="${item.title}">
+                            <div class="order-item-info">
+                                <a href="../public/product-detail.html?id=${item.id}" class="order-item-title">${item.title}</a>
+                                <div class="order-item-meta">
+                                    Cantidad: ${item.quantity} · ${window.salesApi ? window.salesApi.formatCurrency(item.price) : `$ ${item.price}`} c/u
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                card.innerHTML = `
+                    <div class="order-card-header">
+                        <div>Fecha: <strong>${order.date}</strong></div>
+                        <div>Número de compra: <strong>#${order.id}</strong></div>
+                        <div>Total: <strong>${totalFormatted}</strong></div>
+                    </div>
+                    <div class="order-card-body">
+                        <div style="flex: 1; min-width: 280px;">
+                            <div class="order-status-banner ${statusClass}">
+                                <i class="ph-fill ph-${isTransit ? 'truck' : (isDelivered ? 'check-circle' : 'clock')}"></i>
+                                <span>${order.deliveryDate || order.status}</span>
+                            </div>
+                            <div class="order-items-wrap">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                        <div class="order-actions-col">
+                            <button class="btn-order-action btn-order-primary" onclick="openTrackingModal('${order.id}', '${order.trackingNumber}', '${order.shippingAddress}')">
+                                <i class="ph-bold ph-truck"></i> Seguir envío
+                            </button>
+                            <button class="btn-order-action btn-order-secondary" onclick="buyAgain('${order.id}')">
+                                <i class="ph-bold ph-arrows-clockwise"></i> Comprar de nuevo
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchTab(type, tabEl) {
+            currentFilter = type;
+            document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
+            if (tabEl) tabEl.classList.add('active');
+
+            let filtered = [...allOrders];
+            if (type === 'transit') {
+                filtered = allOrders.filter(o => o.status.toLowerCase().includes('camino') || o.status.toLowerCase().includes('preparación'));
+            } else if (type === 'delivered') {
+                filtered = allOrders.filter(o => o.status.toLowerCase().includes('entregado'));
+            }
+            renderOrders(filtered);
+        }
+
+        function filterOrders(term) {
+            const query = (term || '').toLowerCase().trim();
+            if (!query) {
+                switchTab(currentFilter);
+                return;
+            }
+            const matching = allOrders.filter(o => {
+                const matchId = o.id.toLowerCase().includes(query);
+                const matchItem = o.items && o.items.some(i => i.title.toLowerCase().includes(query));
+                return matchId || matchItem;
+            });
+            renderOrders(matching);
+        }
+
+        function buyAgain(orderId) {
+            const order = allOrders.find(o => o.id === orderId);
+            if (order && order.items) {
+                order.items.forEach(it => {
+                    addToCart(it);
+                });
+                window.location.href = '../checkout/cart.html';
+            }
+        }
+
+        // Tracking modal
+        function openTrackingModal(orderId, trackingNumber, destination) {
+            const modal = document.getElementById('trackingModal');
+            document.getElementById('modalTrackingNumber').textContent = trackingNumber || `CO${orderId}ML`;
+            document.getElementById('modalDestination').textContent = destination || localStorage.getItem('meli_saved_location') || 'Bogotá D.C., Colombia';
+            if (modal) modal.classList.add('open');
+        }
+
+        function closeTrackingModal(e) {
+            const modal = document.getElementById('trackingModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        // Initialize orders on boot
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+
+            if (window.salesApi) {
+                allOrders = window.salesApi.getUserOrders();
+            }
+            renderOrders(allOrders);
+        });
+    </script>
 </body>
 </html>

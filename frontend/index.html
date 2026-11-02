@@ -63,11 +63,11 @@
 
             <!-- Row 2: Location, Menu Navigation & User Links -->
             <div class="ml-header-bottom">
-                <a href="./pages/user/addresses.html" class="ml-location-box" id="locationPickerBtn">
+                <a href="javascript:void(0)" class="ml-location-box" id="locationPickerBtn" onclick="openLocationModal()">
                     <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
                     <div class="ml-location-text">
-                        <span class="ml-location-sub">Ingresa tu</span>
-                        <span class="ml-location-city">ubicación</span>
+                        <span class="ml-location-sub" id="locationSub">Ingresa tu</span>
+                        <span class="ml-location-city" id="locationCity">ubicación</span>
                     </div>
                 </a>
 
@@ -372,10 +372,10 @@
             </a>
         </div>
 
-        <div class="ml-product-grid">
+        <div class="ml-product-grid" id="flashDealsGrid">
             
             <!-- Card 1 -->
-            <article class="ml-card" onclick="quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-1'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">OFERTA</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -396,14 +396,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-1', 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Card 2 -->
-            <article class="ml-card" onclick="quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-2'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">OFERTA</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -424,14 +424,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-2', 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Card 3 -->
-            <article class="ml-card" onclick="quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-3'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill" style="background: #2563EB;">MÁS VENDIDO</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -452,14 +452,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-3', 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Card 4 -->
-            <article class="ml-card" onclick="quickAddProduct(4, 'Silla Gamer Ergonómica Libitium', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-4'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">OFERTA</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -480,14 +480,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-truck"></i> Envío gratis
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(4, 'Silla Gamer Ergonómica Libitium', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-4', 'Silla Gamer Ergonómica Libitium', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Card 5 -->
-            <article class="ml-card" onclick="quickAddProduct(5, 'Smartwatch Amazfit GTR 4 AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-5'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">HOT SALE</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -508,7 +508,7 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(5, 'Smartwatch Amazfit GTR 4 AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-5', 'Smartwatch Amazfit GTR 4 AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
@@ -577,10 +577,10 @@
             </a>
         </div>
 
-        <div class="ml-product-grid">
+        <div class="ml-product-grid" id="techProductsGrid">
             
             <!-- Laptop 1 -->
-            <article class="ml-card" onclick="quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-12'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill" style="background: #2563EB;">MÁS VENDIDO</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -601,14 +601,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-12', 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 2 -->
-            <article class="ml-card" onclick="quickAddProduct(13, 'Portátil Asus X1504va Core i5', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-13'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">OFERTA</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -629,14 +629,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(13, 'Portátil Asus X1504va Core i5', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-13', 'Portátil Asus X1504va Core i5', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 3 -->
-            <article class="ml-card" onclick="quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 3', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-14'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill" style="background: #10B981;">DESTACADO</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -657,14 +657,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-truck"></i> Envío gratis
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 3', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-14', 'Portátil HP 255 G10 Ryzen 3', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 4 -->
-            <article class="ml-card" onclick="quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-15'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">GAMER</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -685,14 +685,14 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-15', 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 5 -->
-            <article class="ml-card" onclick="quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=ml-16'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">ALTO PODER</span>
                     <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
@@ -713,7 +713,7 @@
                     <div class="ml-shipping-full">
                         <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('ml-16', 'Lenovo LOQ RTX 4050 Core i7', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
                         <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
@@ -814,6 +814,57 @@
     </footer>
 
     <!-- ==========================================================================
+         COLOMBIAN LOCATION PICKER MODAL
+         ========================================================================== -->
+    <div class="ml-modal-overlay" id="locationModal" onclick="closeLocationModal(event)">
+        <div class="ml-modal-card" onclick="event.stopPropagation()">
+            <div class="ml-modal-header">
+                <h3><i class="ph-fill ph-map-pin" style="color: var(--meli-blue);"></i> Elige dónde recibir tus compras</h3>
+                <button class="ml-modal-close" onclick="closeLocationModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <p style="color: #64748b; font-size: 13.5px; margin: 0 0 16px 0; line-height: 1.4;">
+                Selecciona tu ciudad para calcular tiempos de entrega exactos y tarifas con envío gratis en todo Colombia.
+            </p>
+            <div class="ml-cities-grid">
+                <button class="ml-city-btn" onclick="selectLocation('Bogotá D.C.')">
+                    <i class="ph-fill ph-buildings" style="color: #3b82f6;"></i> Bogotá D.C.
+                </button>
+                <button class="ml-city-btn" onclick="selectLocation('Medellín, ANT')">
+                    <i class="ph-fill ph-buildings" style="color: #10b981;"></i> Medellín
+                </button>
+                <button class="ml-city-btn" onclick="selectLocation('Cali, VDC')">
+                    <i class="ph-fill ph-buildings" style="color: #f59e0b;"></i> Cali
+                </button>
+                <button class="ml-city-btn" onclick="selectLocation('Barranquilla, ATL')">
+                    <i class="ph-fill ph-buildings" style="color: #8b5cf6;"></i> Barranquilla
+                </button>
+                <button class="ml-city-btn" onclick="selectLocation('Bucaramanga, SAN')">
+                    <i class="ph-fill ph-buildings" style="color: #ec4899;"></i> Bucaramanga
+                </button>
+                <button class="ml-city-btn" onclick="selectLocation('Cartagena, BOL')">
+                    <i class="ph-fill ph-buildings" style="color: #06b6d4;"></i> Cartagena
+                </button>
+                <button class="ml-city-btn" onclick="selectLocation('Pereira, RIS')">
+                    <i class="ph-fill ph-buildings" style="color: #14b8a6;"></i> Pereira
+                </button>
+                <button class="ml-city-btn" onclick="selectLocation('Cúcuta, NDS')">
+                    <i class="ph-fill ph-buildings" style="color: #f97316;"></i> Cúcuta
+                </button>
+            </div>
+            <div style="margin-top: 18px; border-top: 1px solid #f1f5f9; padding-top: 16px; display: flex; gap: 8px;">
+                <input 
+                    type="text" 
+                    id="customLocationInput" 
+                    placeholder="O escribe otra ciudad o municipio..." 
+                    style="flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13.5px; outline: none;"
+                    onkeydown="if(event.key === 'Enter') saveCustomLocation()"
+                >
+                <button class="ml-hero-btn" style="padding: 10px 18px; font-size: 13.5px;" onclick="saveCustomLocation()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
          FLOATING TOAST NOTIFICATION
          ========================================================================== -->
     <div class="ml-toast" id="modernToast" role="alert" aria-live="polite">
@@ -832,6 +883,51 @@
 
     <!-- Page Interaction Logic -->
     <script>
+        // Location Management
+        function openLocationModal() {
+            const modal = document.getElementById('locationModal');
+            if (modal) modal.classList.add('open');
+        }
+
+        function closeLocationModal(event) {
+            const modal = document.getElementById('locationModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function selectLocation(city) {
+            if (!city) return;
+            localStorage.setItem('meli_saved_location', city);
+            applySavedLocation(city);
+            closeLocationModal();
+            window.showModernToast(`Ubicación: ${city}`);
+        }
+
+        function saveCustomLocation() {
+            const input = document.getElementById('customLocationInput');
+            if (input && input.value.trim()) {
+                selectLocation(input.value.trim());
+                input.value = '';
+            }
+        }
+
+        function applySavedLocation(city) {
+            const sub = document.getElementById('locationSub');
+            const main = document.getElementById('locationCity');
+            if (sub && main && city) {
+                sub.textContent = 'Enviar a';
+                main.textContent = city.split(',')[0];
+            }
+        }
+
+        // Initialize saved location on boot
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) applySavedLocation(savedLoc);
+            
+            // Connect to live sales API to load fresh deals & tech
+            loadLiveStoreProducts();
+        });
+
         // Toast Notification Function
         let toastTimeout;
         window.showModernToast = function(title) {
@@ -840,7 +936,7 @@
             if (!toast) return;
 
             if (titleEl && title) {
-                titleEl.textContent = `¡${title.substring(0, 30)}... agregado!`;
+                titleEl.textContent = `¡${title.substring(0, 32)}... agregado!`;
             }
 
             toast.classList.add('show');
@@ -855,7 +951,7 @@
                 counter.style.transform = 'scale(1.3)';
                 setTimeout(() => { counter.style.transform = 'scale(1)'; }, 250);
             }
-        };
+        }
 
         // Quick add to cart
         function quickAddProduct(id, title, price, image) {
@@ -878,6 +974,66 @@
                 window.showModernToast('Guardado en tus Favoritos');
             } else {
                 icon.className = 'ph-bold ph-heart';
+            }
+        }
+
+        // Helper: Render an authentic Mercado Libre product card
+        function renderCardHTML(p, defaultBadge = 'OFERTA') {
+            const priceFormatted = window.salesApi ? window.salesApi.formatCurrency(p.price) : `$ ${p.price}`;
+            const oldPriceFormatted = p.originalPrice ? (window.salesApi ? window.salesApi.formatCurrency(p.originalPrice) : `$ ${p.originalPrice}`) : '';
+            const installmentAmount = Math.round(p.price / 12);
+            const installmentFormatted = window.salesApi ? window.salesApi.formatCurrency(installmentAmount) : `$ ${installmentAmount}`;
+            const badgeLabel = p.discount || defaultBadge;
+
+            return `
+            <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=${p.id}'">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">${badgeLabel}</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="ml-card-img-box">
+                    <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80'">
+                </div>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">${p.title}</h3>
+                    <div class="ml-price-strikethrough-row">
+                        ${oldPriceFormatted ? `<span class="ml-price-old">${oldPriceFormatted}</span>` : ''}
+                        <span class="ml-discount-tag">${p.discount || '20% OFF'}</span>
+                    </div>
+                    <div class="ml-price-main">${priceFormatted}</div>
+                    <div class="ml-installments">12 cuotas de ${installmentFormatted} con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
+                    </div>
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
+                    </button>
+                </div>
+            </article>
+            `;
+        }
+
+        // Live API Data Loader
+        async function loadLiveStoreProducts() {
+            if (!window.salesApi) return;
+            try {
+                // Flash deals
+                const deals = await window.salesApi.getFlashDeals(5);
+                const dealsGrid = document.getElementById('flashDealsGrid');
+                if (dealsGrid && deals && deals.length >= 3) {
+                    dealsGrid.innerHTML = deals.map(p => renderCardHTML(p, 'OFERTA DEL DÍA')).join('');
+                }
+
+                // Tech & Laptops
+                const tech = await window.salesApi.getTechProducts(5);
+                const techGrid = document.getElementById('techProductsGrid');
+                if (techGrid && tech && tech.length >= 3) {
+                    techGrid.innerHTML = tech.map(p => renderCardHTML(p, 'MÁS VENDIDO')).join('');
+                }
+            } catch (err) {
+                console.warn('Carga dinámica con fallback:', err);
             }
         }
 

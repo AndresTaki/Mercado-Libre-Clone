@@ -150,12 +150,12 @@
                     <div class="cart-item-details">
                         <div class="cart-item-title">${item.title}</div>
                         <div class="quantity-control">
-                            <button class="qty-btn" onclick="handleUpdateQty(${item.id}, ${item.quantity - 1})">-</button>
+                            <button class="qty-btn" onclick="handleUpdateQty('${item.id}', ${item.quantity - 1})">-</button>
                             <input type="text" class="qty-input" value="${item.quantity}" readonly>
-                            <button class="qty-btn" onclick="handleUpdateQty(${item.id}, ${item.quantity + 1})">+</button>
+                            <button class="qty-btn" onclick="handleUpdateQty('${item.id}', ${item.quantity + 1})">+</button>
                         </div>
                         <div class="cart-item-actions">
-                            <span class="action-link" onclick="handleRemove(${item.id})">Eliminar</span>
+                            <span class="action-link" onclick="handleRemove('${item.id}')">Eliminar</span>
                             <span class="action-link">Guardar para después</span>
                         </div>
                     </div>

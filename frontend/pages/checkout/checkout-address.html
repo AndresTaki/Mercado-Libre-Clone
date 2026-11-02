@@ -51,11 +51,11 @@
             <div class="checkout-card">
                 <h2>¿Dónde quieres recibir tu compra?</h2>
                 
-                <form id="address-form" onsubmit="event.preventDefault(); window.location.href='./checkout-payment.html';">
+                <form id="address-form" onsubmit="event.preventDefault(); saveAndContinue();">
                     <div class="form-row">
                         <div class="form-group">
                             <label>Nombre y apellido</label>
-                            <input type="text" class="form-control" required value="Andres Perez">
+                            <input type="text" id="inputName" class="form-control" required value="Andres Perez">
                         </div>
                         <div class="form-group">
                             <label>Código postal</label>
@@ -74,18 +74,18 @@
                         </div>
                         <div class="form-group">
                             <label>Ciudad</label>
-                            <input type="text" class="form-control" required value="Bogotá">
+                            <input type="text" id="inputCity" class="form-control" required value="Bogotá D.C.">
                         </div>
                     </div>
                     
                     <div class="form-group">
                         <label>Calle / Carrera / Avenida</label>
-                        <input type="text" class="form-control" required value="Carrera 7 # 100 - 20">
+                        <input type="text" id="inputStreet" class="form-control" required value="Carrera 7 # 100 - 20">
                     </div>
                     
                     <div class="form-group">
                         <label>Datos adicionales (Barrio, edificio, apto)</label>
-                        <input type="text" class="form-control" value="Apto 501, Edificio Centro">
+                        <input type="text" id="inputExtra" class="form-control" value="Apto 501, Edificio Centro">
                     </div>
                     
                     <div style="text-align: right; margin-top: 30px;">
@@ -95,5 +95,15 @@
             </div>
         </div>
     </main>
+
+    <script>
+        function saveAndContinue() {
+            const city = document.getElementById('inputCity').value.trim() || 'Bogotá D.C.';
+            const street = document.getElementById('inputStreet').value.trim() || '';
+            const fullAddress = street ? `${street}, ${city}` : city;
+            localStorage.setItem('meli_saved_location', fullAddress);
+            window.location.href = './checkout-payment.html';
+        }
+    </script>
 </body>
 </html>

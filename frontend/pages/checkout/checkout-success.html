@@ -42,13 +42,38 @@
             <h2>¡Tu compra fue exitosa!</h2>
             <p>Te enviamos un email a tu correo con los detalles de la compra y el enlace para rastrear tu envío.</p>
             
-            <div class="order-number">
-                Número de orden: <strong>#ML-2026-987654321</strong>
+            <div class="order-number" id="orderNumberBox">
+                Número de orden: <strong id="orderIdText">#ML-2026-987654321</strong>
             </div>
             
-            <a href="../../index.html" class="btn-primary">Volver al inicio</a>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="../user/my-orders.html" class="btn-primary" style="background-color: var(--meli-green);">
+                    <i class="ph-bold ph-package"></i> Ver mis compras
+                </a>
+                <a href="../../index.html" class="btn-primary" style="background-color: #3483fa;">
+                    Volver al inicio
+                </a>
+            </div>
         </div>
     </main>
+    <script src="../../js/api.js"></script>
     <script src="../../js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            let orderId = urlParams.get('orderId');
+            
+            if (!orderId && window.salesApi) {
+                const orders = window.salesApi.getUserOrders();
+                if (orders && orders.length > 0) {
+                    orderId = orders[0].id;
+                }
+            }
+            
+            if (orderId) {
+                document.getElementById('orderIdText').textContent = `#${orderId}`;
+            }
+        });
+    </script>
 </body>
 </html>
