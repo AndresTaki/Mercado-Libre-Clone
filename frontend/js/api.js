@@ -28,7 +28,7 @@ const httpClient = {
             // Handle 401 Unauthorized globally
             if (response.status === 401) {
                 localStorage.removeItem('token');
-                window.location.href = '/index.html';
+                window.location.href = window.location.pathname.includes('/pages/') ? '../../index.html' : 'index.html';
                 throw new Error('Unauthorized');
             }
             

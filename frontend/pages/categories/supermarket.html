@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Libre - Supermercado</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <header class="nav-header">
+        <div class="nav-container">
+            <div class="nav-top">
+                <a href="../../index.html" class="nav-brand" style="display: flex; align-items: center; text-decoration: none; gap: 8px;">
+                    <div style="background: white; width: 45px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span style="font-weight: 800; font-size: 20px; color: #333; letter-spacing: -1px; line-height: 1.1; margin-top:2px;">
+                        mercado<br>libre
+                    </span>
+                </a>
+                <div class="nav-search">
+                    <input type="text" placeholder="Buscar productos, marcas y más...">
+                    <button><i class="ph ph-magnifying-glass" style="font-size: 1.2rem; color: #666;"></i></button>
+                </div>
+                <div class="promo-banner">
+                    <span style="color: #d1005a; font-weight: 800; font-style: italic; font-size: 18px;">meli+</span>
+                    <span style="color: #333; margin-left: 5px;">DESDE <strong>$9.900</strong>/MES</span>
+                    <span style="background: white; border-radius: 20px; padding: 5px 15px; font-weight: 700; margin-left: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 5px; color: #333;">
+                        <i class="ph-fill ph-truck" style="color: var(--meli-green); font-size: 18px;"></i> ENVÍOS GRATIS EN TUS COMPRAS
+                    </span>
+                </div>
+            </div>
+            <div class="nav-bottom">
+                <div class="nav-location">
+                    <i class="ph ph-map-pin" style="font-size: 24px;"></i>
+                    <div>
+                        <span class="small">Ingresa tu</span>
+                        <span class="city">ubicación</span>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <div class="dropdown-container">
+                        <a href="#">Categorías <i class="ph ph-caret-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="#">Vehículos</a>
+                            <a href="./supermarket.html">Supermercado</a>
+                            <a href="#">Tecnología <i class="ph ph-caret-right" style="float: right;"></i></a>
+                            <a href="#">Farmacia</a>
+                            <a href="#">Electrodomésticos</a>
+                            <a href="#">Hogar y Muebles</a>
+                            <a href="#">Deportes y Fitness</a>
+                            <a href="#">Belleza y Cuidado Personal</a>
+                            <a href="#">Accesorios para Vehículos</a>
+                            <a href="#">Herramientas</a>
+                            <a href="#">Construcción</a>
+                            <a href="#">Mascotas</a>
+                            <a href="#">Inmuebles</a>
+                            <a href="#">Internacional</a>
+                            <a href="./fashion.html">Moda</a>
+                            <a href="#">Juegos y Juguetes</a>
+                            <a href="#">Bebés</a>
+                            <a href="#">Productos Sustentables</a>
+                            <a href="#">Más vendidos</a>
+                            <a href="#">Salud y Equipamiento Médico</a>
+                            <a href="#">Industrias y Oficinas</a>
+                            <a href="#">Servicios</a>
+                        </div>
+                    </div>
+                    <a href="../marketing/offers.html">Ofertas</a>
+                    <a href="../seller/coupons.html">Cupones</a>
+                    <a href="./supermarket.html" style="font-weight:600;">Supermercado</a>
+                    <a href="./fashion.html">Moda</a>
+                    <a href="#">Vender</a>
+                    <a href="../public/help.html">Ayuda / PQR</a>
+                </div>
+                <div class="nav-user-links" id="auth-links">
+                    <a href="../auth/register.html">Crea tu cuenta</a>
+                    <a href="../auth/login.html">Ingresa</a>
+                    <a href="#">Mis compras</a>
+                    <a href="#"><i class="ph ph-shopping-cart" style="font-size: 1.2rem;"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="supermarket-hero">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <img src="https://http2.mlstatic.com/D_NQ_858688-MLA74070220677_012024-OO.webp" style="height:250px; border-radius: 20px;">
+            <div style="text-align:center;">
+                <span style="background:var(--meli-yellow); font-weight:700; padding:5px 20px; border-radius:20px; text-transform:uppercase;">supermercado</span>
+                <h1 style="font-size:48px; color:#333; margin:10px 0;">¡NUEVOS PRODUCTOS!</h1>
+                <div style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
+                    <span style="background:var(--meli-yellow); color:#333; font-weight:700; padding:15px 30px; border-radius:30px; font-size:18px;">ENVÍOS GRATIS<br><small style="font-size:12px; font-weight:400;">DESDE $60.000</small></span>
+                    <span style="background:#4a4a4a; color:white; font-weight:700; padding:15px 30px; border-radius:30px; font-size:18px; display:flex; align-items:center; gap:10px;"><i class="ph-fill ph-truck" style="font-size:24px;"></i> ENVÍOS<br><small style="font-size:12px; font-weight:400;">EN 24/48 HORAS</small></span>
+                </div>
+                <p style="font-size:12px; color:#666; margin-top:15px;">*Ver más en Términos y Condiciones.</p>
+            </div>
+            <img src="https://http2.mlstatic.com/D_NQ_938634-MLA74070220681_012024-OO.webp" style="height:250px; border-radius: 20px;">
+        </div>
+    </div>
+
+    <div class="supermarket-categories">
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_874135-MLA71391942065_092023-OO.webp" alt="Ofertas">
+            <span>OFERTAS</span>
+        </div>
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_662699-MLA71391942085_092023-OO.webp" alt="Despensa">
+            <span>DESPENSA</span>
+        </div>
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_861448-MLA71391629851_092023-OO.webp" alt="Bebidas Alcohólicas">
+            <span>BEBIDAS ALCOHÓLICAS</span>
+        </div>
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_960572-MLA71391629855_092023-OO.webp" alt="Higiene y Belleza">
+            <span>HIGIENE Y BELLEZA</span>
+        </div>
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_678203-MLA71391629863_092023-OO.webp" alt="Farmacia">
+            <span>FARMACIA</span>
+        </div>
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_968380-MLA71391629867_092023-OO.webp" alt="Limpieza del Hogar">
+            <span>LIMPIEZA DEL HOGAR</span>
+        </div>
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_783151-MLA71391629871_092023-OO.webp" alt="Agua Jugos">
+            <span>AGUA, JUGOS Y REFRESCOS</span>
+        </div>
+        <div class="supermarket-cat-card">
+            <img src="https://http2.mlstatic.com/D_NQ_954932-MLA71391629879_092023-OO.webp" alt="Papelería">
+            <span>PAPELERÍA</span>
+        </div>
+    </div>
+
+    <div style="max-width: 1200px; margin: 40px auto;">
+        <h2 style="font-size: 24px; color: #333; margin-bottom: 20px;">Productos destacados de Supermercado</h2>
+        <div class="product-grid" id="product-list"></div>
+    </div>
+
+    <div class="supermarket-banner-bottom">
+        <div style="text-align:center; background:white; padding:30px 60px; border-radius:20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+            <span style="background:var(--meli-blue); color:white; font-size:12px; font-weight:700; padding:5px 15px; border-radius:15px;">OFERTAS DEL DÍA</span>
+            <h2 style="font-size:36px; color:#333; margin:10px 0;">TODOS LOS DÍAS<br>ES DÍA DE SÚPER</h2>
+            <p style="font-size:11px; color:#666;">*Ver más en Supermercado.</p>
+        </div>
+    </div>
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/dashboard.js"></script>
+</body>
+</html>

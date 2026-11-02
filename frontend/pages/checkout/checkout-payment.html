@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Libre - Pago</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { background-color: #ebebeb; font-family: 'Proxima Nova', -apple-system, 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; }
+        .checkout-header { background: #fff159; padding: 20px 0; text-align: center; }
+        .checkout-header h1 { margin: 0; font-size: 24px; color: #333; }
+        
+        .checkout-container { max-width: 800px; margin: 40px auto; display: flex; gap: 20px; }
+        .checkout-main { flex: 1; }
+        
+        .checkout-card { background: white; border-radius: 6px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); padding: 30px; margin-bottom: 20px; }
+        .checkout-card h2 { font-size: 20px; color: #333; margin-bottom: 20px; margin-top: 0; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #666; font-size: 14px; }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; box-sizing: border-box; }
+        .form-control:focus { outline: none; border-color: #3483fa; }
+        
+        .form-row { display: flex; gap: 15px; }
+        .form-row .form-group { flex: 1; }
+        
+        .btn-primary { background-color: #3483fa; color: white; border: none; border-radius: 6px; padding: 16px 30px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; text-decoration: none; display: inline-block; }
+        .btn-primary:hover { background-color: #2968c8; }
+        
+        .steps { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .step { flex: 1; text-align: center; color: #ccc; font-weight: 600; font-size: 14px; position: relative; }
+        .step.active { color: #3483fa; }
+        .step::after { content: ''; position: absolute; top: 50%; right: -50%; width: 100%; height: 2px; background: #eee; z-index: -1; }
+        .step:last-child::after { display: none; }
+        
+        .payment-option { border: 1px solid #ccc; border-radius: 4px; padding: 15px; margin-bottom: 15px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: border-color 0.2s; }
+        .payment-option:hover, .payment-option.selected { border-color: #3483fa; }
+        .payment-option input[type="radio"] { transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <header class="checkout-header">
+        <h1>mercado libre</h1>
+    </header>
+
+    <main class="checkout-container">
+        <div class="checkout-main">
+            <div class="steps">
+                <div class="step active">1. Dirección</div>
+                <div class="step active">2. Pago</div>
+                <div class="step">3. Revisión</div>
+            </div>
+            
+            <div class="checkout-card">
+                <h2>¿Cómo quieres pagar?</h2>
+                
+                <form id="payment-form" onsubmit="event.preventDefault(); window.location.href='./checkout-review.html';">
+                    
+                    <label class="payment-option selected">
+                        <input type="radio" name="payment_method" checked>
+                        <i class="ph ph-credit-card" style="font-size: 24px; color: #3483fa;"></i>
+                        <div>
+                            <div style="font-weight: 600; color: #333;">Nueva tarjeta de crédito</div>
+                            <div style="font-size: 13px; color: #999;">Hasta 48 cuotas</div>
+                        </div>
+                    </label>
+                    
+                    <div style="padding: 20px; background: #f9f9f9; border-radius: 4px; margin-bottom: 30px;">
+                        <div class="form-group">
+                            <label>Número de tarjeta</label>
+                            <input type="text" class="form-control" placeholder="1111 1111 1111 1111" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre y apellido del titular</label>
+                            <input type="text" class="form-control" placeholder="Como aparece en la tarjeta" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Vencimiento</label>
+                                <input type="text" class="form-control" placeholder="MM/AA" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Código de seguridad</label>
+                                <input type="text" class="form-control" placeholder="CVC" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method">
+                        <i class="ph ph-bank" style="font-size: 24px; color: #666;"></i>
+                        <div>
+                            <div style="font-weight: 600; color: #333;">Transferencia desde tu banco (PSE)</div>
+                        </div>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method">
+                        <i class="ph ph-money" style="font-size: 24px; color: #666;"></i>
+                        <div>
+                            <div style="font-weight: 600; color: #333;">Efectivo en puntos de pago</div>
+                            <div style="font-size: 13px; color: #999;">Efecty, Baloto</div>
+                        </div>
+                    </label>
+                    
+                    <div style="text-align: right; margin-top: 30px;">
+                        <a href="./checkout-address.html" style="color: #3483fa; text-decoration: none; margin-right: 20px; font-weight: 600;">Volver</a>
+                        <button type="submit" class="btn-primary">Continuar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

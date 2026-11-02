@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Libre - Ofertas</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <header class="nav-header">
+        <div class="nav-container">
+            <div class="nav-top">
+                <a href="../../index.html" class="nav-brand" style="display: flex; align-items: center; text-decoration: none; gap: 8px;">
+                    <div style="background: white; width: 45px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span style="font-weight: 800; font-size: 20px; color: #333; letter-spacing: -1px; line-height: 1.1; margin-top:2px;">
+                        mercado<br>libre
+                    </span>
+                </a>
+                <div class="nav-search">
+                    <input type="text" placeholder="Buscar productos, marcas y más...">
+                    <button><i class="ph ph-magnifying-glass" style="font-size: 1.2rem; color: #666;"></i></button>
+                </div>
+                <div class="promo-banner">
+                    <span style="color: #d1005a; font-weight: 800; font-style: italic; font-size: 18px;">meli+</span>
+                    <span style="color: #333; margin-left: 5px;">DESDE <strong>$9.900</strong>/MES</span>
+                    <span style="background: white; border-radius: 20px; padding: 5px 15px; font-weight: 700; margin-left: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 5px; color: #333;">
+                        <i class="ph-fill ph-truck" style="color: var(--meli-green); font-size: 18px;"></i> ENVÍOS GRATIS EN TUS COMPRAS
+                    </span>
+                </div>
+            </div>
+            <div class="nav-bottom">
+                <div class="nav-location">
+                    <i class="ph ph-map-pin" style="font-size: 24px;"></i>
+                    <div>
+                        <span class="small">Ingresa tu</span>
+                        <span class="city">ubicación</span>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <div class="dropdown-container">
+                        <a href="#">Categorías <i class="ph ph-caret-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="#">Vehículos</a>
+                            <a href="../categories/supermarket.html">Supermercado</a>
+                            <a href="#">Tecnología <i class="ph ph-caret-right" style="float: right;"></i></a>
+                            <a href="#">Farmacia</a>
+                            <a href="#">Electrodomésticos</a>
+                            <a href="#">Hogar y Muebles</a>
+                            <a href="#">Deportes y Fitness</a>
+                            <a href="#">Belleza y Cuidado Personal</a>
+                            <a href="#">Accesorios para Vehículos</a>
+                            <a href="#">Herramientas</a>
+                            <a href="#">Construcción</a>
+                            <a href="#">Mascotas</a>
+                            <a href="#">Inmuebles</a>
+                            <a href="#">Internacional</a>
+                            <a href="../categories/fashion.html">Moda</a>
+                            <a href="#">Juegos y Juguetes</a>
+                            <a href="#">Bebés</a>
+                            <a href="#">Productos Sustentables</a>
+                            <a href="#">Más vendidos</a>
+                            <a href="#">Salud y Equipamiento Médico</a>
+                            <a href="#">Industrias y Oficinas</a>
+                            <a href="#">Servicios</a>
+                        </div>
+                    </div>
+                    <a href="./offers.html">Ofertas</a>
+                    <a href="../seller/coupons.html">Cupones</a>
+                    <a href="../categories/supermarket.html" style="position: relative;">
+                        Supermercado
+                        <span class="badge-nuevo">NUEVO</span>
+                    </a>
+                    <a href="../categories/fashion.html">Moda</a>
+                    <a href="#">Vender</a>
+                    <a href="../public/help.html">Ayuda / PQR</a>
+                </div>
+                <div class="nav-user-links" id="auth-links">
+                    <a href="../auth/register.html">Crea tu cuenta</a>
+                    <a href="../auth/login.html">Ingresa</a>
+                    <a href="#">Mis compras</a>
+                    <a href="#"><i class="ph ph-shopping-cart" style="font-size: 1.2rem;"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="offers-header-wrapper" style="background-color: white; box-shadow: 0 1px 2px rgba(0,0,0,0.1); width: 100%;">
+        <div class="offers-header-container" style="max-width: 1200px; margin: 0 auto; display: flex; padding: 20px 20px 0 20px; align-items: flex-end;">
+            <div class="offers-title-section" style="width: 240px; padding-right: 20px; padding-bottom: 20px;">
+                <h1 style="font-size: 24px; font-weight: 500; color: #333; margin-bottom: 5px;">Ofertas</h1>
+                <p style="color: #666; font-size: 14px;">¡Encuentra precios increíbles cada día!</p>
+            </div>
+            
+            <div class="offers-nav">
+                <div class="offers-nav-item active">
+                    <i class="ph ph-percent"></i>
+                    <span>Todas las<br>ofertas</span>
+                </div>
+                <div class="offers-nav-item">
+                    <i class="ph ph-lightning"></i>
+                    <span>Ofertas<br>relámpago</span>
+                </div>
+                <div class="offers-nav-item">
+                    <i class="ph ph-currency-dollar"></i>
+                    <span>Precios<br>Imbatibles</span>
+                </div>
+                <div class="offers-nav-item">
+                    <i class="ph ph-device-mobile"></i>
+                    <span>Celulares</span>
+                </div>
+                <div class="offers-nav-item">
+                    <i class="ph ph-laptop"></i>
+                    <span>Notebooks</span>
+                </div>
+                <div class="offers-nav-item">
+                    <i class="ph ph-tag"></i>
+                    <span>Liquidación</span>
+                </div>
+                <div class="offers-nav-item">
+                    <i class="ph ph-caret-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-container" style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
+
+        <div class="offers-layout">
+            <div class="sidebar-filters">
+                <h3 style="margin-top: 0;">Todas</h3>
+                <p style="font-size: 14px; color: #999; margin-bottom: 20px;">10.000 productos</p>
+                
+                <div style="background: white; padding: 15px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="color: var(--meli-green); font-weight: 600; font-style: italic;"><i class="ph-fill ph-lightning"></i> FULL</span> te ahorra envíos
+                        </div>
+                        <i class="ph ph-toggle-left" style="font-size: 24px; color: #ccc;"></i>
+                    </div>
+                    <p style="font-size: 12px; color: #999; margin-top: 5px;">Con tu carrito de compras</p>
+                </div>
+
+                <h3>Tipo de promoción</h3>
+                <ul>
+                    <li>Oferta relámpago <span style="color: #999; font-size: 12px;">(1513)</span></li>
+                    <li>Oferta del día <span style="color: #999; font-size: 12px;">(684)</span></li>
+                </ul>
+
+                <h3>Categorías</h3>
+                <ul>
+                    <li>Accesorios para Vehículos <span style="color: #999; font-size: 12px;">(1397)</span></li>
+                    <li>Agro <span style="color: #999; font-size: 12px;">(216)</span></li>
+                    <li>Alimentos y Bebidas <span style="color: #999; font-size: 12px;">(170)</span></li>
+                    <li>Antigüedades y Colecciones <span style="color: #999; font-size: 12px;">(10)</span></li>
+                    <li>Arte, Papelería y Mercería <span style="color: #999; font-size: 12px;">(100)</span></li>
+                    <li>Bebés <span style="color: #999; font-size: 12px;">(420)</span></li>
+                    <li>Belleza y Cuidado Personal <span style="color: #999; font-size: 12px;">(1072)</span></li>
+                    <li>Celulares y Teléfonos <span style="color: #999; font-size: 12px;">(712)</span></li>
+                    <li>Computación <span style="color: #999; font-size: 12px;">(1156)</span></li>
+                    <li>Consolas y Videojuegos <span style="color: #999; font-size: 12px;">(153)</span></li>
+                </ul>
+            </div>
+            
+            <div class="product-grid" id="product-list" style="margin-top: 0; padding-top: 0;">
+                <!-- Loaded via dashboard.js -->
+                <p>Cargando ofertas...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/dashboard.js"></script>
+</body>
+</html>

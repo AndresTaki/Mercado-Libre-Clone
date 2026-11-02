@@ -1,7 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const getHomeUrl = () => window.location.pathname.includes('/pages/') ? '../../index.html' : 'index.html';
+
     // If already logged in, redirect to dashboard
     if (localStorage.getItem('token')) {
-        window.location.href = 'index.html';
+        window.location.href = getHomeUrl();
         return;
     }
 
@@ -20,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const response = await httpClient.post('/auth/login', { email, password });
                 if (response && response.token) {
                     localStorage.setItem('token', response.token);
-                    window.location.href = 'index.html';
+                    window.location.href = getHomeUrl();
                 }
             } catch (error) {
                 errorAlert.style.display = 'block';

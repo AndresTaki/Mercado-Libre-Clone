@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const authLinks = document.getElementById('auth-links');
     const token = localStorage.getItem('token');
     
+    const basePath = window.location.pathname.includes('/pages/') ? '../' : 'pages/';
+    
     if (token) {
         // Authenticated view
         authLinks.innerHTML = `
@@ -13,30 +15,30 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="user-avatar" style="width: 45px; height: 45px; font-size: 18px;">AM</div>
                         <div style="display:flex; flex-direction:column;">
                             <span style="font-weight:600; font-size: 16px;">Andres</span>
-                            <a href="profile.html" style="font-size: 13px; color: var(--meli-blue); text-decoration: none;">Mi perfil ></a>
+                            <a href="${basePath}user/profile.html" style="font-size: 13px; color: var(--meli-blue); text-decoration: none;">Mi perfil ></a>
                         </div>
                     </div>
                     <div class="meli-plus-banner-dropdown">
                         meli+ Vive Mercado Libre como un experto <i class="ph ph-caret-right"></i>
                     </div>
-                    <a href="my-orders.html">Compras</a>
-                    <a href="history.html">Historial</a>
-                    <a href="my-questions.html">Preguntas</a>
-                    <a href="my-reviews.html">Opiniones</a>
+                    <a href="${basePath}user/my-orders.html">Compras</a>
+                    <a href="${basePath}public/history.html">Historial</a>
+                    <a href="${basePath}user/my-questions.html">Preguntas</a>
+                    <a href="${basePath}user/my-reviews.html">Opiniones</a>
                     <hr>
-                    <a href="subscriptions.html">Suscripciones</a>
-                    <a href="play.html" style="display:flex; justify-content:space-between; align-items:center;">Mercado Play <span style="background:var(--meli-green); color:white; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700;">GRATIS</span></a>
+                    <a href="${basePath}user/subscriptions.html">Suscripciones</a>
+                    <a href="${basePath}public/play.html" style="display:flex; justify-content:space-between; align-items:center;">Mercado Play <span style="background:var(--meli-green); color:white; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700;">GRATIS</span></a>
                     <hr>
-                    <a href="publish.html">Vender</a>
-                    <a href="dashboard.html">Resumen</a>
+                    <a href="${basePath}seller/publish.html">Vender</a>
+                    <a href="${basePath}dashboards/dashboard.html">Resumen</a>
                     <hr>
                     <a href="#" id="logout-btn">Salir</a>
                 </div>
             </div>
-            <a href="my-orders.html">Mis compras</a>
-            <a href="favorites.html" style="display:flex; align-items:center; gap:2px;">Favoritos <i class="ph ph-caret-down"></i></a>
-            <a href="notifications.html"><i class="ph ph-bell" style="font-size: 1.2rem;"></i></a>
-            <a href="cart.html"><i class="ph ph-shopping-cart" style="font-size: 1.2rem;"></i></a>
+            <a href="${basePath}user/my-orders.html">Mis compras</a>
+            <a href="${basePath}user/favorites.html" style="display:flex; align-items:center; gap:2px;">Favoritos <i class="ph ph-caret-down"></i></a>
+            <a href="${basePath}user/notifications.html"><i class="ph ph-bell" style="font-size: 1.2rem;"></i></a>
+            <a href="${basePath}checkout/cart.html"><i class="ph ph-shopping-cart" style="font-size: 1.2rem;"></i></a>
         `;
         
         document.getElementById('logout-btn').addEventListener('click', (e) => {
@@ -47,10 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         // Public view
         authLinks.innerHTML = `
-            <a href="register.html">Crea tu cuenta</a>
-            <a href="login.html">Ingresa</a>
-            <a href="#">Mis compras</a>
-            <a href="#"><i class="ph ph-shopping-cart" style="font-size: 1.2rem;"></i></a>
+            <a href="${basePath}auth/register.html">Crea tu cuenta</a>
+            <a href="${basePath}auth/login.html">Ingresa</a>
+            <a href="${basePath}user/my-orders.html">Mis compras</a>
+            <a href="${basePath}checkout/cart.html"><i class="ph ph-shopping-cart" style="font-size: 1.2rem;"></i></a>
         `;
     }
 

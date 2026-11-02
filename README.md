@@ -117,9 +117,31 @@ Tras examinar la base de código, se ha constatado que el programa tiene una est
 │   └── pom.xml               # Configuración de dependencias Maven
 │
 ├── frontend/                 # Vistas y estáticos del Frontend
-│   ├── css/                  # Hojas de estilo
-│   ├── js/                   # Scripts de la aplicación
-│   └── *.html                # Múltiples páginas de e-commerce y administración
+│   ├── index.html            # Landing y catálogo principal
+│   ├── css/                  # Hojas de estilo globales
+│   ├── js/                   # Módulos JavaScript (API client, Auth, Cart, Dashboard)
+│   ├── pages/                # Vistas organizadas por dominio
+│   │   ├── admin/            # Panel administrativo y gestión
+│   │   ├── auth/             # Login, registro y recuperación
+│   │   ├── categories/       # Páginas y catálogo por categoría
+│   │   ├── checkout/         # Carrito y flujo de compra
+│   │   ├── communication/    # Chat, mensajes y soporte
+│   │   ├── components/       # Componentes y plantillas UI
+│   │   ├── dashboards/       # Tableros de métricas y resumen
+│   │   ├── dev/              # Playground y guía de estilos
+│   │   ├── errors/           # Páginas de error (404, 500, etc.)
+│   │   ├── files/            # Administrador de archivos y multimedia
+│   │   ├── finance/          # Facturación, pagos e impuestos
+│   │   ├── inventory/        # Control de stock y movimientos
+│   │   ├── logistics/        # Envíos y transportistas
+│   │   ├── marketing/        # Ofertas, promociones y campañas
+│   │   ├── public/           # Búsqueda, ayuda, legales y detalles
+│   │   ├── reports/          # Reportes y analíticas
+│   │   ├── seller/           # Portal del vendedor y publicaciones
+│   │   ├── settings/         # Configuraciones de la plataforma
+│   │   └── user/             # Perfil del usuario, compras y favoritos
+│   ├── scripts/              # Herramientas y scripts de auditoría
+│   └── vercel.json           # Configuración de despliegue y rewrites
 │
 ├── docker-compose.yml        # Configuración de los servicios Docker
 ├── .env                      # Variables de entorno 

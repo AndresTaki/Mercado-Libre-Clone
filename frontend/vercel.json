@@ -14,6 +14,16 @@
     }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/index.html" }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/login", "destination": "/pages/auth/login.html" },
+    { "source": "/register", "destination": "/pages/auth/register.html" },
+    { "source": "/cart", "destination": "/pages/checkout/cart.html" },
+    { "source": "/checkout", "destination": "/pages/checkout/checkout.html" },
+    { "source": "/profile", "destination": "/pages/user/profile.html" },
+    { "source": "/search", "destination": "/pages/public/search.html" },
+    { "source": "/supermarket", "destination": "/pages/categories/supermarket.html" },
+    { "source": "/fashion", "destination": "/pages/categories/fashion.html" },
+    { "source": "/offers", "destination": "/pages/marketing/offers.html" },
+    { "source": "/help", "destination": "/pages/public/help.html" }
   ]
 }
