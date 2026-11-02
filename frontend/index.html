@@ -1,660 +1,937 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - Productos</title>
+    <meta name="description" content="Mercado Libre Colombia - Envíos Gratis en el día, ofertas increíbles en Tecnología, Moda, Supermercado, Electrodomésticos y millones de productos.">
+    <title>Mercado Libre Colombia - Envíos Gratis en el día y Ofertas Online</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./css/style.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <style>
-        .page-header {
-            background-color: white;
-            padding: 24px 20px;
-            box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
-            margin-bottom: 24px;
-        }
-        .page-header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .page-header h1 {
-            font-size: 24px;
-            font-weight: 600;
-            color: #333;
-        }
-    </style>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/index-modern.css">
 </head>
-<body>
-    <header class="nav-header">
+<body class="modern-index">
+
+    <!-- ==========================================================================
+         TOP HEADER & NAVIGATION
+         ========================================================================== -->
+    <header class="modern-header">
         <div class="nav-container">
+            <!-- Row 1: Brand, Search Omnibox, Meli+ Promo -->
             <div class="nav-top">
-                <a href="./index.html" class="nav-brand" style="display: flex; align-items: center; text-decoration: none; gap: 8px;">
-                    <div style="background: white; width: 45px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
-                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                <a href="./index.html" class="brand-badge" id="brandLogo" aria-label="Mercado Libre Inicio">
+                    <div class="brand-icon-box">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 24px;"></i>
                     </div>
-                    <span style="font-weight: 800; font-size: 20px; color: #333; letter-spacing: -1px; line-height: 1.1; margin-top:2px;">
+                    <span class="brand-text">
                         mercado<br>libre
                     </span>
                 </a>
-                <form action="./pages/public/search.html" method="GET" class="nav-search">
-                    <input type="text" name="q" placeholder="Buscar productos, marcas y más...">
-                    <button type="submit"><i class="ph ph-magnifying-glass" style="font-size: 1.2rem; color: #666;"></i></button>
+
+                <form action="./pages/public/search.html" method="GET" class="modern-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="modern-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="modern-search-btn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
                 </form>
-                <div class="promo-banner">
-                    <span style="color: #d1005a; font-weight: 800; font-style: italic; font-size: 18px;">meli+</span>
-                    <span style="color: #333; margin-left: 5px;">DESDE <strong>$9.900</strong>/MES</span>
-                    <span style="background: white; border-radius: 20px; padding: 5px 15px; font-weight: 700; margin-left: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 5px; color: #333;">
-                        <i class="ph-fill ph-truck" style="color: var(--meli-green); font-size: 18px;"></i> ENVÍOS GRATIS EN TUS COMPRAS
+
+                <a href="#meli-vip" class="header-meli-pill">
+                    <span class="meli-logo-text">meli+</span>
+                    <span class="header-meli-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="header-meli-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 15px;"></i> ENVÍOS GRATIS
                     </span>
-                </div>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-location">
-                    <i class="ph ph-map-pin" style="font-size: 24px;"></i>
-                    <div>
-                        <span class="small">Ingresa tu</span>
-                        <span class="city">ubicación</span>
+
+            <!-- Row 2: Location, Menu Links, User Actions & Cart -->
+            <div class="modern-nav-bottom">
+                <a href="./pages/user/addresses.html" class="location-picker" id="locationPickerBtn">
+                    <i class="ph ph-map-pin" style="font-size: 22px; color: #111;"></i>
+                    <div class="loc-text">
+                        <span class="loc-sub">Enviar a</span>
+                        <span class="loc-city">Colombia</span>
                     </div>
-                </div>
-                <div class="nav-links">
+                </a>
+
+                <nav class="nav-menu-links" aria-label="Categorías y Secciones">
                     <div class="dropdown-container">
-                        <a href="#">Categorías <i class="ph ph-caret-down"></i></a>
+                        <a href="#" class="nav-link-item" style="display: flex; align-items: center; gap: 4px;">
+                            Categorías <i class="ph ph-caret-down" style="font-size: 12px;"></i>
+                        </a>
                         <div class="dropdown-menu">
-                            <a href="./pages/categories/vehicles.html">Vehículos</a>
-                            <a href="./pages/categories/supermarket.html">Supermercado</a>
-                            <a href="./pages/categories/technology.html">Tecnología <i class="ph ph-caret-right" style="float: right;"></i></a>
-                            <a href="./pages/categories/pharmacy.html">Farmacia</a>
-                            <a href="./pages/categories/appliances.html">Electrodomésticos</a>
-                            <a href="./pages/categories/home.html">Hogar y Muebles</a>
-                            <a href="./pages/categories/sports.html">Deportes y Fitness</a>
-                            <a href="./pages/categories/beauty.html">Belleza y Cuidado Personal</a>
-                            <a href="./pages/categories/vehicle-accessories.html">Accesorios para Vehículos</a>
-                            <a href="./pages/categories/tools.html">Herramientas</a>
-                            <a href="./pages/categories/construction.html">Construcción</a>
-                            <a href="./pages/categories/pets.html">Mascotas</a>
-                            <a href="./pages/categories/real-estate.html">Inmuebles</a>
-                            <a href="./pages/categories/international.html">Internacional</a>
-                            <a href="./pages/categories/fashion.html">Moda</a>
-                            <a href="./pages/categories/toys.html">Juegos y Juguetes</a>
-                            <a href="./pages/categories/babies.html">Bebés</a>
-                            <a href="./pages/categories/sustainable.html">Productos Sustentables</a>
-                            <a href="./pages/categories/best-sellers.html">Más vendidos</a>
-                            <a href="./pages/categories/health.html">Salud y Equipamiento Médico</a>
-                            <a href="./pages/categories/industries.html">Industrias y Oficinas</a>
-                            <a href="./pages/categories/services.html">Servicios</a>
+                            <a href="./pages/categories/vehicles.html"><span>Vehículos & Motos</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/supermarket.html"><span>Supermercado</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/technology.html"><span>Tecnología & Celulares</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/appliances.html"><span>Electrodomésticos</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/home.html"><span>Hogar y Muebles</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/fashion.html"><span>Moda & Ropa</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/sports.html"><span>Deportes & Fitness</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/beauty.html"><span>Belleza & Cuidado</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/tools.html"><span>Herramientas & Construcción</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/pets.html"><span>Mascotas</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/toys.html"><span>Juguetes & Bebés</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/best-sellers.html"><span>Más vendidos</span> <i class="ph ph-caret-right"></i></a>
                         </div>
                     </div>
-                    <a href="./pages/marketing/offers.html">Ofertas</a>
-                    <a href="./pages/seller/coupons.html">Cupones</a>
-                    <a href="./pages/categories/supermarket.html" style="position: relative;">
-                        Supermercado
-                        <span class="badge-nuevo">NUEVO</span>
+
+                    <a href="./pages/marketing/offers.html" class="nav-link-item">Ofertas</a>
+                    <a href="./pages/seller/coupons.html" class="nav-link-item">Cupones</a>
+                    <a href="./pages/categories/supermarket.html" class="nav-link-item">
+                        Supermercado <span class="nav-badge-pill">NUEVO</span>
                     </a>
-                    <a href="./pages/categories/fashion.html">Moda</a>
-                    <a href="./pages/seller/publish.html">Vender</a>
-                    <a href="./pages/public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links" id="auth-links">
-                    <a href="./pages/auth/register.html">Crea tu cuenta</a>
-                    <a href="./pages/auth/login.html">Ingresa</a>
-                    <a href="./pages/user/my-orders.html">Mis compras</a>
-                    <a href="./pages/checkout/cart.html" style="position: relative; display: flex; align-items: center;">
+                    <a href="./pages/categories/fashion.html" class="nav-link-item">Moda</a>
+                    <a href="./pages/seller/publish.html" class="nav-link-item">Vender</a>
+                    <a href="./pages/public/help.html" class="nav-link-item">Ayuda / PQR</a>
+                </nav>
+
+                <div class="user-menu-links" id="auth-links">
+                    <a href="./pages/auth/register.html" class="user-link-item">Crea tu cuenta</a>
+                    <a href="./pages/auth/login.html" class="user-link-item">Ingresa</a>
+                    <a href="./pages/user/my-orders.html" class="user-link-item">Mis compras</a>
+                    <a href="./pages/checkout/cart.html" class="cart-icon-btn" aria-label="Carrito de compras">
                         <i class="ph ph-shopping-cart" style="font-size: 20px;"></i>
-                        <span class="cart-counter" style="position: absolute; top: -5px; right: -8px; background: #d1005a; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; font-weight: bold; display: none;">0</span>
+                        <span class="cart-counter cart-counter-bubble" id="cartCounter">0</span>
                     </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="custom-hero" style="position: relative; overflow: hidden; height: 380px;">
-        
-        <div id="heroCarouselTrack" style="display: flex; transition: transform 0.5s ease-in-out; height: 100%; width: 100%;">
+    <!-- ==========================================================================
+         HERO CAROUSEL WITH INTERACTIVE SLIDER
+         ========================================================================== -->
+    <section class="modern-hero-carousel" id="heroCarousel" aria-label="Promociones Principales">
+        <!-- Navigation Arrows -->
+        <button class="hero-arrow-btn hero-arrow-prev" id="heroPrevBtn" aria-label="Slide anterior">
+            <i class="ph ph-caret-left"></i>
+        </button>
+        <button class="hero-arrow-btn hero-arrow-next" id="heroNextBtn" aria-label="Slide siguiente">
+            <i class="ph ph-caret-right"></i>
+        </button>
+
+        <!-- Slides Track -->
+        <div class="hero-track" id="heroTrack">
             
-            <!-- Slide 1 (Current) -->
-            <div class="hero-slide" style="min-width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #99cbee 0%, #e8f5fd 50%, #d8edf9 100%); position: relative; overflow: hidden;">
-                <!-- Background Image overlay -->
-                <div style="position: absolute; right: -10%; top: 0; bottom: 0; width: 60%; background: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1000&auto=format&fit=crop') center/cover; opacity: 0.8; mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%); -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);"></div>
-                
-                <!-- Content -->
-                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 800px; z-index: 2; margin-top: -30px;">
-                    <div style="font-size: 16px; font-weight: 600; color: #333; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase;">
-                        EMPIEZA TU NUEVA RUTINA
-                    </div>
-                    <div style="font-size: 48px; font-weight: 800; color: #111; line-height: 1.1; margin-bottom: 25px; text-transform: uppercase;">
-                        LO ESENCIAL PARA<br>TU DÍA A DÍA
-                    </div>
-                    
-                    <div style="background-color: white; border-radius: 40px; padding: 12px 40px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; width: fit-content;">
-                        <span style="font-size: 12px; font-weight: 600; color: #333; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px;">HASTA</span>
-                        <div style="font-size: 32px; font-weight: 800; color: #333; line-height: 1; letter-spacing: -1px; display: flex; align-items: center; gap: 8px;">
-                            12 CUOTAS
+            <!-- Slide 1: Tech Week 2026 -->
+            <div class="hero-slide" style="background: linear-gradient(105deg, #0b1536 0%, #172a6b 40%, #0052cc 100%);">
+                <div class="slide-content-wrapper">
+                    <div class="slide-text-block">
+                        <span class="slide-eyebrow" style="background: rgba(255, 230, 0, 0.2); color: #FFE600;">
+                            <i class="ph-fill ph-lightning"></i> SEMANA TECH 2026
+                        </span>
+                        <h1 class="slide-title" style="color: white;">
+                            LO ÚLTIMO EN<br><span style="color: #FFE600;">TECNOLOGÍA</span>
+                        </h1>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 17px; margin-bottom: 24px; font-weight: 500;">
+                            Hasta <strong>45% OFF</strong> en computadores, smartphones y audio premium + 12 cuotas sin interés.
+                        </p>
+                        <div class="slide-cta-row">
+                            <a href="./pages/categories/technology.html" class="hero-btn-primary">
+                                Explorar Ofertas <i class="ph ph-arrow-right"></i>
+                            </a>
                         </div>
-                        <span style="font-size: 12px; font-weight: 700; color: #333; margin-top: 2px;">0% INTERÉS</span>
+                    </div>
+                    <div style="flex: 1; display: flex; justify-content: flex-end; position: relative;">
+                        <img 
+                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&q=80" 
+                            alt="Laptops y Tecnología" 
+                            style="width: 440px; height: 300px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.4); transform: rotate(-1.5deg);"
+                        >
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 2 -->
-            <div class="hero-slide" style="min-width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #2b3377 0%, #3483fa 100%); position: relative;">
-                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 650px; z-index: 2;">
-                    <div style="font-size: 34px; font-weight: 800; color: white; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase;">
-                        NUEVA TEMPORADA<br><span style="font-size: 52px; letter-spacing: -1px; color: #FFF159;">MODA Y ESTILO</span>
+            <!-- Slide 2: Moda & Estilo -->
+            <div class="hero-slide" style="background: linear-gradient(105deg, #1f0c29 0%, #4a154b 45%, #881c62 100%);">
+                <div class="slide-content-wrapper">
+                    <div class="slide-text-block">
+                        <span class="slide-eyebrow" style="background: rgba(255, 255, 255, 0.2); color: white;">
+                            <i class="ph-fill ph-sparkle"></i> NUEVA TEMPORADA
+                        </span>
+                        <h2 class="slide-title" style="color: white;">
+                            MODA & ESTILO<br><span style="color: #FF77A9;">COLECCIÓN 2026</span>
+                        </h2>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 17px; margin-bottom: 24px; font-weight: 500;">
+                            Renueva tu closet con las mejores marcas nacionales e internacionales. Envíos gratis en 24h.
+                        </p>
+                        <div class="slide-cta-row">
+                            <a href="./pages/categories/fashion.html" class="hero-btn-primary">
+                                Ver Colección <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
-                    <div style="background-color: #FFF159; border-radius: 40px; padding: 15px 50px; display: inline-block; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; width: fit-content;">
-                        <div style="font-size: 40px; font-weight: 900; color: #2b3377; line-height: 1; letter-spacing: -1px;">HASTA 50% OFF</div>
+                    <div style="flex: 1; display: flex; justify-content: flex-end; position: relative;">
+                        <img 
+                            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80" 
+                            alt="Moda y Tendencias" 
+                            style="width: 440px; height: 300px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.4); transform: rotate(1.5deg);"
+                        >
                     </div>
-                </div>
-                <div style="flex: 1; display: flex; justify-content: center; position: relative; z-index: 1;">
-                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=600&auto=format&fit=crop" alt="Moda y Estilo" style="width: 250px; height: 250px; object-fit: cover; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.3); border: 5px solid rgba(255,255,255,0.9); transform: rotate(-3deg);">
                 </div>
             </div>
 
-            <!-- Slide 3 -->
-            <div class="hero-slide" style="min-width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #111 0%, #333 100%); position: relative;">
-                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 650px; z-index: 2;">
-                    <div style="font-size: 34px; font-weight: 800; color: white; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase;">
-                        SEMANA DE LA<br><span style="font-size: 52px; letter-spacing: -1px; color: #3483fa;">TECNOLOGÍA</span>
+            <!-- Slide 3: Hogar y Confort -->
+            <div class="hero-slide" style="background: linear-gradient(105deg, #093b3b 0%, #0e6251 45%, #16a085 100%);">
+                <div class="slide-content-wrapper">
+                    <div class="slide-text-block">
+                        <span class="slide-eyebrow" style="background: rgba(255, 255, 255, 0.2); color: white;">
+                            <i class="ph-fill ph-house-line"></i> ESPACIOS QUE INSPIRAN
+                        </span>
+                        <h2 class="slide-title" style="color: white;">
+                            REINVENTA TU<br><span style="color: #A3E4D7;">HOGAR & MUEBLES</span>
+                        </h2>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 17px; margin-bottom: 24px; font-weight: 500;">
+                            Sillas ergonómicas, escritorios modernos y decoración con hasta 50% de descuento.
+                        </p>
+                        <div class="slide-cta-row">
+                            <a href="./pages/categories/home.html" class="hero-btn-primary">
+                                Comprar Ahora <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
-                    <div style="background-color: white; border-radius: 40px; padding: 15px 50px; display: inline-block; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; width: fit-content;">
-                        <div style="font-size: 40px; font-weight: 900; color: #111; line-height: 1; letter-spacing: -1px;">MÓVILES Y PCS</div>
+                    <div style="flex: 1; display: flex; justify-content: flex-end; position: relative;">
+                        <img 
+                            src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=700&q=80" 
+                            alt="Hogar y Muebles" 
+                            style="width: 440px; height: 300px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.4);"
+                        >
                     </div>
-                </div>
-                <div style="flex: 1; display: flex; justify-content: center; position: relative; z-index: 1;">
-                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?q=80&w=600&auto=format&fit=crop" alt="Tecnología" style="width: 250px; height: 250px; object-fit: cover; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.3); border: 5px solid rgba(255,255,255,0.9); transform: rotate(2deg);">
                 </div>
             </div>
 
         </div>
 
-        <!-- Carousel dots -->
-        <div id="heroCarouselDots" style="position: absolute; bottom: 65px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2;">
-            <div class="hero-dot" onclick="goToHeroSlide(0)" style="width: 10px; height: 10px; border-radius: 50%; background-color: white; cursor: pointer; transition: background-color 0.3s;"></div>
-            <div class="hero-dot" onclick="goToHeroSlide(1)" style="width: 10px; height: 10px; border-radius: 50%; border: 1px solid white; cursor: pointer; transition: background-color 0.3s;"></div>
-            <div class="hero-dot" onclick="goToHeroSlide(2)" style="width: 10px; height: 10px; border-radius: 50%; border: 1px solid white; cursor: pointer; transition: background-color 0.3s;"></div>
+        <!-- Dots Indicator -->
+        <div class="hero-dots-container" id="heroDotsContainer">
+            <div class="hero-dot-pill active" onclick="goToSlide(0)"></div>
+            <div class="hero-dot-pill" onclick="goToSlide(1)"></div>
+            <div class="hero-dot-pill" onclick="goToSlide(2)"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FLOATING QUICK FEATURES ISLAND (5 CARDS)
+         ========================================================================== -->
+    <div class="quick-features-bar">
+        <div class="quick-features-grid">
+            
+            <a href="./pages/logistics/free-shipping.html" class="feature-card">
+                <div class="feature-icon-wrapper" style="background: rgba(0, 166, 80, 0.12); color: var(--meli-green);">
+                    <i class="ph-fill ph-truck"></i>
+                </div>
+                <div class="feature-card-title">Envíos Gratis</div>
+                <div class="feature-card-desc">Beneficio garantizado en millones de productos seleccionados.</div>
+                <span class="feature-card-link">Ver catálogo <i class="ph ph-caret-right"></i></span>
+            </a>
+
+            <a href="./pages/user/addresses.html" class="feature-card">
+                <div class="feature-icon-wrapper" style="background: rgba(52, 131, 250, 0.12); color: var(--meli-blue);">
+                    <i class="ph-fill ph-map-pin"></i>
+                </div>
+                <div class="feature-card-title">Tu Ubicación</div>
+                <div class="feature-card-desc">Conoce tiempos exactos y tarifas preferenciales de entrega.</div>
+                <span class="feature-card-link">Ingresar ciudad <i class="ph ph-caret-right"></i></span>
+            </a>
+
+            <a href="./pages/categories/under-40k.html" class="feature-card">
+                <div class="feature-icon-wrapper" style="background: rgba(255, 119, 51, 0.12); color: var(--meli-orange);">
+                    <i class="ph-fill ph-tag"></i>
+                </div>
+                <div class="feature-card-title">Menos de $40.000</div>
+                <div class="feature-card-desc">Increíbles gangas en productos cotidianos y accesorios.</div>
+                <span class="feature-card-link">Descubrir precios <i class="ph ph-caret-right"></i></span>
+            </a>
+
+            <a href="./pages/user/payment-methods.html" class="feature-card">
+                <div class="feature-icon-wrapper" style="background: rgba(162, 63, 201, 0.12); color: #A23FC9;">
+                    <i class="ph-fill ph-credit-card"></i>
+                </div>
+                <div class="feature-card-title">Medios de Pago</div>
+                <div class="feature-card-desc">Paga seguro con tarjetas, PSE, Efecty o cuotas sin interés.</div>
+                <span class="feature-card-link">Conocer métodos <i class="ph ph-caret-right"></i></span>
+            </a>
+
+            <a href="./pages/categories/best-sellers.html" class="feature-card">
+                <div class="feature-icon-wrapper" style="background: rgba(255, 230, 0, 0.25); color: #B38600;">
+                    <i class="ph-fill ph-fire"></i>
+                </div>
+                <div class="feature-card-title">Más Vendidos</div>
+                <div class="feature-card-desc">Explora los productos y artículos en máxima tendencia.</div>
+                <span class="feature-card-link">Ver top 100 <i class="ph ph-caret-right"></i></span>
+            </a>
+
         </div>
     </div>
 
-    <div class="promo-cards-container" style="display: flex; gap: 10px; max-width: 1200px; margin: -45px auto 30px auto; padding: 0 20px; position: relative; z-index: 10; align-items: stretch;">
-        
-        <div class="promo-card" style="flex: 1; background: white; border-radius: 6px; padding: 20px 15px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center;">
-            <h3 style="font-size: 15px; margin-bottom: 15px; font-weight: 600; color: #333; text-align: left; width: 100%;">Envío gratis</h3>
-            <div style="height: 70px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; position: relative; width: 70px;">
-                <div style="position: absolute; background: #FFF159; border-radius: 50%; width: 45px; height: 45px; z-index: 1; top: 10px; left: 10px;"></div>
-                <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 2; position: relative;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-            </div>
-            <p style="font-size: 13px; color: #666; flex-grow: 1; margin-bottom: 15px; line-height: 1.4;">Beneficio por ser tu primera compra.</p>
-            <a href="./pages/logistics/free-shipping.html" class="btn-light-blue" style="width: 100%; padding: 10px 0; font-size: 13px; font-weight: 600; border-radius: 4px; background-color: rgba(65,137,230,.15); color: #3483fa; text-decoration: none; transition: background-color 0.2s;">Mostrar productos</a>
+    <!-- ==========================================================================
+         CATEGORIES STORIES (CIRCLES ROW)
+         ========================================================================== -->
+    <section class="categories-stories-section" aria-label="Explorar por Categoría">
+        <div class="section-header-modern">
+            <h2 class="section-header-title">
+                <i class="ph-fill ph-squares-four" style="color: var(--meli-blue);"></i> Explora por Categorías
+            </h2>
+            <a href="./pages/categories/categories.html" class="section-header-link">
+                Ver todas las categorías <i class="ph ph-arrow-right"></i>
+            </a>
         </div>
-        
-        <div class="promo-card" style="flex: 1; background: white; border-radius: 6px; padding: 20px 15px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center;">
-            <h3 style="font-size: 15px; margin-bottom: 15px; font-weight: 600; color: #333; text-align: left; width: 100%;">Ingresa tu ubicación</h3>
-            <div style="height: 70px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; position: relative; width: 70px;">
-                <div style="position: absolute; background: #FFF159; border-radius: 50%; width: 45px; height: 45px; z-index: 1; top: 10px; left: 10px;"></div>
-                <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 2; position: relative;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            </div>
-            <p style="font-size: 13px; color: #666; flex-grow: 1; margin-bottom: 15px; line-height: 1.4;">Consulta costos y tiempos de entrega.</p>
-            <a href="./pages/user/addresses.html" class="btn-light-blue" style="width: 100%; padding: 10px 0; font-size: 13px; font-weight: 600; border-radius: 4px; background-color: rgba(65,137,230,.15); color: #3483fa; text-decoration: none; transition: background-color 0.2s;">Ingresar ubicación</a>
-        </div>
-        
-        <div class="promo-card" style="flex: 1; background: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400&h=600&auto=format&fit=crop') center/cover; border-radius: 6px; padding: 20px 15px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; overflow: hidden;">
-            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%, transparent 100%); z-index: 1;"></div>
+
+        <div class="categories-scroll-track">
             
-            <div style="z-index: 2; width: 100%;">
-                <div style="font-size: 32px; font-weight: 900; color: white; letter-spacing: 2px; margin-bottom: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); font-style: italic;">DEJAVU</div>
-                <a href="#" style="width: 100%; padding: 10px 0; font-size: 13px; font-weight: 600; border-radius: 4px; background-color: #3483fa; color: white; text-decoration: none; transition: background-color 0.2s; display: block;">Ver gratis</a>
+            <a href="./pages/categories/technology.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #EBF3FF; color: #3483FA;">
+                    <i class="ph ph-laptop"></i>
+                </div>
+                <span class="category-circle-label">Tecnología</span>
+            </a>
+
+            <a href="./pages/categories/fashion.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #FDF2F8; color: #D1005A;">
+                    <i class="ph ph-t-shirt"></i>
+                </div>
+                <span class="category-circle-label">Moda</span>
+            </a>
+
+            <a href="./pages/categories/supermarket.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #ECFDF5; color: #00A650;">
+                    <i class="ph ph-basket"></i>
+                </div>
+                <span class="category-circle-label">Supermercado</span>
+            </a>
+
+            <a href="./pages/categories/home.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #FFFBEB; color: #D97706;">
+                    <i class="ph ph-armchair"></i>
+                </div>
+                <span class="category-circle-label">Hogar</span>
+            </a>
+
+            <a href="./pages/categories/appliances.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #F3F4F6; color: #4B5563;">
+                    <i class="ph ph-plug"></i>
+                </div>
+                <span class="category-circle-label">Electro</span>
+            </a>
+
+            <a href="./pages/categories/sports.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #EFF6FF; color: #2563EB;">
+                    <i class="ph ph-barbell"></i>
+                </div>
+                <span class="category-circle-label">Deportes</span>
+            </a>
+
+            <a href="./pages/categories/beauty.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #FFF1F2; color: #E11D48;">
+                    <i class="ph ph-flower"></i>
+                </div>
+                <span class="category-circle-label">Belleza</span>
+            </a>
+
+            <a href="./pages/categories/vehicles.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #F5F3FF; color: #7C3AED;">
+                    <i class="ph ph-car"></i>
+                </div>
+                <span class="category-circle-label">Vehículos</span>
+            </a>
+
+            <a href="./pages/categories/tools.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #FEF3C7; color: #B45309;">
+                    <i class="ph ph-wrench"></i>
+                </div>
+                <span class="category-circle-label">Herramientas</span>
+            </a>
+
+            <a href="./pages/categories/toys.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #FCE7F3; color: #DB2777;">
+                    <i class="ph ph-game-controller"></i>
+                </div>
+                <span class="category-circle-label">Juguetes</span>
+            </a>
+
+            <a href="./pages/categories/pets.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #ECFDF5; color: #059669;">
+                    <i class="ph ph-paw-print"></i>
+                </div>
+                <span class="category-circle-label">Mascotas</span>
+            </a>
+
+            <a href="./pages/seller/coupons.html" class="category-story-card">
+                <div class="category-circle-avatar" style="background: #FFFBEB; color: #F59E0B;">
+                    <i class="ph ph-ticket"></i>
+                </div>
+                <span class="category-circle-label">Cupones</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         OFERTAS DEL DÍA / FLASH DEALS
+         ========================================================================== -->
+    <section class="product-showcase-section" aria-label="Ofertas del Día">
+        <div class="section-header-modern">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <h2 class="section-header-title">
+                    <i class="ph-fill ph-fire" style="color: var(--meli-orange);"></i> Ofertas del Día
+                </h2>
+                <div class="countdown-box" id="flashTimer">
+                    <i class="ph-bold ph-clock"></i> Termina en: <span id="timerText">05h 24m 12s</span>
+                </div>
+            </div>
+            <a href="./pages/marketing/offers.html" class="section-header-link">
+                Ver todas las ofertas <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="modern-product-grid">
+            
+            <!-- Product 1 -->
+            <article class="modern-product-card" onclick="quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">OFERTA DEL DÍA</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80" alt="Silla Presidente Ergonómica" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Silla Presidente Ergonómica Bahia Gris Espuma de Alta Densidad</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 920.000</span>
+                        <span class="price-discount-pill">34% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 600.219</div>
+                    <div class="product-installments-text">6 cuotas de $ 100.036 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="modern-product-card" onclick="quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">OFERTA DEL DÍA</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80" alt="Silla Escritorio Magnux" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Silla Escritorio Ergonómica Magnux Mx2015 Negro Soporte Lumbar</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 1.066.633</span>
+                        <span class="price-discount-pill">71% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 299.900</div>
+                    <div class="product-installments-text">3 cuotas de $ 99.967 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="modern-product-card" onclick="quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">MÁS VENDIDO</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80" alt="Sony WH-1000XM4" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling Negro</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 2.499.900</span>
+                        <span class="price-discount-pill">40% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 1.499.900</div>
+                    <div class="product-installments-text">12 cuotas de $ 124.991 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="modern-product-card" onclick="quickAddProduct(4, 'Silla Gamer Ergonómica Libitium Reclinable', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">HOT SALE</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80" alt="Silla Gamer Libitium" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Silla Gamer Ergonómica Libitium Negro Con Cojines Lumbar y Cuello</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 789.900</span>
+                        <span class="price-discount-pill">29% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 559.900</div>
+                    <div class="product-installments-text">6 cuotas de $ 93.317 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-truck"></i> Envío gratis a todo el país
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(4, 'Silla Gamer Ergonómica Libitium Reclinable', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article class="modern-product-card" onclick="quickAddProduct(5, 'Smartwatch Amazfit GTR 4 Pantalla AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">OFERTA DEL DÍA</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Smartwatch Amazfit" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Reloj Inteligente Amazfit GTR 4 GPS Batería 14 Días</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 949.000</span>
+                        <span class="price-discount-pill">27% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 689.000</div>
+                    <div class="product-installments-text">12 cuotas de $ 57.416 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(5, 'Smartwatch Amazfit GTR 4 Pantalla AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         TWIN FEATURE BANNERS
+         ========================================================================== -->
+    <section class="twin-banners-section" aria-label="Campañas Destacadas">
+        <div class="twin-banners-grid">
+            
+            <a href="./pages/categories/appliances.html" class="twin-banner-card" style="background: linear-gradient(110deg, #60A5FA 0%, #3B82F6 50%, #1D4ED8 100%);">
+                <div style="flex: 1.2; padding: 36px 40px; color: white; display: flex; flex-direction: column; justify-content: center; z-index: 2;">
+                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; margin-bottom: 6px;">CLIMATIZACIÓN & ELECTRO</span>
+                    <h3 style="font-size: 26px; font-weight: 900; line-height: 1.1; margin-bottom: 12px;">HASTA 35% OFF<br>EN AIRES Y VENTILADORES</h3>
+                    <span style="font-size: 13px; font-weight: 700; color: #FFE600; display: flex; align-items: center; gap: 4px;">Comprar ahora <i class="ph ph-caret-right"></i></span>
+                </div>
+                <div style="flex: 0.8; position: relative;">
+                    <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=500&auto=format&fit=crop" alt="Climatización" style="width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(to left, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);">
+                </div>
+            </a>
+
+            <a href="./pages/categories/supermarket.html" class="twin-banner-card" style="background: linear-gradient(110deg, #10B981 0%, #059669 50%, #047857 100%);">
+                <div style="flex: 1.2; padding: 36px 40px; color: white; display: flex; flex-direction: column; justify-content: center; z-index: 2;">
+                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; margin-bottom: 6px;">DESPENSA & HOGAR</span>
+                    <h3 style="font-size: 26px; font-weight: 900; line-height: 1.1; margin-bottom: 12px;">SUPERMERCADO<br>HASTA 40% OFF</h3>
+                    <span style="font-size: 13px; font-weight: 700; color: #FFE600; display: flex; align-items: center; gap: 4px;">Llenar carrito <i class="ph ph-caret-right"></i></span>
+                </div>
+                <div style="flex: 0.8; position: relative;">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=500&auto=format&fit=crop" alt="Supermercado" style="width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(to left, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);">
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         MELI+ VIP LUXURY EXPERIENCE
+         ========================================================================== -->
+    <section class="meli-vip-banner" id="meli-vip" aria-label="Suscripción Meli+">
+        <div class="meli-vip-container">
+            <div class="meli-vip-header-row">
+                <div class="meli-vip-title-group">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+                        <span style="font-size: 32px; font-weight: 900; font-style: italic; color: #FF0055; text-shadow: 0 0 20px rgba(255,0,85,0.4);">meli+</span>
+                        <span style="background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 800; letter-spacing: 1px;">TOTAL</span>
+                    </div>
+                    <h3>Vive Mercado Libre como un experto</h3>
+                    <p>Suscríbete desde $9.900 al mes y accede a beneficios exclusivos sin costo adicional.</p>
+                </div>
+                <a href="./pages/user/subscriptions.html" class="meli-vip-btn">
+                    Suscribirme Ahora <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="meli-perks-grid">
+                
+                <div class="perk-card-vip">
+                    <div class="perk-icon-circle">
+                        <i class="ph-fill ph-truck"></i>
+                    </div>
+                    <div class="perk-title">Envíos Gratis</div>
+                    <div class="perk-desc">Sin costo de envío en millones de productos nuevos desde $30.000.</div>
+                </div>
+
+                <div class="perk-card-vip">
+                    <div class="perk-icon-circle">
+                        <i class="ph-fill ph-film-strip"></i>
+                    </div>
+                    <div class="perk-title">Disney+ & Max Incluidos</div>
+                    <div class="perk-desc">Acceso a tus plataformas de streaming favoritas y eventos deportivos en vivo.</div>
+                </div>
+
+                <div class="perk-card-vip">
+                    <div class="perk-icon-circle">
+                        <i class="ph-fill ph-coins"></i>
+                    </div>
+                    <div class="perk-title">Hasta 3% Cashback</div>
+                    <div class="perk-desc">Acumula dinero en Mercado Pago con cada compra realizada en la app.</div>
+                </div>
+
+                <div class="perk-card-vip">
+                    <div class="perk-icon-circle">
+                        <i class="ph-fill ph-credit-card"></i>
+                    </div>
+                    <div class="perk-title">Cuotas Extra 0% Interés</div>
+                    <div class="perk-desc">3 cuotas adicionales sin interés pagando con tarjeta de crédito en compras Meli+.</div>
+                </div>
+
             </div>
         </div>
-        
-        <div class="promo-card" style="flex: 1; background: white; border-radius: 6px; padding: 20px 15px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center;">
-            <h3 style="font-size: 15px; margin-bottom: 15px; font-weight: 600; color: #333; text-align: left; width: 100%;">Medios de pago</h3>
-            <div style="height: 70px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; position: relative; width: 70px;">
-                <div style="position: absolute; background: #FFF159; border-radius: 50%; width: 45px; height: 45px; z-index: 1; top: 10px; left: 10px;"></div>
-                <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 2; position: relative;"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12h-3v5h3z"></path></svg>
+    </section>
+
+    <!-- ==========================================================================
+         TOP TECH & LAPTOPS SHOWCASE
+         ========================================================================== -->
+    <section class="product-showcase-section" aria-label="Lo mejor en Tecnología">
+        <div class="section-header-modern">
+            <h2 class="section-header-title">
+                <i class="ph-fill ph-device-mobile" style="color: var(--meli-blue);"></i> Más Vendidos en Laptops & Computadores
+            </h2>
+            <a href="./pages/categories/technology.html" class="section-header-link">
+                Ver más computadores <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="modern-product-grid">
+            
+            <!-- Laptop 1 -->
+            <article class="modern-product-card" onclick="quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill" style="background: #2563EB;">MÁS VENDIDO</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80" alt="Lenovo Slim 3" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Notebook Lenovo Slim 3 82x700ftlm Plateado 15.6" 16GB SSD 512GB</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 2.271.286</span>
+                        <span class="price-discount-pill">38% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 1.405.530</div>
+                    <div class="product-installments-text">6 cuotas de $ 234.255 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Laptop 2 -->
+            <article class="modern-product-card" onclick="quickAddProduct(13, 'Portátil Asus X1504va Intel Core i5 1334u', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">HOT SALE</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80" alt="Asus X1504va" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Portátil Asus X1504va Intel Core i5 1334u RAM 12GB SSD 512GB</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 3.120.900</span>
+                        <span class="price-discount-pill">40% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 1.849.900</div>
+                    <div class="product-installments-text">12 cuotas de $ 154.158 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(13, 'Portátil Asus X1504va Intel Core i5 1334u', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Laptop 3 -->
+            <article class="modern-product-card" onclick="quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 7 16GB', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill" style="background: #10B981;">RECOMENDADO</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80" alt="HP 255 G10" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Portátil HP 255 G10 Ryzen 3 7320u 16GB RAM 256GB SSD Full HD</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 2.399.000</span>
+                        <span class="price-discount-pill">29% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 1.699.900</div>
+                    <div class="product-installments-text">12 cuotas de $ 141.658 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-truck"></i> Envío gratis nacional
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 7 16GB', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Laptop 4 -->
+            <article class="modern-product-card" onclick="quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">GAMER</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80" alt="HP Victus 15" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Portátil HP Victus 15 Ryzen 7 8GB RAM 512GB SSD RTX 3050</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 4.599.000</span>
+                        <span class="price-discount-pill">41% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 2.699.000</div>
+                    <div class="product-installments-text">12 cuotas de $ 224.917 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Laptop 5 -->
+            <article class="modern-product-card" onclick="quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7 16GB', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
+                <div class="card-top-badges">
+                    <span class="deal-tag-pill">TOP RENDIMIENTO</span>
+                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+                        <i class="ph-bold ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-img-box">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80" alt="Lenovo LOQ RTX 4050" loading="lazy">
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">Lenovo LOQ RTX 4050 Intel Core i7 Serie HX 16GB 512GB SSD</h3>
+                    <div class="price-strike-row">
+                        <span class="price-original-striked">$ 4.439.900</span>
+                        <span class="price-discount-pill">23% OFF</span>
+                    </div>
+                    <div class="price-main-display">$ 3.399.900</div>
+                    <div class="product-installments-text">12 cuotas de $ 283.325 con 0% interés</div>
+                    <div class="shipping-full-badge">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    </div>
+                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7 16GB', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Hidden compatibility container for dynamic JS product loading -->
+    <div id="product-list" style="display: none;"></div>
+
+    <!-- ==========================================================================
+         MODERN TRUST & FOOTER SECTION
+         ========================================================================== -->
+    <footer class="modern-footer">
+        <div class="footer-container">
+            
+            <!-- Value props / trust bar -->
+            <div class="footer-benefits-row">
+                <div class="footer-benefit-item">
+                    <i class="ph-fill ph-credit-card footer-benefit-icon"></i>
+                    <div>
+                        <div class="footer-benefit-title">Paga con tarjeta o efectivo</div>
+                        <div class="footer-benefit-text">Con Mercado Pago tienes cuotas sin interés y protección total del dinero.</div>
+                    </div>
+                </div>
+
+                <div class="footer-benefit-item">
+                    <i class="ph-fill ph-package footer-benefit-icon"></i>
+                    <div>
+                        <div class="footer-benefit-title">Envío gratis desde $30.000</div>
+                        <div class="footer-benefit-text">Al registrarte en Mercado Libre tienes envíos gratis en miles de productos seleccionados.</div>
+                    </div>
+                </div>
+
+                <div class="footer-benefit-item">
+                    <i class="ph-fill ph-shield-check footer-benefit-icon"></i>
+                    <div>
+                        <div class="footer-benefit-title">Seguridad de principio a fin</div>
+                        <div class="footer-benefit-text">¿No te gustó? Te devolvemos el 100% de tu dinero con Compra Protegida.</div>
+                    </div>
+                </div>
+
+                <div class="footer-benefit-item">
+                    <i class="ph-fill ph-device-mobile footer-benefit-icon"></i>
+                    <div>
+                        <div class="footer-benefit-title">Boton de compra rápida</div>
+                        <div class="footer-benefit-text">Compra en 1 click con tus tarjetas y direcciones guardadas de forma segura.</div>
+                    </div>
+                </div>
             </div>
-            <p style="font-size: 13px; color: #666; flex-grow: 1; margin-bottom: 15px; line-height: 1.4;">Paga tus compras de forma rápida y segura.</p>
-            <a href="./pages/user/payment-methods.html" class="btn-light-blue" style="width: 100%; padding: 10px 0; font-size: 13px; font-weight: 600; border-radius: 4px; background-color: rgba(65,137,230,.15); color: #3483fa; text-decoration: none; transition: background-color 0.2s;">Conocer medios de pago</a>
-        </div>
-        
-        <div class="promo-card" style="flex: 1; background: white; border-radius: 6px; padding: 20px 15px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center;">
-            <h3 style="font-size: 15px; margin-bottom: 15px; font-weight: 600; color: #333; text-align: left; width: 100%;">Menos de $40.000</h3>
-            <div style="height: 70px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; position: relative; width: 70px;">
-                <div style="position: absolute; background: #FFF159; border-radius: 50%; width: 45px; height: 45px; z-index: 1; top: 10px; left: 10px;"></div>
-                <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 2; position: relative;"><circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="M16.71 13.88l-3.53 3.54a2 2 0 0 1-2.82 0l-2.65-2.65"></path></svg>
+
+            <!-- Footer Directory Columns -->
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h4>Acerca de</h4>
+                    <ul>
+                        <li><a href="./pages/public/about.html">Quiénes somos</a></li>
+                        <li><a href="./pages/public/help.html">Noticias & Sala de prensa</a></li>
+                        <li><a href="./pages/public/terms.html">Términos y condiciones</a></li>
+                        <li><a href="./pages/public/privacy.html">Privacidad y Seguridad</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Otros sitios</h4>
+                    <ul>
+                        <li><a href="./pages/seller/seller-dashboard.html">Mercado Pago</a></li>
+                        <li><a href="./pages/public/play.html">Mercado Play</a></li>
+                        <li><a href="./pages/logistics/shipments.html">Mercado Envíos</a></li>
+                        <li><a href="./pages/seller/publish.html">Mercado Shops</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Ayuda y Soporte</h4>
+                    <ul>
+                        <li><a href="./pages/public/help.html">Comprar en línea</a></li>
+                        <li><a href="./pages/seller/publish.html">Vender en Mercado Libre</a></li>
+                        <li><a href="./pages/communication/tickets.html">Resolución de problemas</a></li>
+                        <li><a href="./pages/communication/chat.html">Centro de seguridad</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Mi cuenta</h4>
+                    <ul>
+                        <li><a href="./pages/auth/login.html">Iniciar sesión</a></li>
+                        <li><a href="./pages/auth/register.html">Crear cuenta</a></li>
+                        <li><a href="./pages/user/my-orders.html">Mis compras</a></li>
+                        <li><a href="./pages/user/favorites.html">Mis favoritos</a></li>
+                    </ul>
+                </div>
             </div>
-            <p style="font-size: 13px; color: #666; flex-grow: 1; margin-bottom: 15px; line-height: 1.4;">Descubre productos con precios bajos.</p>
-            <a href="./pages/categories/under-40k.html" class="btn-light-blue" style="width: 100%; padding: 10px 0; font-size: 13px; font-weight: 600; border-radius: 4px; background-color: rgba(65,137,230,.15); color: #3483fa; text-decoration: none; transition: background-color 0.2s;">Mostrar productos</a>
-        </div>
-        
-        <div class="promo-card" style="flex: 1; background: white; border-radius: 6px; padding: 20px 15px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center;">
-            <h3 style="font-size: 15px; margin-bottom: 15px; font-weight: 600; color: #333; text-align: left; width: 100%;">Más vendidos</h3>
-            <div style="height: 70px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; position: relative; width: 70px;">
-                <div style="position: absolute; background: #FFF159; border-radius: 50%; width: 45px; height: 45px; z-index: 1; top: 10px; left: 10px;"></div>
-                <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="z-index: 2; position: relative;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+
+            <div class="footer-bottom-copy">
+                Copyright © 2026 MercadoLibre Colombia LTDA. Proyecto educativo demostrativo con arquitectura limpia y diseño moderno.
             </div>
-            <p style="font-size: 13px; color: #666; flex-grow: 1; margin-bottom: 15px; line-height: 1.4;">Explora los productos que son tendencia.</p>
-            <a href="./pages/categories/best-sellers.html" class="btn-light-blue" style="width: 100%; padding: 10px 0; font-size: 13px; font-weight: 600; border-radius: 4px; background-color: rgba(65,137,230,.15); color: #3483fa; text-decoration: none; transition: background-color 0.2s;">Ir a Más vendidos</a>
         </div>
-        
-        <div style="position: absolute; right: 0px; top: 40%; transform: translateY(-50%); background: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer; z-index: 20;">
-            <i class="ph ph-caret-right" style="font-size: 24px; color: #3483fa;"></i>
+    </footer>
+
+    <!-- ==========================================================================
+         FLOATING TOAST NOTIFICATION CONTAINER
+         ========================================================================== -->
+    <div class="modern-toast" id="modernToast" role="alert" aria-live="polite">
+        <i class="ph-fill ph-check-circle" style="color: #00A650; font-size: 24px;"></i>
+        <div style="display: flex; flex-direction: column;">
+            <span style="font-weight: 700; font-size: 13.5px;" id="toastTitle">¡Producto agregado al carrito!</span>
+            <span style="font-size: 12px; color: #A0AEC0;">Listo para proceder con tu compra</span>
         </div>
+        <a href="./pages/checkout/cart.html" class="toast-btn-action">Ver carrito</a>
     </div>
 
-    <div style="max-width: 1200px; margin: 0 auto 30px auto; padding: 0 20px; display: flex; gap: 20px;">
-        <!-- Banner 1 -->
-        <div style="flex: 1; border-radius: 6px; overflow: hidden; display: flex; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.01)'" onmouseout="this.style.transform='scale(1)'">
-            <div style="flex: 1; background: linear-gradient(135deg, #74bdf2 0%, #b2dbf7 100%); padding: 30px 40px; display: flex; flex-direction: column; justify-content: center;">
-                <div style="font-size: 11px; font-weight: 700; color: #333; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px;">HASTA 30% DCTO</div>
-                <div style="font-size: 20px; font-weight: 900; color: #111; line-height: 1.1; margin-bottom: 15px; letter-spacing: -0.5px;">SI CALOR SIENTES<br>OFERTAS TIENES</div>
-                <div style="font-size: 12px; font-weight: 600; color: #333;">Comprar ya &nbsp; ></div>
-            </div>
-            <div style="flex: 1; background: url('https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=400&auto=format&fit=crop') center/cover; position: relative;">
-                <div style="position: absolute; bottom: 20px; right: 20px; background: rgba(255,255,255,0.9); padding: 8px 15px; border-radius: 4px; font-weight: 800; font-size: 14px; color: #f6412d; text-align: center; line-height: 1.1;">PERFECTOS<br><span style="font-size: 12px; color: #111; font-weight: 600;">PARA EL CLIMA</span></div>
-            </div>
-        </div>
-        
-        <!-- Banner 2 -->
-        <div style="flex: 1; border-radius: 6px; overflow: hidden; display: flex; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.01)'" onmouseout="this.style.transform='scale(1)'">
-            <div style="flex: 1.2; background: linear-gradient(135deg, #7b31a3 0%, #a23fc9 100%); padding: 30px 40px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">
-                <div style="font-size: 11px; font-weight: 700; color: white; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px;">TODO EN UN PLAN</div>
-                <div style="font-size: 18px; font-weight: 900; color: white; line-height: 1.2; margin-bottom: 15px;">SUSCRIPCIÓN CON<br>BENEFICIOS ÚNICOS</div>
-                <div style="font-size: 12px; font-weight: 600; color: white;">Ser meli+ &nbsp; ></div>
-            </div>
-            <div style="flex: 0.8; background: #fff159; padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-                <div style="background: #a23fc9; color: white; font-weight: 800; font-style: italic; padding: 4px 15px; border-radius: 20px; font-size: 18px; margin-bottom: 10px;">meli+</div>
-                <div style="font-size: 32px; font-weight: 900; color: #333; line-height: 1; letter-spacing: -1px; text-align: center;">3% <span style="font-size: 20px;">CASHBACK</span></div>
-            </div>
-        </div>
-    </div>
-
-    <main class="main-container" style="margin-top: 0; max-width: 1200px; margin: 0 auto;">
-        
-        <!-- Sillas Slider -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; margin-top: 40px;">
-            <h2 style="font-size: 24px; font-weight: 400; color: #333; display: flex; align-items: center; gap: 10px;">Más vendidos para ti en Sillas, Sofás y Butacos</h2>
-            <div style="display: flex; gap: 5px;">
-                <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #3483fa;"></div>
-                <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #e6e6e6;"></div>
-            </div>
-        </div>
-        
-        <div style="display: flex; gap: 15px; overflow-x: hidden; position: relative; margin-bottom: 40px; padding-bottom: 5px;">
-            <!-- Silla 1 -->
-            <div onclick="addStaticProduct(1, 'Silla Presidente Ergonomica Siilla Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')" style="flex: 0 0 calc(20% - 12px); background: white; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 1px 2px rgba(0,0,0,0.1)'">
-                <img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80" style="width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid #eee;">
-                <div style="padding: 15px; flex: 1; display: flex; flex-direction: column;">
-                    <div style="font-size: 14px; color: #333; font-weight: 400; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Silla Presidente Ergonomica Siilla Bahia Gris Espuma...</div>
-                    <div style="font-size: 12px; color: #999; text-decoration: line-through;">$ 920.000</div>
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
-                        <span style="font-size: 24px; color: #333;">$ 600.219</span>
-                        <span style="font-size: 14px; color: var(--meli-green); font-weight: 600;">34% OFF</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 13px; margin-bottom: 10px;">6 cuotas de $ 100.036 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 12px; font-weight: 600; margin-bottom: 15px;">Cupón $ 20.000 OFF</div>
-                    <div style="margin-top: auto;">
-                        <div style="color: var(--meli-green); font-size: 13px; font-weight: 600;">Envío gratis <span style="font-style: italic; font-weight: 800;"><i class="ph-fill ph-lightning"></i> FULL</span></div>
-                        <div style="color: #999; font-size: 12px;">por ser tu primera compra</div>
-                    </div>
-                </div>
-            </div>
-            <!-- Silla 2 -->
-            <div onclick="addStaticProduct(2, 'Silla Escritorio Ergonomica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')" style="flex: 0 0 calc(20% - 12px); background: white; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 1px 2px rgba(0,0,0,0.1)'">
-                <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80" style="width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid #eee;">
-                <div style="padding: 15px; flex: 1; display: flex; flex-direction: column;">
-                    <div style="font-size: 14px; color: #333; font-weight: 400; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Silla Escritorio Ergonomica Magnux Mx2015 Negro...</div>
-                    <div style="font-size: 12px; color: #999; text-decoration: line-through;">$ 1.066.633</div>
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
-                        <span style="font-size: 24px; color: #333;">$ 299.900</span>
-                        <span style="font-size: 14px; color: var(--meli-green); font-weight: 600;">71% OFF</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 13px; margin-bottom: 10px;">3 cuotas de $ 99.967 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 12px; font-weight: 600; margin-bottom: 15px;">Cupón $ 20.000 OFF</div>
-                    <div style="margin-top: auto;">
-                        <div style="color: var(--meli-green); font-size: 13px; font-weight: 600;">Envío gratis <span style="font-style: italic; font-weight: 800;"><i class="ph-fill ph-lightning"></i> FULL</span></div>
-                        <div style="color: #999; font-size: 12px;">por ser tu primera compra</div>
-                    </div>
-                </div>
-            </div>
-            <!-- Silla 3 -->
-            <div onclick="addStaticProduct(3, 'Silla Ejecutiva Oficina Ergonomica', 154900, 'https://images.unsplash.com/photo-1565058729562-b91129b820fb?w=500&q=80')" style="flex: 0 0 calc(20% - 12px); background: white; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 1px 2px rgba(0,0,0,0.1)'">
-                <img src="https://images.unsplash.com/photo-1565058729562-b91129b820fb?w=500&q=80" style="width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid #eee;">
-                <div style="padding: 15px; flex: 1; display: flex; flex-direction: column;">
-                    <div style="font-size: 14px; color: #333; font-weight: 400; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Silla Ejecutiva Oficina Ergonomica Sillón Para...</div>
-                    <div style="height: 14px; margin-bottom: 5px;"></div>
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
-                        <span style="font-size: 24px; color: #333;">$ 154.900</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 13px; margin-bottom: 10px;">3 cuotas de $ 51.633 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 12px; font-weight: 600; margin-bottom: 15px;">Cupón $ 20.000 OFF</div>
-                    <div style="margin-top: auto;">
-                        <div style="color: var(--meli-green); font-size: 13px; font-weight: 600;">Envío gratis</div>
-                        <div style="color: #999; font-size: 12px;">por ser tu primera compra</div>
-                    </div>
-                </div>
-            </div>
-            <!-- Silla 4 -->
-            <div onclick="addStaticProduct(4, 'Silla Gamer Ergonómica Libitium', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')" style="flex: 0 0 calc(20% - 12px); background: white; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 1px 2px rgba(0,0,0,0.1)'">
-                <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80" style="width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid #eee;">
-                <div style="padding: 15px; flex: 1; display: flex; flex-direction: column;">
-                    <div style="font-size: 14px; color: #333; font-weight: 400; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Silla Gamer Ergonómica Libitium Negro Con...</div>
-                    <div style="height: 14px; margin-bottom: 5px;"></div>
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
-                        <span style="font-size: 24px; color: #333;">$ 559.900</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 13px; margin-bottom: 10px;">6 cuotas de $ 93.317 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 12px; font-weight: 600; margin-bottom: 15px;">Cupón $ 20.000 OFF</div>
-                    <div style="margin-top: auto;">
-                        <div style="color: var(--meli-green); font-size: 13px; font-weight: 600;">Envío gratis</div>
-                        <div style="color: #999; font-size: 12px;">por ser tu primera compra</div>
-                    </div>
-                </div>
-            </div>
-            <!-- Silla 5 -->
-            <div onclick="addStaticProduct(5, 'Silla Oficina Escritorio Ergonómica Giratoria', 169000, 'https://images.unsplash.com/photo-1506434304574-8b6dfac9c488?w=500&q=80')" style="flex: 0 0 calc(20% - 12px); background: white; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 1px 2px rgba(0,0,0,0.1)'">
-                <img src="https://images.unsplash.com/photo-1506434304574-8b6dfac9c488?w=500&q=80" style="width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid #eee;">
-                <div style="padding: 15px; flex: 1; display: flex; flex-direction: column;">
-                    <div style="font-size: 14px; color: #333; font-weight: 400; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Silla Oficina Escritorio Ergonómica Giratoria...</div>
-                    <div style="font-size: 12px; color: #999; text-decoration: line-through;">$ 189.900</div>
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
-                        <span style="font-size: 24px; color: #333;">$ 169.000</span>
-                        <span style="font-size: 14px; color: var(--meli-green); font-weight: 600;">11% OFF</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 13px; margin-bottom: 10px;">6 cuotas de $ 28.167 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 12px; font-weight: 600; margin-bottom: 15px;">Cupón $ 20.000 OFF</div>
-                    <div style="margin-top: auto;">
-                        <div style="color: var(--meli-green); font-size: 13px; font-weight: 600;">Envío gratis</div>
-                        <div style="color: #999; font-size: 12px;">por ser tu primera compra</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div style="position: absolute; right: 0px; top: 40%; transform: translateY(-50%); background: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer; z-index: 20;">
-                <i class="ph ph-caret-right" style="font-size: 24px; color: #3483fa;"></i>
-            </div>
-        </div>
-
-        <!-- Meli+ Banner and Benefits -->
-        <div style="background-color: #d1005a; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; padding: 25px 0;">
-            <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
-                <div style="display: flex; align-items: center; gap: 20px;">
-                    <div style="color: white; font-size: 28px; font-weight: 900; font-style: italic; display: flex; align-items: center;">meli+</div>
-                    <div style="color: white; font-size: 20px; font-weight: 900; letter-spacing: -0.5px;">VIVE MERCADO LIBRE COMO UN EXPERTO</div>
-                </div>
-                <button style="background: white; color: #3483fa; border: none; padding: 12px 25px; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">Suscribirme desde $ 9.900</button>
-            </div>
-        </div>
-        
-        <div style="background-color: white; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; padding: 30px 0 40px 0; border-bottom: 1px solid #e6e6e6; margin-bottom: 40px;">
-            <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; gap: 20px;">
-                <!-- Benefit 1 -->
-                <div style="flex: 1; text-align: center; border-right: 1px solid #eee; padding: 0 10px;">
-                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=200&q=80" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 15px;">
-                    <div style="font-size: 15px; color: #333; font-weight: 600; line-height: 1.3;">Envíos gratis en productos<br>desde $ 30.000</div>
-                </div>
-                <!-- Benefit 2 -->
-                <div style="flex: 1; text-align: center; border-right: 1px solid #eee; padding: 0 10px;">
-                    <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=200&q=80" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 15px;">
-                    <div style="font-size: 15px; color: #333; font-weight: 600; line-height: 1.3;">Las mejores plataformas de<br>entretenimiento</div>
-                </div>
-                <!-- Benefit 3 -->
-                <div style="flex: 1; text-align: center; border-right: 1px solid #eee; padding: 0 10px;">
-                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=200&q=80" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 15px;">
-                    <div style="font-size: 15px; color: #333; font-weight: 600; line-height: 1.3;">Hasta 3% de cashback en<br>Mercado Libre</div>
-                </div>
-                <!-- Benefit 4 -->
-                <div style="flex: 1; text-align: center; padding: 0 10px;">
-                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 15px;">
-                    <div style="font-size: 15px; color: #333; font-weight: 600; line-height: 1.3;">3 cuotas extra sin interés en tus<br>compras</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mercado Play Banner -->
-        <div style="background: url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=1600&auto=format&fit=crop') center/cover; border-radius: 8px; margin-bottom: 40px; display: flex; align-items: stretch; overflow: hidden; position: relative;">
-            <div style="position: absolute; top: 0; bottom: 0; left: 0; width: 60%; background: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 60%, transparent 100%); z-index: 1;"></div>
-            
-            <div style="flex: 1; padding: 40px 60px; display: flex; flex-direction: column; justify-content: center; z-index: 2;">
-                <div style="background-color: #fff159; border-radius: 20px; width: fit-content; padding: 5px 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b3377" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-                    <span style="font-weight: 800; color: #2b3377; font-size: 18px; font-style: italic;">mercado<br><span style="font-size: 14px;">play</span></span>
-                </div>
-                <div style="font-size: 36px; font-weight: 900; color: white; line-height: 1.2; margin-bottom: 20px;">
-                    ¡Series y películas<br>también en TV!
-                </div>
-                <div style="background: var(--meli-green); color: white; padding: 4px 12px; border-radius: 12px; font-weight: 800; font-size: 12px; margin-bottom: 30px; width: fit-content;">GRATIS</div>
-                <button style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5); color: white; padding: 12px 25px; border-radius: 6px; font-weight: 700; font-size: 15px; width: fit-content; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">Ir a Mercado Play</button>
-            </div>
-            
-            <div style="flex: 1; position: relative; z-index: 2;">
-                <div style="position: absolute; top: 20px; left: 0; color: white; font-weight: 600; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">| Uncharted: Fuera del mapa</div>
-            </div>
-        </div>
-
-        <!-- Chasis Slider -->
-        <div style="background: white; border-radius: 8px; padding: 25px 25px 5px 25px; margin-bottom: 40px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 style="font-size: 22px; font-weight: 600; color: #333;">Más vendidos para ti en Chasis</h2>
-                <div style="display: flex; gap: 5px;">
-                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #3483fa;"></div>
-                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #e6e6e6;"></div>
-                </div>
-            </div>
-            
-            <div style="display: flex; gap: 15px; overflow-x: hidden; position: relative; padding-bottom: 20px;">
-                <!-- Product -->
-                <div onclick="addStaticProduct(6, 'Reposapies Central Tvs 100 Sport', 57000, 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=300&q=80" style="width: 100%; height: 180px; object-fit: cover; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Reposapies Central Tvs 100 Sport Pata Lateral...</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 57.000</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">3 cuotas de $ 19.000 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(7, 'Farola Y Carenaje Completo Para Pulsar', 121600, 'https://images.unsplash.com/photo-1558981420-c532902e58b4?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1558981420-c532902e58b4?w=300&q=80" style="width: 100%; height: 180px; object-fit: cover; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Farola Y Carenaje Completo Para Pulsar 200ns Gx...</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 121.600</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">3 cuotas de $ 40.533 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis <span style="font-style: italic; font-weight: 800;"><i class="ph-fill ph-lightning"></i> FULL</span></div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(8, 'Guardabarro Trasero Akt Cr4', 94988, 'https://images.unsplash.com/photo-1558981285-6f0c94958bb6?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?w=300&q=80" style="width: 100%; height: 180px; object-fit: cover; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Guardabarro Trasero Akt Cr4 - Cr 5 Doble Anclaje...</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 105.900</div>
-                    <div style="display: flex; gap: 5px; align-items: center; margin-bottom: 5px;">
-                        <span style="font-size: 20px; color: #333;">$ 94.988</span><span style="font-size: 12px; color: var(--meli-green); font-weight: 600;">10% OFF</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">3 cuotas de $ 31.663 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(9, 'Farola Con Carenaje Para Moto Fz2.0', 113900, 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=80" style="width: 100%; height: 180px; object-fit: cover; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Farola Con Carenaje Para Moto Fz2.0 Gx Motor...</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 113.900</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">3 cuotas de $ 37.967 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis <span style="font-style: italic; font-weight: 800;"><i class="ph-fill ph-lightning"></i> FULL</span></div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(10, 'Tapas Laterales Akt Nkd 125', 46455, 'https://images.unsplash.com/photo-1558981359-219d6364c9c8?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1558981359-219d6364c9c8?w=300&q=80" style="width: 100%; height: 180px; object-fit: cover; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Tapas Laterales Akt Nkd 125 / Sl 125 + Cauchos...</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 48.900</div>
-                    <div style="display: flex; gap: 5px; align-items: center; margin-bottom: 5px;">
-                        <span style="font-size: 20px; color: #333;">$ 46.455</span><span style="font-size: 12px; color: var(--meli-green); font-weight: 600;">5% OFF</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">6 cuotas de $ 7.742 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(11, 'Cojín En Gel Para Moto', 88872, 'https://images.unsplash.com/photo-1558981033-0f0309284409?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1558981033-0f0309284409?w=300&q=80" style="width: 100%; height: 180px; object-fit: cover; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Cojín En Gel Para Moto Viaje Largo Negro</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 105.800</div>
-                    <div style="display: flex; gap: 5px; align-items: center; margin-bottom: 5px;">
-                        <span style="font-size: 20px; color: #333;">$ 88.872</span><span style="font-size: 12px; color: var(--meli-green); font-weight: 600;">16% OFF</span>
-                    </div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">3 cuotas de $ 29.624 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                
-                <div style="position: absolute; right: -10px; top: 35%; transform: translateY(-50%); background: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer; z-index: 20;">
-                    <i class="ph ph-caret-right" style="font-size: 24px; color: #3483fa;"></i>
-                </div>
-            </div>
-        </div>
-
-        <!-- Portátiles Slider -->
-        <div style="background: white; border-radius: 8px; padding: 25px 25px 5px 25px; margin-bottom: 40px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 style="font-size: 22px; font-weight: 600; color: #333;">Más vendidos para ti en Portátiles</h2>
-                <div style="display: flex; gap: 5px;">
-                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #3483fa;"></div>
-                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #e6e6e6;"></div>
-                </div>
-            </div>
-            
-            <div style="display: flex; gap: 15px; overflow-x: hidden; position: relative; padding-bottom: 20px;">
-                <!-- Product -->
-                <div onclick="addStaticProduct(12, 'Notebook Lenovo Slim 3', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80" style="width: 100%; height: 180px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; padding: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Notebook Lenovo Slim 3 82x700ftlm Plateado...</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 2.271.286</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 1.405.530</div>
-                    <div style="background: var(--meli-green); color: white; padding: 2px 6px; border-radius: 3px; font-weight: 600; font-size: 11px; width: fit-content; margin-bottom: 5px;">38% OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">6 cuotas de $ 234.255 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(13, 'Portátil Asus X1504va', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&q=80" style="width: 100%; height: 180px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; padding: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Portátil Asus X1504va-intel Corei5 1334u Ram 12gb...</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 3.120.900</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 1.849.900</div>
-                    <div style="background: var(--meli-green); color: white; padding: 2px 6px; border-radius: 3px; font-weight: 600; font-size: 11px; width: fit-content; margin-bottom: 5px;">40% OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">12 cuotas de $ 154.158 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis <span style="font-style: italic; font-weight: 800;"><i class="ph-fill ph-lightning"></i> FULL</span></div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(14, 'Portátil Hp 255 G10', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=300&q=80" style="width: 100%; height: 180px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; padding: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Portátil Hp 255 G10 Ryzen 3 7320u 16gb 256gb Hd...</div>
-                    <div style="height: 16px;"></div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 1.699.900</div>
-                    <div style="height: 22px;"></div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">12 cuotas de $ 141.658 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(15, 'Portatil Hp Victus 15', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=300&q=80" style="width: 100%; height: 180px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; padding: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Portatil Hp Victus 15 Ryzen 7 7445hs 8gb Ram...</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 4.599.000</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 2.699.000</div>
-                    <div style="background: var(--meli-green); color: white; padding: 2px 6px; border-radius: 3px; font-weight: 600; font-size: 11px; width: fit-content; margin-bottom: 5px;">41% OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">12 cuotas de $ 224.917 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(16, 'Lenovo Loq Rtx 4050', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&q=80" style="width: 100%; height: 180px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; padding: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Lenovo Loq Rtx 4050 Intel Core i7 Serie Hx 16gb...</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 4.439.900</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 3.399.900</div>
-                    <div style="background: var(--meli-green); color: white; padding: 2px 6px; border-radius: 3px; font-weight: 600; font-size: 11px; width: fit-content; margin-bottom: 5px;">23% OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">12 cuotas de $ 283.325 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                <!-- Product -->
-                <div onclick="addStaticProduct(17, 'Portátil Asus Vivobook', 1399900, 'https://images.unsplash.com/photo-1593642702821-c823b2816291?w=300&q=80')" style="flex: 0 0 calc(16.666% - 12.5px); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="https://images.unsplash.com/photo-1593642702821-c823b2816291?w=300&q=80" style="width: 100%; height: 180px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; padding: 10px;">
-                    <div style="font-size: 13px; color: #333; margin-bottom: 5px; height: 36px; overflow: hidden;">Portátil Asus Vivobook Core i3 1215u Ram 8gb...</div>
-                    <div style="font-size: 11px; color: #999; text-decoration: line-through;">$ 2.142.714</div>
-                    <div style="font-size: 20px; color: #333; margin-bottom: 5px;">$ 1.399.900</div>
-                    <div style="background: var(--meli-green); color: white; padding: 2px 6px; border-radius: 3px; font-weight: 600; font-size: 11px; width: fit-content; margin-bottom: 5px;">34% OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; margin-bottom: 5px;">6 cuotas de $ 233.317 con 0% interés</div>
-                    <div style="color: var(--meli-blue); font-size: 11px; font-weight: 600; margin-bottom: 10px;">Cupón $ 20.000 OFF</div>
-                    <div style="color: var(--meli-green); font-size: 12px; font-weight: 600;">Envío gratis</div>
-                </div>
-                
-                <div style="position: absolute; right: -10px; top: 35%; transform: translateY(-50%); background: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer; z-index: 20;">
-                    <i class="ph ph-caret-right" style="font-size: 24px; color: #3483fa;"></i>
-                </div>
-            </div>
-        </div>
-
-        <!-- Entertainment Section -->
-        <div style="background: white; border-radius: 8px; padding: 25px; margin-bottom: 40px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 style="font-size: 22px; font-weight: 600; color: #333;">Beneficios en entretenimiento</h2>
-                <div style="display: flex; gap: 5px;">
-                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #3483fa;"></div>
-                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #e6e6e6;"></div>
-                </div>
-            </div>
-            
-            <div style="display: flex; gap: 15px;">
-                <!-- Disney -->
-                <div style="flex: 1; border-radius: 8px; overflow: hidden; position: relative; height: 250px; background: url('https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?q=80&w=600&auto=format&fit=crop') center/cover; cursor: pointer; box-shadow: inset 0 -100px 100px -20px rgba(0,0,0,0.8);">
-                    <div style="position: absolute; bottom: 20px; left: 20px; display: flex; align-items: center; gap: 15px;">
-                        <div style="background: white; padding: 10px; border-radius: 8px; font-weight: 900; font-size: 24px; color: #1134a6;">Disney+</div>
-                        <div>
-                            <div style="color: white; font-weight: 800; font-size: 18px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Incluido con Meli+ Total</div>
-                            <div style="color: white; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Plan Estándar con anuncios</div>
-                        </div>
-                    </div>
-                </div>
-                <!-- HBO Max -->
-                <div style="flex: 1; border-radius: 8px; overflow: hidden; position: relative; height: 250px; background: url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=600&auto=format&fit=crop') center/cover; cursor: pointer; box-shadow: inset 0 -100px 100px -20px rgba(0,0,0,0.8);">
-                    <div style="position: absolute; bottom: 20px; left: 20px; display: flex; align-items: center; gap: 15px;">
-                        <div style="background: white; padding: 10px; border-radius: 8px; font-weight: 900; font-size: 24px; color: #430d89;">HBO Max</div>
-                        <div>
-                            <div style="color: white; font-weight: 800; font-size: 18px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">15% OFF</div>
-                            <div style="color: white; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">HBO Max</div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Universal+ -->
-                <div style="flex: 1; border-radius: 8px; overflow: hidden; position: relative; height: 250px; background: url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?q=80&w=600&auto=format&fit=crop') center/cover; cursor: pointer; box-shadow: inset 0 -100px 100px -20px rgba(0,0,0,0.8);">
-                    <div style="position: absolute; bottom: 20px; left: 20px; display: flex; align-items: center; gap: 15px;">
-                        <div style="background: #ffeb00; padding: 10px; border-radius: 8px; font-weight: 900; font-size: 24px; color: black;">U+</div>
-                        <div>
-                            <div style="color: #ffeb00; font-size: 12px; font-weight: 800; margin-bottom: 2px;">7 DÍAS GRATIS</div>
-                            <div style="color: white; font-weight: 800; font-size: 18px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">15% OFF</div>
-                            <div style="color: white; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Universal+</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Hidden product list for JS compatibility -->
-        <div class="product-grid" id="product-list" style="display: none;"></div>
-    </main>
-
+    <!-- Scripts -->
     <script src="./js/api.js"></script>
     <script src="./js/cart.js"></script>
     <script src="./js/dashboard.js"></script>
+
+    <!-- Custom Modern Page Script -->
     <script>
-        // Simple inline function for the static mocked products
-        function addStaticProduct(id, title, price, image) {
+        // 1. Toast Notification Handler
+        let toastTimeout;
+        window.showModernToast = function(productTitle) {
+            const toast = document.getElementById('modernToast');
+            const titleEl = document.getElementById('toastTitle');
+            if (!toast) return;
+
+            if (titleEl && productTitle) {
+                titleEl.textContent = `¡${productTitle.substring(0, 32)}... agregado!`;
+            }
+
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+
+            // Bouncing badge animation
+            const counter = document.getElementById('cartCounter');
+            if (counter) {
+                counter.style.animation = 'none';
+                counter.offsetHeight; // trigger reflow
+                counter.style.animation = 'pulseBubble 0.4s ease-out';
+            }
+        };
+
+        // 2. Quick add to cart
+        function quickAddProduct(id, title, price, image) {
             addToCart({
                 id: id,
                 title: title,
@@ -664,87 +941,71 @@
             });
         }
 
-        // Hero Carousel Script
-        let currentHeroSlide = 0;
-        const totalHeroSlides = 20; // Agregando los 20 solicitados
-        const heroTrack = document.getElementById('heroCarouselTrack');
-        const heroDotsContainer = document.getElementById('heroCarouselDots');
-        
-        // --- Generación dinámica de 20 slides y 20 puntos ---
-        if (heroTrack && heroDotsContainer) {
-            const originalSlides = Array.from(heroTrack.children);
-            
-            // Clonar los slides existentes hasta llegar a 20
-            while (heroTrack.children.length < totalHeroSlides) {
-                originalSlides.forEach(slide => {
-                    if (heroTrack.children.length < totalHeroSlides) {
-                        heroTrack.appendChild(slide.cloneNode(true));
-                    }
-                });
-            }
-            
-            // Generar 20 puntos
-            heroDotsContainer.innerHTML = '';
-            for (let i = 0; i < totalHeroSlides; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'hero-dot';
-                dot.onclick = () => goToHeroSlide(i);
-                dot.style.width = '10px';
-                dot.style.height = '10px';
-                dot.style.borderRadius = '50%';
-                dot.style.cursor = 'pointer';
-                dot.style.transition = 'background-color 0.3s';
-                
-                if (i === 0) {
-                    dot.style.backgroundColor = 'white';
-                    dot.style.border = 'none';
-                } else {
-                    dot.style.backgroundColor = 'transparent';
-                    dot.style.border = '1px solid white';
-                }
-                heroDotsContainer.appendChild(dot);
+        // 3. Wishlist Heart Toggle
+        function toggleWishlist(e, btn) {
+            e.stopPropagation();
+            btn.classList.toggle('active');
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('active')) {
+                icon.className = 'ph-fill ph-heart';
+                window.showModernToast('Guardado en tus Favoritos');
+            } else {
+                icon.className = 'ph-bold ph-heart';
             }
         }
 
-        let heroDots = document.querySelectorAll('.hero-dot');
-        let heroInterval;
+        // 4. Hero Carousel Logic
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const heroTrack = document.getElementById('heroTrack');
+        const dots = document.querySelectorAll('.hero-dot-pill');
+        let heroTimer;
 
-        function goToHeroSlide(index) {
-            currentHeroSlide = index;
+        function goToSlide(index) {
+            currentSlide = index;
             if (heroTrack) {
                 heroTrack.style.transform = `translateX(-${index * 100}%)`;
             }
-            
-            heroDots = document.querySelectorAll('.hero-dot');
-            if (heroDots) {
-                heroDots.forEach((dot, i) => {
-                    if (i === index) {
-                        dot.style.backgroundColor = 'white';
-                        dot.style.border = 'none';
-                    } else {
-                        dot.style.backgroundColor = 'transparent';
-                        dot.style.border = '1px solid white';
-                    }
-                });
-            }
-            
-            clearInterval(heroInterval);
-            startHeroCarousel();
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            resetHeroTimer();
         }
 
-        function nextHeroSlide() {
-            let next = (currentHeroSlide + 1) % totalHeroSlides;
-            goToHeroSlide(next);
+        function nextSlide() {
+            const next = (currentSlide + 1) % totalSlides;
+            goToSlide(next);
         }
 
-        function startHeroCarousel() {
-            heroInterval = setInterval(nextHeroSlide, 4000);
+        function prevSlide() {
+            const prev = (currentSlide - 1 + totalSlides) % totalSlides;
+            goToSlide(prev);
         }
 
-        if (heroTrack && heroDots.length > 0) {
-            startHeroCarousel();
+        function resetHeroTimer() {
+            clearInterval(heroTimer);
+            heroTimer = setInterval(nextSlide, 5000);
         }
 
+        const prevBtn = document.getElementById('heroPrevBtn');
+        const nextBtn = document.getElementById('heroNextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+        if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+        resetHeroTimer();
+
+        // 5. Flash Deals Live Countdown Timer
+        let totalSeconds = 5 * 3600 + 24 * 60 + 12; // 05h 24m 12s
+        const timerText = document.getElementById('timerText');
+        if (timerText) {
+            setInterval(() => {
+                if (totalSeconds > 0) totalSeconds--;
+                const h = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+                const m = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+                const s = (totalSeconds % 60).toString().padStart(2, '0');
+                timerText.textContent = `${h}h ${m}m ${s}s`;
+            }, 1000);
+        }
     </script>
 </body>
 </html>

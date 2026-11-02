@@ -30,8 +30,12 @@ function addToCart(product) {
     
     saveCart(cart);
     
-    // Optional: Show a toast or notification
-    alert('¡Producto agregado al carrito!');
+    // Show modern toast or fallback to alert
+    if (typeof window.showModernToast === 'function') {
+        window.showModernToast(product.title || '¡Producto agregado al carrito!');
+    } else {
+        alert('¡Producto agregado al carrito!');
+    }
 }
 
 function removeFromCart(productId) {
