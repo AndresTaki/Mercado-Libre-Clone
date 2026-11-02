@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mercado Libre Colombia - Envíos Gratis en el día, ofertas increíbles en Tecnología, Moda, Supermercado, Electrodomésticos y millones de productos.">
-    <title>Mercado Libre Colombia - Envíos Gratis en el día y Ofertas Online</title>
+    <meta name="description" content="Mercado Libre Colombia - Envíos Gratis en el día, ofertas increíbles en Tecnología, Moda, Supermercado y millones de productos.">
+    <title>Mercado Libre Colombia - Envíos Gratis y Ofertas</title>
     <link rel="icon" href="data:,">
     
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,61 +22,61 @@
 <body class="modern-index">
 
     <!-- ==========================================================================
-         TOP HEADER & NAVIGATION
+         TOP HEADER & NAVBAR
          ========================================================================== -->
-    <header class="modern-header">
-        <div class="nav-container">
+    <header class="ml-header">
+        <div class="ml-header-container">
             <!-- Row 1: Brand, Search Omnibox, Meli+ Promo -->
-            <div class="nav-top">
-                <a href="./index.html" class="brand-badge" id="brandLogo" aria-label="Mercado Libre Inicio">
-                    <div class="brand-icon-box">
-                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 24px;"></i>
+            <div class="ml-header-top">
+                <a href="./index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
                     </div>
-                    <span class="brand-text">
+                    <span class="ml-logo-text">
                         mercado<br>libre
                     </span>
                 </a>
 
-                <form action="./pages/public/search.html" method="GET" class="modern-search-form" id="searchForm">
+                <form action="./pages/public/search.html" method="GET" class="ml-search-form" id="searchForm">
                     <input 
                         type="text" 
                         name="q" 
                         id="searchInput"
-                        class="modern-search-input" 
+                        class="ml-search-input" 
                         placeholder="Buscar productos, marcas y más..." 
                         autocomplete="off" 
                         required
                     >
-                    <button type="submit" class="modern-search-btn" aria-label="Buscar">
+                    <button type="submit" class="ml-search-btn" aria-label="Buscar">
                         <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
                     </button>
                 </form>
 
-                <a href="#meli-vip" class="header-meli-pill">
-                    <span class="meli-logo-text">meli+</span>
-                    <span class="header-meli-tag">DESDE <strong>$9.900</strong>/MES</span>
-                    <span class="header-meli-shipping">
-                        <i class="ph-fill ph-truck" style="font-size: 15px;"></i> ENVÍOS GRATIS
+                <a href="#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
                     </span>
                 </a>
             </div>
 
-            <!-- Row 2: Location, Menu Links, User Actions & Cart -->
-            <div class="modern-nav-bottom">
-                <a href="./pages/user/addresses.html" class="location-picker" id="locationPickerBtn">
-                    <i class="ph ph-map-pin" style="font-size: 22px; color: #111;"></i>
-                    <div class="loc-text">
-                        <span class="loc-sub">Enviar a</span>
-                        <span class="loc-city">Colombia</span>
+            <!-- Row 2: Location, Menu Navigation & User Links -->
+            <div class="ml-header-bottom">
+                <a href="./pages/user/addresses.html" class="ml-location-box" id="locationPickerBtn">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Ingresa tu</span>
+                        <span class="ml-location-city">ubicación</span>
                     </div>
                 </a>
 
-                <nav class="nav-menu-links" aria-label="Categorías y Secciones">
-                    <div class="dropdown-container">
-                        <a href="#" class="nav-link-item" style="display: flex; align-items: center; gap: 4px;">
-                            Categorías <i class="ph ph-caret-down" style="font-size: 12px;"></i>
+                <nav class="ml-nav-links" aria-label="Categorías Principales">
+                    <div class="ml-dropdown-container">
+                        <a href="#" class="ml-nav-link">
+                            Categorías <i class="ph ph-caret-down" style="font-size: 11px;"></i>
                         </a>
-                        <div class="dropdown-menu">
+                        <div class="ml-dropdown-menu">
                             <a href="./pages/categories/vehicles.html"><span>Vehículos & Motos</span> <i class="ph ph-caret-right"></i></a>
                             <a href="./pages/categories/supermarket.html"><span>Supermercado</span> <i class="ph ph-caret-right"></i></a>
                             <a href="./pages/categories/technology.html"><span>Tecnología & Celulares</span> <i class="ph ph-caret-right"></i></a>
@@ -85,30 +85,30 @@
                             <a href="./pages/categories/fashion.html"><span>Moda & Ropa</span> <i class="ph ph-caret-right"></i></a>
                             <a href="./pages/categories/sports.html"><span>Deportes & Fitness</span> <i class="ph ph-caret-right"></i></a>
                             <a href="./pages/categories/beauty.html"><span>Belleza & Cuidado</span> <i class="ph ph-caret-right"></i></a>
-                            <a href="./pages/categories/tools.html"><span>Herramientas & Construcción</span> <i class="ph ph-caret-right"></i></a>
+                            <a href="./pages/categories/tools.html"><span>Herramientas</span> <i class="ph ph-caret-right"></i></a>
                             <a href="./pages/categories/pets.html"><span>Mascotas</span> <i class="ph ph-caret-right"></i></a>
                             <a href="./pages/categories/toys.html"><span>Juguetes & Bebés</span> <i class="ph ph-caret-right"></i></a>
                             <a href="./pages/categories/best-sellers.html"><span>Más vendidos</span> <i class="ph ph-caret-right"></i></a>
                         </div>
                     </div>
 
-                    <a href="./pages/marketing/offers.html" class="nav-link-item">Ofertas</a>
-                    <a href="./pages/seller/coupons.html" class="nav-link-item">Cupones</a>
-                    <a href="./pages/categories/supermarket.html" class="nav-link-item">
-                        Supermercado <span class="nav-badge-pill">NUEVO</span>
+                    <a href="./pages/marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="./pages/seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="./pages/categories/supermarket.html" class="ml-nav-link">
+                        Supermercado <span class="ml-badge-green">NUEVO</span>
                     </a>
-                    <a href="./pages/categories/fashion.html" class="nav-link-item">Moda</a>
-                    <a href="./pages/seller/publish.html" class="nav-link-item">Vender</a>
-                    <a href="./pages/public/help.html" class="nav-link-item">Ayuda / PQR</a>
+                    <a href="./pages/categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="./pages/seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="./pages/public/help.html" class="ml-nav-link">Ayuda / PQR</a>
                 </nav>
 
-                <div class="user-menu-links" id="auth-links">
-                    <a href="./pages/auth/register.html" class="user-link-item">Crea tu cuenta</a>
-                    <a href="./pages/auth/login.html" class="user-link-item">Ingresa</a>
-                    <a href="./pages/user/my-orders.html" class="user-link-item">Mis compras</a>
-                    <a href="./pages/checkout/cart.html" class="cart-icon-btn" aria-label="Carrito de compras">
-                        <i class="ph ph-shopping-cart" style="font-size: 20px;"></i>
-                        <span class="cart-counter cart-counter-bubble" id="cartCounter">0</span>
+                <div class="ml-user-links" id="auth-links">
+                    <a href="./pages/auth/register.html" class="ml-user-link">Crea tu cuenta</a>
+                    <a href="./pages/auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="./pages/user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="./pages/checkout/cart.html" class="ml-cart-btn" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
                     </a>
                 </div>
             </div>
@@ -116,429 +116,400 @@
     </header>
 
     <!-- ==========================================================================
-         HERO CAROUSEL WITH INTERACTIVE SLIDER
+         HERO CAROUSEL SLIDER (CLEAN 3 SLIDES & 3 DOTS)
          ========================================================================== -->
-    <section class="modern-hero-carousel" id="heroCarousel" aria-label="Promociones Principales">
+    <section class="ml-hero-slider" id="heroSlider" aria-label="Promociones Principales">
         <!-- Navigation Arrows -->
-        <button class="hero-arrow-btn hero-arrow-prev" id="heroPrevBtn" aria-label="Slide anterior">
+        <button class="ml-hero-arrow ml-hero-arrow-prev" id="heroPrevBtn" aria-label="Anterior">
             <i class="ph ph-caret-left"></i>
         </button>
-        <button class="hero-arrow-btn hero-arrow-next" id="heroNextBtn" aria-label="Slide siguiente">
+        <button class="ml-hero-arrow ml-hero-arrow-next" id="heroNextBtn" aria-label="Siguiente">
             <i class="ph ph-caret-right"></i>
         </button>
 
         <!-- Slides Track -->
-        <div class="hero-track" id="heroTrack">
+        <div class="ml-hero-track" id="heroTrack">
             
-            <!-- Slide 1: Tech Week 2026 -->
-            <div class="hero-slide" style="background: linear-gradient(105deg, #0b1536 0%, #172a6b 40%, #0052cc 100%);">
-                <div class="slide-content-wrapper">
-                    <div class="slide-text-block">
-                        <span class="slide-eyebrow" style="background: rgba(255, 230, 0, 0.2); color: #FFE600;">
+            <!-- Slide 1: Tecnología -->
+            <div class="ml-hero-slide" style="background: linear-gradient(95deg, #0a1738 0%, #152c6b 45%, #0056b3 100%);">
+                <div class="ml-hero-content">
+                    <div class="ml-hero-text">
+                        <span class="ml-hero-tag" style="background: rgba(255, 230, 0, 0.2); color: #FFE600;">
                             <i class="ph-fill ph-lightning"></i> SEMANA TECH 2026
                         </span>
-                        <h1 class="slide-title" style="color: white;">
+                        <h1 class="ml-hero-title">
                             LO ÚLTIMO EN<br><span style="color: #FFE600;">TECNOLOGÍA</span>
                         </h1>
-                        <p style="color: rgba(255,255,255,0.85); font-size: 17px; margin-bottom: 24px; font-weight: 500;">
-                            Hasta <strong>45% OFF</strong> en computadores, smartphones y audio premium + 12 cuotas sin interés.
+                        <p class="ml-hero-desc">
+                            Hasta <strong>45% OFF</strong> en computadores, smartphones y audio premium con 12 cuotas sin interés.
                         </p>
-                        <div class="slide-cta-row">
-                            <a href="./pages/categories/technology.html" class="hero-btn-primary">
-                                Explorar Ofertas <i class="ph ph-arrow-right"></i>
-                            </a>
-                        </div>
+                        <a href="./pages/categories/technology.html" class="ml-hero-btn">
+                            Ver Ofertas <i class="ph ph-arrow-right"></i>
+                        </a>
                     </div>
-                    <div style="flex: 1; display: flex; justify-content: flex-end; position: relative;">
-                        <img 
-                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&q=80" 
-                            alt="Laptops y Tecnología" 
-                            style="width: 440px; height: 300px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.4); transform: rotate(-1.5deg);"
-                        >
+                    <div class="ml-hero-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&q=80" alt="Laptops y Tecnología">
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 2: Moda & Estilo -->
-            <div class="hero-slide" style="background: linear-gradient(105deg, #1f0c29 0%, #4a154b 45%, #881c62 100%);">
-                <div class="slide-content-wrapper">
-                    <div class="slide-text-block">
-                        <span class="slide-eyebrow" style="background: rgba(255, 255, 255, 0.2); color: white;">
+            <!-- Slide 2: Moda -->
+            <div class="ml-hero-slide" style="background: linear-gradient(95deg, #240b2a 0%, #4a154b 45%, #881c62 100%);">
+                <div class="ml-hero-content">
+                    <div class="ml-hero-text">
+                        <span class="ml-hero-tag" style="background: rgba(255, 255, 255, 0.2); color: white;">
                             <i class="ph-fill ph-sparkle"></i> NUEVA TEMPORADA
                         </span>
-                        <h2 class="slide-title" style="color: white;">
+                        <h2 class="ml-hero-title">
                             MODA & ESTILO<br><span style="color: #FF77A9;">COLECCIÓN 2026</span>
                         </h2>
-                        <p style="color: rgba(255,255,255,0.85); font-size: 17px; margin-bottom: 24px; font-weight: 500;">
-                            Renueva tu closet con las mejores marcas nacionales e internacionales. Envíos gratis en 24h.
+                        <p class="ml-hero-desc">
+                            Renueva tu closet con las mejores marcas y calzado exclusivo. Envíos gratis en 24h.
                         </p>
-                        <div class="slide-cta-row">
-                            <a href="./pages/categories/fashion.html" class="hero-btn-primary">
-                                Ver Colección <i class="ph ph-arrow-right"></i>
-                            </a>
-                        </div>
+                        <a href="./pages/categories/fashion.html" class="ml-hero-btn">
+                            Comprar Colección <i class="ph ph-arrow-right"></i>
+                        </a>
                     </div>
-                    <div style="flex: 1; display: flex; justify-content: flex-end; position: relative;">
-                        <img 
-                            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80" 
-                            alt="Moda y Tendencias" 
-                            style="width: 440px; height: 300px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.4); transform: rotate(1.5deg);"
-                        >
+                    <div class="ml-hero-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80" alt="Moda y Calzado">
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 3: Hogar y Confort -->
-            <div class="hero-slide" style="background: linear-gradient(105deg, #093b3b 0%, #0e6251 45%, #16a085 100%);">
-                <div class="slide-content-wrapper">
-                    <div class="slide-text-block">
-                        <span class="slide-eyebrow" style="background: rgba(255, 255, 255, 0.2); color: white;">
+            <!-- Slide 3: Hogar -->
+            <div class="ml-hero-slide" style="background: linear-gradient(95deg, #093b3b 0%, #0e6251 45%, #16a085 100%);">
+                <div class="ml-hero-content">
+                    <div class="ml-hero-text">
+                        <span class="ml-hero-tag" style="background: rgba(255, 255, 255, 0.2); color: white;">
                             <i class="ph-fill ph-house-line"></i> ESPACIOS QUE INSPIRAN
                         </span>
-                        <h2 class="slide-title" style="color: white;">
+                        <h2 class="ml-hero-title">
                             REINVENTA TU<br><span style="color: #A3E4D7;">HOGAR & MUEBLES</span>
                         </h2>
-                        <p style="color: rgba(255,255,255,0.85); font-size: 17px; margin-bottom: 24px; font-weight: 500;">
-                            Sillas ergonómicas, escritorios modernos y decoración con hasta 50% de descuento.
+                        <p class="ml-hero-desc">
+                            Sillas ergonómicas, escritorios y accesorios para trabajar y descansar cómodo.
                         </p>
-                        <div class="slide-cta-row">
-                            <a href="./pages/categories/home.html" class="hero-btn-primary">
-                                Comprar Ahora <i class="ph ph-arrow-right"></i>
-                            </a>
-                        </div>
+                        <a href="./pages/categories/home.html" class="ml-hero-btn">
+                            Ver Muebles <i class="ph ph-arrow-right"></i>
+                        </a>
                     </div>
-                    <div style="flex: 1; display: flex; justify-content: flex-end; position: relative;">
-                        <img 
-                            src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=700&q=80" 
-                            alt="Hogar y Muebles" 
-                            style="width: 440px; height: 300px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.4);"
-                        >
+                    <div class="ml-hero-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=700&q=80" alt="Muebles y Hogar">
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- Dots Indicator -->
-        <div class="hero-dots-container" id="heroDotsContainer">
-            <div class="hero-dot-pill active" onclick="goToSlide(0)"></div>
-            <div class="hero-dot-pill" onclick="goToSlide(1)"></div>
-            <div class="hero-dot-pill" onclick="goToSlide(2)"></div>
+        <!-- 3 Clean Dots Indicator -->
+        <div class="ml-hero-dots" id="heroDots">
+            <div class="ml-hero-dot active" onclick="goToSlide(0)"></div>
+            <div class="ml-hero-dot" onclick="goToSlide(1)"></div>
+            <div class="ml-hero-dot" onclick="goToSlide(2)"></div>
         </div>
     </section>
 
     <!-- ==========================================================================
-         FLOATING QUICK FEATURES ISLAND (5 CARDS)
+         AUTHENTIC MERCADO LIBRE PAYMENT METHODS BAR
          ========================================================================== -->
-    <div class="quick-features-bar">
-        <div class="quick-features-grid">
+    <div class="ml-payment-bar-wrap">
+        <div class="ml-payment-bar">
             
-            <a href="./pages/logistics/free-shipping.html" class="feature-card">
-                <div class="feature-icon-wrapper" style="background: rgba(0, 166, 80, 0.12); color: var(--meli-green);">
-                    <i class="ph-fill ph-truck"></i>
+            <a href="./pages/user/payment-methods.html" class="ml-payment-item">
+                <i class="ph ph-credit-card ml-payment-icon"></i>
+                <div class="ml-payment-info">
+                    <div class="ml-payment-title">Tarjeta de crédito</div>
+                    <div class="ml-payment-sub">Hasta 12 cuotas sin interés</div>
                 </div>
-                <div class="feature-card-title">Envíos Gratis</div>
-                <div class="feature-card-desc">Beneficio garantizado en millones de productos seleccionados.</div>
-                <span class="feature-card-link">Ver catálogo <i class="ph ph-caret-right"></i></span>
             </a>
 
-            <a href="./pages/user/addresses.html" class="feature-card">
-                <div class="feature-icon-wrapper" style="background: rgba(52, 131, 250, 0.12); color: var(--meli-blue);">
-                    <i class="ph-fill ph-map-pin"></i>
+            <a href="./pages/user/payment-methods.html" class="ml-payment-item">
+                <i class="ph ph-bank ml-payment-icon"></i>
+                <div class="ml-payment-info">
+                    <div class="ml-payment-title">Tarjeta de débito</div>
+                    <div class="ml-payment-sub">Paga al instante</div>
                 </div>
-                <div class="feature-card-title">Tu Ubicación</div>
-                <div class="feature-card-desc">Conoce tiempos exactos y tarifas preferenciales de entrega.</div>
-                <span class="feature-card-link">Ingresar ciudad <i class="ph ph-caret-right"></i></span>
             </a>
 
-            <a href="./pages/categories/under-40k.html" class="feature-card">
-                <div class="feature-icon-wrapper" style="background: rgba(255, 119, 51, 0.12); color: var(--meli-orange);">
-                    <i class="ph-fill ph-tag"></i>
+            <a href="./pages/user/payment-methods.html" class="ml-payment-item">
+                <i class="ph ph-money ml-payment-icon"></i>
+                <div class="ml-payment-info">
+                    <div class="ml-payment-title">Efectivo & PSE</div>
+                    <div class="ml-payment-sub">Puntos de pago en el país</div>
                 </div>
-                <div class="feature-card-title">Menos de $40.000</div>
-                <div class="feature-card-desc">Increíbles gangas en productos cotidianos y accesorios.</div>
-                <span class="feature-card-link">Descubrir precios <i class="ph ph-caret-right"></i></span>
             </a>
 
-            <a href="./pages/user/payment-methods.html" class="feature-card">
-                <div class="feature-icon-wrapper" style="background: rgba(162, 63, 201, 0.12); color: #A23FC9;">
-                    <i class="ph-fill ph-credit-card"></i>
+            <a href="./pages/logistics/free-shipping.html" class="ml-payment-item">
+                <i class="ph ph-truck ml-payment-icon" style="color: var(--meli-green);"></i>
+                <div class="ml-payment-info">
+                    <div class="ml-payment-title">Envíos gratis</div>
+                    <div class="ml-payment-sub" style="color: var(--meli-green);">Desde $ 30.000</div>
                 </div>
-                <div class="feature-card-title">Medios de Pago</div>
-                <div class="feature-card-desc">Paga seguro con tarjetas, PSE, Efecty o cuotas sin interés.</div>
-                <span class="feature-card-link">Conocer métodos <i class="ph ph-caret-right"></i></span>
             </a>
 
-            <a href="./pages/categories/best-sellers.html" class="feature-card">
-                <div class="feature-icon-wrapper" style="background: rgba(255, 230, 0, 0.25); color: #B38600;">
-                    <i class="ph-fill ph-fire"></i>
-                </div>
-                <div class="feature-card-title">Más Vendidos</div>
-                <div class="feature-card-desc">Explora los productos y artículos en máxima tendencia.</div>
-                <span class="feature-card-link">Ver top 100 <i class="ph ph-caret-right"></i></span>
+            <a href="./pages/user/payment-methods.html" class="ml-payment-cta">
+                <span>Más beneficios</span> <i class="ph ph-caret-right"></i>
             </a>
 
         </div>
     </div>
 
     <!-- ==========================================================================
-         CATEGORIES STORIES (CIRCLES ROW)
+         CATEGORIES STORY CIRCLES
          ========================================================================== -->
-    <section class="categories-stories-section" aria-label="Explorar por Categoría">
-        <div class="section-header-modern">
-            <h2 class="section-header-title">
-                <i class="ph-fill ph-squares-four" style="color: var(--meli-blue);"></i> Explora por Categorías
+    <section class="ml-categories-section" aria-label="Explorar Categorías">
+        <div class="ml-section-header">
+            <h2 class="ml-section-title">
+                <i class="ph-fill ph-squares-four" style="color: var(--meli-blue);"></i> Categorías Populares
             </h2>
-            <a href="./pages/categories/categories.html" class="section-header-link">
-                Ver todas las categorías <i class="ph ph-arrow-right"></i>
+            <a href="./pages/categories/categories.html" class="ml-section-link">
+                Ver todas <i class="ph ph-arrow-right"></i>
             </a>
         </div>
 
-        <div class="categories-scroll-track">
-            
-            <a href="./pages/categories/technology.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #EBF3FF; color: #3483FA;">
+        <div class="ml-categories-carousel">
+            <a href="./pages/categories/technology.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #3483FA; background: #EBF3FF;">
                     <i class="ph ph-laptop"></i>
                 </div>
-                <span class="category-circle-label">Tecnología</span>
+                <span class="ml-bubble-label">Tecnología</span>
             </a>
 
-            <a href="./pages/categories/fashion.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #FDF2F8; color: #D1005A;">
+            <a href="./pages/categories/fashion.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #D1005A; background: #FDF2F8;">
                     <i class="ph ph-t-shirt"></i>
                 </div>
-                <span class="category-circle-label">Moda</span>
+                <span class="ml-bubble-label">Moda</span>
             </a>
 
-            <a href="./pages/categories/supermarket.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #ECFDF5; color: #00A650;">
+            <a href="./pages/categories/supermarket.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #00A650; background: #ECFDF5;">
                     <i class="ph ph-basket"></i>
                 </div>
-                <span class="category-circle-label">Supermercado</span>
+                <span class="ml-bubble-label">Supermercado</span>
             </a>
 
-            <a href="./pages/categories/home.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #FFFBEB; color: #D97706;">
+            <a href="./pages/categories/home.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #D97706; background: #FFFBEB;">
                     <i class="ph ph-armchair"></i>
                 </div>
-                <span class="category-circle-label">Hogar</span>
+                <span class="ml-bubble-label">Hogar</span>
             </a>
 
-            <a href="./pages/categories/appliances.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #F3F4F6; color: #4B5563;">
+            <a href="./pages/categories/appliances.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #4B5563; background: #F3F4F6;">
                     <i class="ph ph-plug"></i>
                 </div>
-                <span class="category-circle-label">Electro</span>
+                <span class="ml-bubble-label">Electro</span>
             </a>
 
-            <a href="./pages/categories/sports.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #EFF6FF; color: #2563EB;">
+            <a href="./pages/categories/sports.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #2563EB; background: #EFF6FF;">
                     <i class="ph ph-barbell"></i>
                 </div>
-                <span class="category-circle-label">Deportes</span>
+                <span class="ml-bubble-label">Deportes</span>
             </a>
 
-            <a href="./pages/categories/beauty.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #FFF1F2; color: #E11D48;">
+            <a href="./pages/categories/beauty.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #E11D48; background: #FFF1F2;">
                     <i class="ph ph-flower"></i>
                 </div>
-                <span class="category-circle-label">Belleza</span>
+                <span class="ml-bubble-label">Belleza</span>
             </a>
 
-            <a href="./pages/categories/vehicles.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #F5F3FF; color: #7C3AED;">
+            <a href="./pages/categories/vehicles.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #7C3AED; background: #F5F3FF;">
                     <i class="ph ph-car"></i>
                 </div>
-                <span class="category-circle-label">Vehículos</span>
+                <span class="ml-bubble-label">Vehículos</span>
             </a>
 
-            <a href="./pages/categories/tools.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #FEF3C7; color: #B45309;">
+            <a href="./pages/categories/tools.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #B45309; background: #FEF3C7;">
                     <i class="ph ph-wrench"></i>
                 </div>
-                <span class="category-circle-label">Herramientas</span>
+                <span class="ml-bubble-label">Herramientas</span>
             </a>
 
-            <a href="./pages/categories/toys.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #FCE7F3; color: #DB2777;">
+            <a href="./pages/categories/toys.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #DB2777; background: #FCE7F3;">
                     <i class="ph ph-game-controller"></i>
                 </div>
-                <span class="category-circle-label">Juguetes</span>
+                <span class="ml-bubble-label">Juegos</span>
             </a>
 
-            <a href="./pages/categories/pets.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #ECFDF5; color: #059669;">
+            <a href="./pages/categories/pets.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #059669; background: #ECFDF5;">
                     <i class="ph ph-paw-print"></i>
                 </div>
-                <span class="category-circle-label">Mascotas</span>
+                <span class="ml-bubble-label">Mascotas</span>
             </a>
 
-            <a href="./pages/seller/coupons.html" class="category-story-card">
-                <div class="category-circle-avatar" style="background: #FFFBEB; color: #F59E0B;">
+            <a href="./pages/seller/coupons.html" class="ml-category-bubble">
+                <div class="ml-bubble-icon" style="color: #F59E0B; background: #FFFBEB;">
                     <i class="ph ph-ticket"></i>
                 </div>
-                <span class="category-circle-label">Cupones</span>
+                <span class="ml-bubble-label">Cupones</span>
             </a>
-
         </div>
     </section>
 
     <!-- ==========================================================================
          OFERTAS DEL DÍA / FLASH DEALS
          ========================================================================== -->
-    <section class="product-showcase-section" aria-label="Ofertas del Día">
-        <div class="section-header-modern">
-            <div style="display: flex; align-items: center; gap: 14px;">
-                <h2 class="section-header-title">
+    <section class="ml-product-section" aria-label="Ofertas del Día">
+        <div class="ml-section-header">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <h2 class="ml-section-title">
                     <i class="ph-fill ph-fire" style="color: var(--meli-orange);"></i> Ofertas del Día
                 </h2>
-                <div class="countdown-box" id="flashTimer">
-                    <i class="ph-bold ph-clock"></i> Termina en: <span id="timerText">05h 24m 12s</span>
+                <div class="ml-countdown-pill" id="flashTimer">
+                    <i class="ph-bold ph-clock"></i> Termina en: <span id="timerText">04h 28m 15s</span>
                 </div>
             </div>
-            <a href="./pages/marketing/offers.html" class="section-header-link">
-                Ver todas las ofertas <i class="ph ph-arrow-right"></i>
+            <a href="./pages/marketing/offers.html" class="ml-section-link">
+                Ver todas <i class="ph ph-arrow-right"></i>
             </a>
         </div>
 
-        <div class="modern-product-grid">
+        <div class="ml-product-grid">
             
-            <!-- Product 1 -->
-            <article class="modern-product-card" onclick="quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">OFERTA DEL DÍA</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+            <!-- Card 1 -->
+            <article class="ml-card" onclick="quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">OFERTA</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80" alt="Silla Presidente Ergonómica" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Silla Presidente Ergonómica Bahia Gris Espuma de Alta Densidad</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 920.000</span>
-                        <span class="price-discount-pill">34% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Silla Presidente Ergonómica Bahia Gris Espuma de Alta Densidad</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 920.000</span>
+                        <span class="ml-discount-tag">34% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 600.219</div>
-                    <div class="product-installments-text">6 cuotas de $ 100.036 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 600.219</div>
+                    <div class="ml-installments">6 cuotas de $ 100.036 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(1, 'Silla Presidente Ergonómica Bahia Gris', 600219, 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
-            <!-- Product 2 -->
-            <article class="modern-product-card" onclick="quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">OFERTA DEL DÍA</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+            <!-- Card 2 -->
+            <article class="ml-card" onclick="quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">OFERTA</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80" alt="Silla Escritorio Magnux" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Silla Escritorio Ergonómica Magnux Mx2015 Negro Soporte Lumbar</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 1.066.633</span>
-                        <span class="price-discount-pill">71% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Silla Escritorio Ergonómica Magnux Mx2015 Negro Soporte Lumbar</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 1.066.633</span>
+                        <span class="ml-discount-tag">71% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 299.900</div>
-                    <div class="product-installments-text">3 cuotas de $ 99.967 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 299.900</div>
+                    <div class="ml-installments">3 cuotas de $ 99.967 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(2, 'Silla Escritorio Ergonómica Magnux Mx2015', 299900, 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
-            <!-- Product 3 -->
-            <article class="modern-product-card" onclick="quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">MÁS VENDIDO</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+            <!-- Card 3 -->
+            <article class="ml-card" onclick="quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill" style="background: #2563EB;">MÁS VENDIDO</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80" alt="Sony WH-1000XM4" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling Negro</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 2.499.900</span>
-                        <span class="price-discount-pill">40% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling Negro</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 2.499.900</span>
+                        <span class="ml-discount-tag">40% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 1.499.900</div>
-                    <div class="product-installments-text">12 cuotas de $ 124.991 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 1.499.900</div>
+                    <div class="ml-installments">12 cuotas de $ 124.991 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(3, 'Audífonos Bluetooth Sony WH-1000XM4 Noise Cancelling', 1499900, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
-            <!-- Product 4 -->
-            <article class="modern-product-card" onclick="quickAddProduct(4, 'Silla Gamer Ergonómica Libitium Reclinable', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">HOT SALE</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+            <!-- Card 4 -->
+            <article class="ml-card" onclick="quickAddProduct(4, 'Silla Gamer Ergonómica Libitium', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">OFERTA</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80" alt="Silla Gamer Libitium" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Silla Gamer Ergonómica Libitium Negro Con Cojines Lumbar y Cuello</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 789.900</span>
-                        <span class="price-discount-pill">29% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Silla Gamer Ergonómica Libitium Negro Con Cojines Lumbar y Cuello</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 789.900</span>
+                        <span class="ml-discount-tag">29% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 559.900</div>
-                    <div class="product-installments-text">6 cuotas de $ 93.317 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-truck"></i> Envío gratis a todo el país
+                    <div class="ml-price-main">$ 559.900</div>
+                    <div class="ml-installments">6 cuotas de $ 93.317 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-truck"></i> Envío gratis
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(4, 'Silla Gamer Ergonómica Libitium Reclinable', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(4, 'Silla Gamer Ergonómica Libitium', 559900, 'https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
-            <!-- Product 5 -->
-            <article class="modern-product-card" onclick="quickAddProduct(5, 'Smartwatch Amazfit GTR 4 Pantalla AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">OFERTA DEL DÍA</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Guardar en favoritos">
+            <!-- Card 5 -->
+            <article class="ml-card" onclick="quickAddProduct(5, 'Smartwatch Amazfit GTR 4 AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">HOT SALE</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Smartwatch Amazfit" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Reloj Inteligente Amazfit GTR 4 GPS Batería 14 Días</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 949.000</span>
-                        <span class="price-discount-pill">27% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Reloj Inteligente Amazfit GTR 4 GPS Batería 14 Días</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 949.000</span>
+                        <span class="ml-discount-tag">27% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 689.000</div>
-                    <div class="product-installments-text">12 cuotas de $ 57.416 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 689.000</div>
+                    <div class="ml-installments">12 cuotas de $ 57.416 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(5, 'Smartwatch Amazfit GTR 4 Pantalla AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(5, 'Smartwatch Amazfit GTR 4 AMOLED', 689000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
@@ -547,244 +518,203 @@
     </section>
 
     <!-- ==========================================================================
-         TWIN FEATURE BANNERS
+         MELI+ VIP BANNER
          ========================================================================== -->
-    <section class="twin-banners-section" aria-label="Campañas Destacadas">
-        <div class="twin-banners-grid">
-            
-            <a href="./pages/categories/appliances.html" class="twin-banner-card" style="background: linear-gradient(110deg, #60A5FA 0%, #3B82F6 50%, #1D4ED8 100%);">
-                <div style="flex: 1.2; padding: 36px 40px; color: white; display: flex; flex-direction: column; justify-content: center; z-index: 2;">
-                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; margin-bottom: 6px;">CLIMATIZACIÓN & ELECTRO</span>
-                    <h3 style="font-size: 26px; font-weight: 900; line-height: 1.1; margin-bottom: 12px;">HASTA 35% OFF<br>EN AIRES Y VENTILADORES</h3>
-                    <span style="font-size: 13px; font-weight: 700; color: #FFE600; display: flex; align-items: center; gap: 4px;">Comprar ahora <i class="ph ph-caret-right"></i></span>
-                </div>
-                <div style="flex: 0.8; position: relative;">
-                    <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=500&auto=format&fit=crop" alt="Climatización" style="width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(to left, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);">
-                </div>
-            </a>
-
-            <a href="./pages/categories/supermarket.html" class="twin-banner-card" style="background: linear-gradient(110deg, #10B981 0%, #059669 50%, #047857 100%);">
-                <div style="flex: 1.2; padding: 36px 40px; color: white; display: flex; flex-direction: column; justify-content: center; z-index: 2;">
-                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; margin-bottom: 6px;">DESPENSA & HOGAR</span>
-                    <h3 style="font-size: 26px; font-weight: 900; line-height: 1.1; margin-bottom: 12px;">SUPERMERCADO<br>HASTA 40% OFF</h3>
-                    <span style="font-size: 13px; font-weight: 700; color: #FFE600; display: flex; align-items: center; gap: 4px;">Llenar carrito <i class="ph ph-caret-right"></i></span>
-                </div>
-                <div style="flex: 0.8; position: relative;">
-                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=500&auto=format&fit=crop" alt="Supermercado" style="width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(to left, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);">
-                </div>
-            </a>
-
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         MELI+ VIP LUXURY EXPERIENCE
-         ========================================================================== -->
-    <section class="meli-vip-banner" id="meli-vip" aria-label="Suscripción Meli+">
-        <div class="meli-vip-container">
-            <div class="meli-vip-header-row">
-                <div class="meli-vip-title-group">
-                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
-                        <span style="font-size: 32px; font-weight: 900; font-style: italic; color: #FF0055; text-shadow: 0 0 20px rgba(255,0,85,0.4);">meli+</span>
-                        <span style="background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 800; letter-spacing: 1px;">TOTAL</span>
+    <section class="ml-vip-section" id="meli-vip" aria-label="Suscripción Meli+">
+        <div class="ml-vip-banner-box">
+            <div class="ml-vip-header">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                        <span class="ml-vip-logo-text">meli+</span>
+                        <span style="background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 800;">TOTAL</span>
                     </div>
-                    <h3>Vive Mercado Libre como un experto</h3>
-                    <p>Suscríbete desde $9.900 al mes y accede a beneficios exclusivos sin costo adicional.</p>
+                    <h3 style="font-size: 24px; font-weight: 800; margin: 0 0 6px 0;">Vive Mercado Libre como un experto</h3>
+                    <p style="font-size: 14px; color: rgba(255,255,255,0.8); margin: 0;">Suscríbete desde $9.900/mes y accede a beneficios exclusivos.</p>
                 </div>
-                <a href="./pages/user/subscriptions.html" class="meli-vip-btn">
+                <a href="./pages/user/subscriptions.html" class="ml-vip-btn">
                     Suscribirme Ahora <i class="ph ph-arrow-right"></i>
                 </a>
             </div>
 
-            <div class="meli-perks-grid">
-                
-                <div class="perk-card-vip">
-                    <div class="perk-icon-circle">
-                        <i class="ph-fill ph-truck"></i>
-                    </div>
-                    <div class="perk-title">Envíos Gratis</div>
-                    <div class="perk-desc">Sin costo de envío en millones de productos nuevos desde $30.000.</div>
+            <div class="ml-vip-perks">
+                <div class="ml-vip-perk-card">
+                    <div style="color: #FFE600; font-size: 24px; margin-bottom: 8px;"><i class="ph-fill ph-truck"></i></div>
+                    <div class="ml-vip-perk-title">Envíos Gratis</div>
+                    <div class="ml-vip-perk-desc">Sin costo de entrega en millones de productos nuevos desde $30.000.</div>
                 </div>
 
-                <div class="perk-card-vip">
-                    <div class="perk-icon-circle">
-                        <i class="ph-fill ph-film-strip"></i>
-                    </div>
-                    <div class="perk-title">Disney+ & Max Incluidos</div>
-                    <div class="perk-desc">Acceso a tus plataformas de streaming favoritas y eventos deportivos en vivo.</div>
+                <div class="ml-vip-perk-card">
+                    <div style="color: #FFE600; font-size: 24px; margin-bottom: 8px;"><i class="ph-fill ph-film-strip"></i></div>
+                    <div class="ml-vip-perk-title">Disney+ & Max</div>
+                    <div class="ml-vip-perk-desc">Acceso a streaming incluido y eventos deportivos en vivo.</div>
                 </div>
 
-                <div class="perk-card-vip">
-                    <div class="perk-icon-circle">
-                        <i class="ph-fill ph-coins"></i>
-                    </div>
-                    <div class="perk-title">Hasta 3% Cashback</div>
-                    <div class="perk-desc">Acumula dinero en Mercado Pago con cada compra realizada en la app.</div>
+                <div class="ml-vip-perk-card">
+                    <div style="color: #FFE600; font-size: 24px; margin-bottom: 8px;"><i class="ph-fill ph-coins"></i></div>
+                    <div class="ml-vip-perk-title">Hasta 3% Cashback</div>
+                    <div class="ml-vip-perk-desc">Acumula saldo en Mercado Pago con cada compra realizada.</div>
                 </div>
 
-                <div class="perk-card-vip">
-                    <div class="perk-icon-circle">
-                        <i class="ph-fill ph-credit-card"></i>
-                    </div>
-                    <div class="perk-title">Cuotas Extra 0% Interés</div>
-                    <div class="perk-desc">3 cuotas adicionales sin interés pagando con tarjeta de crédito en compras Meli+.</div>
+                <div class="ml-vip-perk-card">
+                    <div style="color: #FFE600; font-size: 24px; margin-bottom: 8px;"><i class="ph-fill ph-credit-card"></i></div>
+                    <div class="ml-vip-perk-title">Cuotas Extra 0% Interés</div>
+                    <div class="ml-vip-perk-desc">3 cuotas adicionales sin interés con tarjeta de crédito en compras Meli+.</div>
                 </div>
-
             </div>
         </div>
     </section>
 
     <!-- ==========================================================================
-         TOP TECH & LAPTOPS SHOWCASE
+         TOP TECH & COMPUTING SHOWCASE
          ========================================================================== -->
-    <section class="product-showcase-section" aria-label="Lo mejor en Tecnología">
-        <div class="section-header-modern">
-            <h2 class="section-header-title">
-                <i class="ph-fill ph-device-mobile" style="color: var(--meli-blue);"></i> Más Vendidos en Laptops & Computadores
+    <section class="ml-product-section" aria-label="Lo mejor en Tecnología">
+        <div class="ml-section-header">
+            <h2 class="ml-section-title">
+                <i class="ph-fill ph-laptop" style="color: var(--meli-blue);"></i> Lo Más Vendido en Laptops & Computadores
             </h2>
-            <a href="./pages/categories/technology.html" class="section-header-link">
-                Ver más computadores <i class="ph ph-arrow-right"></i>
+            <a href="./pages/categories/technology.html" class="ml-section-link">
+                Ver más <i class="ph ph-arrow-right"></i>
             </a>
         </div>
 
-        <div class="modern-product-grid">
+        <div class="ml-product-grid">
             
             <!-- Laptop 1 -->
-            <article class="modern-product-card" onclick="quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill" style="background: #2563EB;">MÁS VENDIDO</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+            <article class="ml-card" onclick="quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill" style="background: #2563EB;">MÁS VENDIDO</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80" alt="Lenovo Slim 3" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Notebook Lenovo Slim 3 82x700ftlm Plateado 15.6" 16GB SSD 512GB</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 2.271.286</span>
-                        <span class="price-discount-pill">38% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Notebook Lenovo Slim 3 Plateado 15.6" 16GB SSD 512GB</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 2.271.286</span>
+                        <span class="ml-discount-tag">38% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 1.405.530</div>
-                    <div class="product-installments-text">6 cuotas de $ 234.255 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 1.405.530</div>
+                    <div class="ml-installments">6 cuotas de $ 234.255 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(12, 'Notebook Lenovo Slim 3 Core i5', 1405530, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 2 -->
-            <article class="modern-product-card" onclick="quickAddProduct(13, 'Portátil Asus X1504va Intel Core i5 1334u', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">HOT SALE</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+            <article class="ml-card" onclick="quickAddProduct(13, 'Portátil Asus X1504va Core i5', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">OFERTA</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80" alt="Asus X1504va" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Portátil Asus X1504va Intel Core i5 1334u RAM 12GB SSD 512GB</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 3.120.900</span>
-                        <span class="price-discount-pill">40% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Portátil Asus X1504va Intel Core i5 1334u RAM 12GB SSD 512GB</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 3.120.900</span>
+                        <span class="ml-discount-tag">40% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 1.849.900</div>
-                    <div class="product-installments-text">12 cuotas de $ 154.158 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 1.849.900</div>
+                    <div class="ml-installments">12 cuotas de $ 154.158 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(13, 'Portátil Asus X1504va Intel Core i5 1334u', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(13, 'Portátil Asus X1504va Core i5', 1849900, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 3 -->
-            <article class="modern-product-card" onclick="quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 7 16GB', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill" style="background: #10B981;">RECOMENDADO</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+            <article class="ml-card" onclick="quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 3', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill" style="background: #10B981;">DESTACADO</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80" alt="HP 255 G10" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Portátil HP 255 G10 Ryzen 3 7320u 16GB RAM 256GB SSD Full HD</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 2.399.000</span>
-                        <span class="price-discount-pill">29% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Portátil HP 255 G10 Ryzen 3 7320u 16GB RAM 256GB SSD Full HD</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 2.399.000</span>
+                        <span class="ml-discount-tag">29% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 1.699.900</div>
-                    <div class="product-installments-text">12 cuotas de $ 141.658 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-truck"></i> Envío gratis nacional
+                    <div class="ml-price-main">$ 1.699.900</div>
+                    <div class="ml-installments">12 cuotas de $ 141.658 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-truck"></i> Envío gratis
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 7 16GB', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(14, 'Portátil HP 255 G10 Ryzen 3', 1699900, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 4 -->
-            <article class="modern-product-card" onclick="quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">GAMER</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+            <article class="ml-card" onclick="quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">GAMER</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80" alt="HP Victus 15" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Portátil HP Victus 15 Ryzen 7 8GB RAM 512GB SSD RTX 3050</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 4.599.000</span>
-                        <span class="price-discount-pill">41% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Portátil HP Victus 15 Ryzen 7 8GB RAM 512GB SSD RTX 3050</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 4.599.000</span>
+                        <span class="ml-discount-tag">41% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 2.699.000</div>
-                    <div class="product-installments-text">12 cuotas de $ 224.917 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 2.699.000</div>
+                    <div class="ml-installments">12 cuotas de $ 224.917 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(15, 'Portátil HP Victus 15 Gamer RTX 3050', 2699000, 'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
 
             <!-- Laptop 5 -->
-            <article class="modern-product-card" onclick="quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7 16GB', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
-                <div class="card-top-badges">
-                    <span class="deal-tag-pill">TOP RENDIMIENTO</span>
-                    <button class="card-wishlist-btn" onclick="toggleWishlist(event, this)" aria-label="Favoritos">
+            <article class="ml-card" onclick="quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
+                <div class="ml-card-badge-row">
+                    <span class="ml-badge-pill">ALTO PODER</span>
+                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
                         <i class="ph-bold ph-heart"></i>
                     </button>
                 </div>
-                <div class="product-img-box">
+                <div class="ml-card-img-box">
                     <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80" alt="Lenovo LOQ RTX 4050" loading="lazy">
                 </div>
-                <div class="product-card-body">
-                    <h3 class="product-card-title">Lenovo LOQ RTX 4050 Intel Core i7 Serie HX 16GB 512GB SSD</h3>
-                    <div class="price-strike-row">
-                        <span class="price-original-striked">$ 4.439.900</span>
-                        <span class="price-discount-pill">23% OFF</span>
+                <div class="ml-card-body">
+                    <h3 class="ml-card-title">Lenovo LOQ RTX 4050 Intel Core i7 16GB 512GB SSD</h3>
+                    <div class="ml-price-strikethrough-row">
+                        <span class="ml-price-old">$ 4.439.900</span>
+                        <span class="ml-discount-tag">23% OFF</span>
                     </div>
-                    <div class="price-main-display">$ 3.399.900</div>
-                    <div class="product-installments-text">12 cuotas de $ 283.325 con 0% interés</div>
-                    <div class="shipping-full-badge">
-                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-label">FULL</span>
+                    <div class="ml-price-main">$ 3.399.900</div>
+                    <div class="ml-installments">12 cuotas de $ 283.325 con 0% interés</div>
+                    <div class="ml-shipping-full">
+                        <i class="ph-fill ph-lightning"></i> Envío gratis <span class="full-text">FULL</span>
                     </div>
-                    <button class="btn-card-add-cart" onclick="event.stopPropagation(); quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7 16GB', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
-                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al Carrito
+                    <button class="ml-btn-add-cart" onclick="event.stopPropagation(); quickAddProduct(16, 'Lenovo LOQ RTX 4050 Core i7', 3399900, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80')">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Agregar
                     </button>
                 </div>
             </article>
@@ -796,49 +726,47 @@
     <div id="product-list" style="display: none;"></div>
 
     <!-- ==========================================================================
-         MODERN TRUST & FOOTER SECTION
+         FOOTER
          ========================================================================== -->
-    <footer class="modern-footer">
-        <div class="footer-container">
+    <footer class="ml-footer">
+        <div class="ml-footer-container">
             
-            <!-- Value props / trust bar -->
-            <div class="footer-benefits-row">
-                <div class="footer-benefit-item">
-                    <i class="ph-fill ph-credit-card footer-benefit-icon"></i>
+            <div class="ml-footer-trust-row">
+                <div class="ml-trust-item">
+                    <i class="ph ph-credit-card ml-trust-icon"></i>
                     <div>
-                        <div class="footer-benefit-title">Paga con tarjeta o efectivo</div>
-                        <div class="footer-benefit-text">Con Mercado Pago tienes cuotas sin interés y protección total del dinero.</div>
+                        <div class="ml-trust-title">Paga con tarjeta o efectivo</div>
+                        <div class="ml-trust-desc">Con Mercado Pago tienes cuotas sin interés y protección total.</div>
                     </div>
                 </div>
 
-                <div class="footer-benefit-item">
-                    <i class="ph-fill ph-package footer-benefit-icon"></i>
+                <div class="ml-trust-item">
+                    <i class="ph ph-package ml-trust-icon"></i>
                     <div>
-                        <div class="footer-benefit-title">Envío gratis desde $30.000</div>
-                        <div class="footer-benefit-text">Al registrarte en Mercado Libre tienes envíos gratis en miles de productos seleccionados.</div>
+                        <div class="ml-trust-title">Envío gratis desde $30.000</div>
+                        <div class="ml-trust-desc">Envíos rápidos y seguros a la puerta de tu casa.</div>
                     </div>
                 </div>
 
-                <div class="footer-benefit-item">
-                    <i class="ph-fill ph-shield-check footer-benefit-icon"></i>
+                <div class="ml-trust-item">
+                    <i class="ph ph-shield-check ml-trust-icon"></i>
                     <div>
-                        <div class="footer-benefit-title">Seguridad de principio a fin</div>
-                        <div class="footer-benefit-text">¿No te gustó? Te devolvemos el 100% de tu dinero con Compra Protegida.</div>
+                        <div class="ml-trust-title">Seguridad garantizada</div>
+                        <div class="ml-trust-desc">Compra protegida con devolución del 100% de tu dinero.</div>
                     </div>
                 </div>
 
-                <div class="footer-benefit-item">
-                    <i class="ph-fill ph-device-mobile footer-benefit-icon"></i>
+                <div class="ml-trust-item">
+                    <i class="ph ph-device-mobile ml-trust-icon"></i>
                     <div>
-                        <div class="footer-benefit-title">Boton de compra rápida</div>
-                        <div class="footer-benefit-text">Compra en 1 click con tus tarjetas y direcciones guardadas de forma segura.</div>
+                        <div class="ml-trust-title">Compra en 1 click</div>
+                        <div class="ml-trust-desc">Guarda tus medios de pago y direcciones de forma segura.</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Footer Directory Columns -->
-            <div class="footer-links-grid">
-                <div class="footer-column">
+            <div class="ml-footer-links-grid">
+                <div class="ml-footer-col">
                     <h4>Acerca de</h4>
                     <ul>
                         <li><a href="./pages/public/about.html">Quiénes somos</a></li>
@@ -848,7 +776,7 @@
                     </ul>
                 </div>
 
-                <div class="footer-column">
+                <div class="ml-footer-col">
                     <h4>Otros sitios</h4>
                     <ul>
                         <li><a href="./pages/seller/seller-dashboard.html">Mercado Pago</a></li>
@@ -858,8 +786,8 @@
                     </ul>
                 </div>
 
-                <div class="footer-column">
-                    <h4>Ayuda y Soporte</h4>
+                <div class="ml-footer-col">
+                    <h4>Ayuda</h4>
                     <ul>
                         <li><a href="./pages/public/help.html">Comprar en línea</a></li>
                         <li><a href="./pages/seller/publish.html">Vender en Mercado Libre</a></li>
@@ -868,7 +796,7 @@
                     </ul>
                 </div>
 
-                <div class="footer-column">
+                <div class="ml-footer-col">
                     <h4>Mi cuenta</h4>
                     <ul>
                         <li><a href="./pages/auth/login.html">Iniciar sesión</a></li>
@@ -879,22 +807,22 @@
                 </div>
             </div>
 
-            <div class="footer-bottom-copy">
-                Copyright © 2026 MercadoLibre Colombia LTDA. Proyecto educativo demostrativo con arquitectura limpia y diseño moderno.
+            <div class="ml-footer-copy">
+                Copyright © 2026 MercadoLibre Colombia LTDA. Proyecto demostrativo con diseño y arquitectura moderna.
             </div>
         </div>
     </footer>
 
     <!-- ==========================================================================
-         FLOATING TOAST NOTIFICATION CONTAINER
+         FLOATING TOAST NOTIFICATION
          ========================================================================== -->
-    <div class="modern-toast" id="modernToast" role="alert" aria-live="polite">
-        <i class="ph-fill ph-check-circle" style="color: #00A650; font-size: 24px;"></i>
+    <div class="ml-toast" id="modernToast" role="alert" aria-live="polite">
+        <i class="ph-fill ph-check-circle" style="color: #00A650; font-size: 22px;"></i>
         <div style="display: flex; flex-direction: column;">
-            <span style="font-weight: 700; font-size: 13.5px;" id="toastTitle">¡Producto agregado al carrito!</span>
-            <span style="font-size: 12px; color: #A0AEC0;">Listo para proceder con tu compra</span>
+            <span style="font-weight: 700; font-size: 13px;" id="toastTitle">¡Producto agregado al carrito!</span>
+            <span style="font-size: 11.5px; color: #A0AEC0;">Listo para proceder con tu compra</span>
         </div>
-        <a href="./pages/checkout/cart.html" class="toast-btn-action">Ver carrito</a>
+        <a href="./pages/checkout/cart.html" class="ml-toast-btn">Ver carrito</a>
     </div>
 
     <!-- Scripts -->
@@ -902,17 +830,17 @@
     <script src="./js/cart.js"></script>
     <script src="./js/dashboard.js"></script>
 
-    <!-- Custom Modern Page Script -->
+    <!-- Page Interaction Logic -->
     <script>
-        // 1. Toast Notification Handler
+        // Toast Notification Function
         let toastTimeout;
-        window.showModernToast = function(productTitle) {
+        window.showModernToast = function(title) {
             const toast = document.getElementById('modernToast');
             const titleEl = document.getElementById('toastTitle');
             if (!toast) return;
 
-            if (titleEl && productTitle) {
-                titleEl.textContent = `¡${productTitle.substring(0, 32)}... agregado!`;
+            if (titleEl && title) {
+                titleEl.textContent = `¡${title.substring(0, 30)}... agregado!`;
             }
 
             toast.classList.add('show');
@@ -924,13 +852,12 @@
             // Bouncing badge animation
             const counter = document.getElementById('cartCounter');
             if (counter) {
-                counter.style.animation = 'none';
-                counter.offsetHeight; // trigger reflow
-                counter.style.animation = 'pulseBubble 0.4s ease-out';
+                counter.style.transform = 'scale(1.3)';
+                setTimeout(() => { counter.style.transform = 'scale(1)'; }, 250);
             }
         };
 
-        // 2. Quick add to cart
+        // Quick add to cart
         function quickAddProduct(id, title, price, image) {
             addToCart({
                 id: id,
@@ -941,7 +868,7 @@
             });
         }
 
-        // 3. Wishlist Heart Toggle
+        // Wishlist Toggle
         function toggleWishlist(e, btn) {
             e.stopPropagation();
             btn.classList.toggle('active');
@@ -954,11 +881,11 @@
             }
         }
 
-        // 4. Hero Carousel Logic
+        // Hero Slider Logic (Exactly 3 slides and 3 dots)
         let currentSlide = 0;
         const totalSlides = 3;
         const heroTrack = document.getElementById('heroTrack');
-        const dots = document.querySelectorAll('.hero-dot-pill');
+        const dots = document.querySelectorAll('.ml-hero-dot');
         let heroTimer;
 
         function goToSlide(index) {
@@ -994,8 +921,8 @@
 
         resetHeroTimer();
 
-        // 5. Flash Deals Live Countdown Timer
-        let totalSeconds = 5 * 3600 + 24 * 60 + 12; // 05h 24m 12s
+        // Flash Deals Live Countdown Timer
+        let totalSeconds = 4 * 3600 + 28 * 60 + 15;
         const timerText = document.getElementById('timerText');
         if (timerText) {
             setInterval(() => {
