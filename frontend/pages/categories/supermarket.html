@@ -7,6 +7,59 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .supermarket-hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 0 16px;
+        }
+        .hero-side-img {
+            height: 250px;
+            width: 320px;
+            border-radius: 20px;
+            object-fit: cover;
+        }
+        .hero-center-content {
+            text-align: center;
+        }
+        .hero-pills-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        @media (max-width: 860px) {
+            .hero-img-right {
+                display: none !important;
+            }
+        }
+        @media (max-width: 640px) {
+            .supermarket-hero-container {
+                flex-direction: column !important;
+                gap: 14px !important;
+            }
+            .hero-side-img {
+                width: 100% !important;
+                max-width: 300px !important;
+                height: 150px !important;
+            }
+            .hero-center-content h1 {
+                font-size: 26px !important;
+            }
+            .hero-pills-row {
+                flex-direction: column !important;
+                gap: 8px !important;
+            }
+            .hero-pills-row span {
+                padding: 10px 18px !important;
+                font-size: 15px !important;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="nav-header">
@@ -86,18 +139,18 @@
     </header>
 
     <div class="supermarket-hero">
-        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80" alt="Supermercado Frutas y Verduras" style="height:250px; width:340px; border-radius: 20px; object-fit: cover;">
-            <div style="text-align:center;">
+        <div class="supermarket-hero-container">
+            <img class="hero-side-img hero-img-left" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80" alt="Supermercado Frutas y Verduras">
+            <div class="hero-center-content">
                 <span style="background:var(--meli-yellow); font-weight:700; padding:5px 20px; border-radius:20px; text-transform:uppercase;">supermercado</span>
                 <h1 style="font-size:48px; color:#333; margin:10px 0;">¡NUEVOS PRODUCTOS!</h1>
-                <div style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
+                <div class="hero-pills-row">
                     <span style="background:var(--meli-yellow); color:#333; font-weight:700; padding:15px 30px; border-radius:30px; font-size:18px;">ENVÍOS GRATIS<br><small style="font-size:12px; font-weight:400;">DESDE $60.000</small></span>
                     <span style="background:#4a4a4a; color:white; font-weight:700; padding:15px 30px; border-radius:30px; font-size:18px; display:flex; align-items:center; gap:10px;"><i class="ph-fill ph-truck" style="font-size:24px;"></i> ENVÍOS<br><small style="font-size:12px; font-weight:400;">EN 24/48 HORAS</small></span>
                 </div>
                 <p style="font-size:12px; color:#666; margin-top:15px;">*Ver más en Términos y Condiciones.</p>
             </div>
-            <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80" alt="Supermercado Pasillo" style="height:250px; width:340px; border-radius: 20px; object-fit: cover;">
+            <img class="hero-side-img hero-img-right" src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80" alt="Supermercado Pasillo">
         </div>
     </div>
 

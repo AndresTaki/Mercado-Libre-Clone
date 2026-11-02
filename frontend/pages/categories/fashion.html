@@ -7,6 +7,70 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .fashion-hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 400px;
+        }
+        .fashion-hero-left {
+            flex: 1;
+            padding-left: 50px;
+            text-align: left;
+        }
+        .fashion-brands-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 400px;
+        }
+        .fashion-hero-right {
+            flex: 1;
+            height: 100%;
+            position: relative;
+        }
+        .fashion-hero-right img {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            height: 100%;
+            max-width: 480px;
+            object-fit: cover;
+            border-radius: 20px 0 0 20px;
+        }
+        @media (max-width: 768px) {
+            .fashion-hero-container {
+                flex-direction: column !important;
+                height: auto !important;
+                padding: 24px 16px 0 !important;
+            }
+            .fashion-hero-left {
+                padding-left: 0 !important;
+                text-align: center !important;
+            }
+            .fashion-hero-left h1 {
+                font-size: 38px !important;
+                margin-bottom: 16px !important;
+            }
+            .fashion-brands-grid {
+                margin: 0 auto 16px !important;
+            }
+            .fashion-hero-right {
+                width: 100% !important;
+                height: auto !important;
+                position: static !important;
+            }
+            .fashion-hero-right img {
+                position: static !important;
+                width: 100% !important;
+                max-height: 220px !important;
+                border-radius: 12px !important;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="nav-header">
@@ -86,11 +150,11 @@
     </header>
 
     <div class="fashion-hero" style="position:relative; overflow:hidden; padding: 0;">
-        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 400px;">
-            <div style="flex:1; padding-left: 50px; text-align:left;">
+        <div class="fashion-hero-container">
+            <div class="fashion-hero-left">
                 <h3 style="font-size:18px; color:#5c4e3f; font-weight:600; text-transform:uppercase; margin:0 0 10px 0;">TU ESTILO EMPIEZA AQUÍ</h3>
                 <h1 style="font-size:64px; color:#5c4e3f; font-weight:800; margin:0 0 30px 0; letter-spacing:-2px;">MODA</h1>
-                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:15px; max-width: 400px;">
+                <div class="fashion-brands-grid">
                     <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike" style="height:20px; max-width:60px; object-fit:contain;"></div>
                     <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas" style="height:20px; max-width:60px; object-fit:contain;"></div>
                     <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Levi%27s_logo.svg" alt="Levis" style="height:20px; max-width:60px; object-fit:contain;"></div>
@@ -99,8 +163,8 @@
                     <div style="background:white; border-radius:4px; padding:15px; display:flex; justify-content:center; align-items:center;"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/New_Balance_logo.svg" alt="New Balance" style="height:20px; max-width:60px; object-fit:contain;"></div>
                 </div>
             </div>
-            <div style="flex:1; height:100%; position:relative;">
-                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="Moda Tendencias" style="position:absolute; bottom:0; right:0; height:100%; max-width:480px; object-fit:cover; border-radius: 20px 0 0 20px;">
+            <div class="fashion-hero-right">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="Moda Tendencias">
             </div>
         </div>
     </div>

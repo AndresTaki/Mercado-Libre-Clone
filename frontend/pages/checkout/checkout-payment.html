@@ -38,6 +38,16 @@
         .payment-option { border: 1px solid #ccc; border-radius: 4px; padding: 15px; margin-bottom: 15px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: border-color 0.2s; }
         .payment-option:hover, .payment-option.selected { border-color: #3483fa; }
         .payment-option input[type="radio"] { transform: scale(1.2); }
+
+        @media (max-width: 768px) {
+            .checkout-container { padding: 0 12px; margin: 16px auto; }
+            .form-row { flex-direction: column; gap: 0; }
+            .steps { gap: 4px; }
+            .step { font-size: 12px; }
+            .checkout-card { padding: 20px 16px; }
+            .btn-primary { width: 100%; box-sizing: border-box; text-align: center; }
+            .payment-option { padding: 12px; gap: 10px; }
+        }
     </style>
 </head>
 <body>

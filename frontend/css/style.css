@@ -1361,3 +1361,415 @@ body {
     font-weight: 600;
     pointer-events: none;
 }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE SYSTEM (Mercado Libre Clean Mobile UX)
+   Targeted for smartphones: max-width 900px, 768px, 480px, 360px
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .auth-split {
+        flex-direction: column;
+        gap: 30px;
+        margin: 20px auto;
+        padding: 0 16px;
+    }
+    .auth-split-left h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Viewport & Body */
+    body {
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* --- Navigation Header --- */
+    .nav-header {
+        padding: 8px 10px;
+    }
+    .nav-container {
+        padding: 0 8px;
+    }
+    .nav-top {
+        gap: 8px;
+        margin-bottom: 6px;
+        flex-wrap: nowrap;
+    }
+    .nav-brand span {
+        display: none !important;
+    }
+    .nav-brand div {
+        width: 38px !important;
+        height: 28px !important;
+        border-radius: 10px !important;
+    }
+    .nav-search {
+        height: 38px;
+    }
+    .nav-search input {
+        font-size: 13.5px;
+        padding: 6px 10px;
+    }
+    .nav-search button {
+        padding: 0 10px;
+    }
+    .promo-banner {
+        display: none !important;
+    }
+    .nav-location {
+        display: none !important;
+    }
+    .nav-bottom {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        gap: 12px !important;
+        padding: 6px 0 !important;
+        font-size: 12.5px !important;
+    }
+    .nav-bottom::-webkit-scrollbar {
+        display: none;
+    }
+    .nav-links {
+        gap: 12px !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+    }
+    .nav-user-links {
+        gap: 10px !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    /* --- Product Grids: 2-Columns on Mobile --- */
+    .product-grid,
+    .products-grid,
+    .grid-products {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+    .card {
+        border-radius: 6px !important;
+    }
+    .card-img-placeholder {
+        height: 140px !important;
+        aspect-ratio: auto !important;
+    }
+    .card-info {
+        padding: 10px 8px !important;
+    }
+    .product-title {
+        font-size: 12.5px !important;
+        line-height: 1.3 !important;
+        height: 32px !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+    }
+    .price {
+        font-size: 18px !important;
+    }
+    .discount {
+        font-size: 11px !important;
+    }
+    .installments {
+        font-size: 11px !important;
+        margin-bottom: 4px !important;
+    }
+    .shipping-full {
+        font-size: 10.5px !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* --- Supermarket Page on Mobile --- */
+    .supermarket-hero {
+        padding: 20px 12px !important;
+    }
+    .supermarket-hero > div {
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+    .supermarket-hero img {
+        width: 100% !important;
+        max-width: 320px !important;
+        height: 160px !important;
+    }
+    .supermarket-hero h1 {
+        font-size: 26px !important;
+        margin: 8px 0 !important;
+    }
+    .supermarket-hero span {
+        font-size: 14px !important;
+        padding: 10px 16px !important;
+    }
+    .supermarket-categories {
+        display: flex !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-snap-type: x mandatory !important;
+        scrollbar-width: none !important;
+        gap: 10px !important;
+        padding: 10px 12px !important;
+        margin: 16px auto !important;
+    }
+    .supermarket-categories::-webkit-scrollbar {
+        display: none;
+    }
+    .supermarket-cat-card {
+        flex: 0 0 100px !important;
+        min-width: 100px !important;
+        scroll-snap-align: start !important;
+        padding: 14px 6px !important;
+    }
+    .supermarket-cat-card img {
+        width: 55px !important;
+        height: 55px !important;
+    }
+    .supermarket-cat-card span {
+        font-size: 10px !important;
+    }
+    .supermarket-banner-bottom {
+        padding: 16px 12px !important;
+        margin: 0 10px 30px !important;
+    }
+    .supermarket-banner-bottom div {
+        padding: 20px 16px !important;
+    }
+    .supermarket-banner-bottom h2 {
+        font-size: 22px !important;
+    }
+
+    /* --- Fashion Page on Mobile --- */
+    .fashion-hero {
+        padding: 0 !important;
+        height: auto !important;
+    }
+    .fashion-hero > div {
+        flex-direction: column !important;
+        height: auto !important;
+        padding: 24px 16px 0 !important;
+    }
+    .fashion-hero div[style*="padding-left: 50px"] {
+        padding-left: 0 !important;
+        text-align: center !important;
+    }
+    .fashion-hero h1 {
+        font-size: 38px !important;
+        margin-bottom: 16px !important;
+    }
+    .fashion-hero div[style*="grid-template-columns: repeat(3, 1fr)"] {
+        margin: 0 auto !important;
+    }
+    .fashion-hero img[alt="Moda Tendencias"] {
+        position: static !important;
+        width: 100% !important;
+        max-height: 220px !important;
+        border-radius: 12px !important;
+        margin-top: 16px !important;
+    }
+    .fashion-gender-cards {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding: 0 12px !important;
+        margin: 20px auto !important;
+    }
+    .gender-card {
+        height: 160px !important;
+        padding: 0 20px !important;
+        border-radius: 12px !important;
+    }
+    .gender-badge {
+        font-size: 24px !important;
+        padding: 10px 24px !important;
+    }
+    .fashion-categories {
+        display: flex !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-snap-type: x mandatory !important;
+        scrollbar-width: none !important;
+        gap: 12px !important;
+        padding: 10px 12px !important;
+        margin: 16px auto !important;
+    }
+    .fashion-categories::-webkit-scrollbar {
+        display: none;
+    }
+    .fashion-cat {
+        flex: 0 0 100px !important;
+        min-width: 100px !important;
+        height: 110px !important;
+        scroll-snap-align: start !important;
+        border-radius: 12px !important;
+    }
+    .fashion-cat img {
+        width: 50px !important;
+        height: 50px !important;
+    }
+    .fashion-cat span {
+        font-size: 11px !important;
+    }
+
+    /* --- Cart & Checkout Flow on Mobile --- */
+    .cart-container {
+        flex-direction: column !important;
+        padding: 0 10px !important;
+        margin: 12px auto !important;
+        gap: 14px !important;
+    }
+    .cart-items-section,
+    .cart-summary-section {
+        flex: auto !important;
+        width: 100% !important;
+    }
+    .cart-card {
+        padding: 16px 12px !important;
+        border-radius: 8px !important;
+    }
+    .cart-card-title {
+        font-size: 17px !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 10px !important;
+    }
+    .cart-item {
+        gap: 12px !important;
+        padding: 14px 0 !important;
+    }
+    .cart-item img {
+        width: 72px !important;
+        height: 72px !important;
+        flex-shrink: 0 !important;
+    }
+    .cart-item-title {
+        font-size: 13.5px !important;
+        margin-bottom: 6px !important;
+        line-height: 1.3 !important;
+    }
+    .cart-item-price {
+        font-size: 18px !important;
+        font-weight: 700 !important;
+    }
+    .cart-item-actions {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        margin-top: 10px !important;
+    }
+    .quantity-control {
+        border-radius: 6px !important;
+    }
+    .qty-btn {
+        padding: 8px 14px !important;
+        font-size: 18px !important;
+        min-width: 38px !important;
+        min-height: 38px !important;
+    }
+    .qty-input {
+        width: 36px !important;
+        font-size: 14px !important;
+    }
+    .action-link {
+        font-size: 13px !important;
+        padding: 4px 6px !important;
+    }
+
+    /* Checkout Pages (Address, Payment, Review) */
+    .checkout-header {
+        padding: 14px 10px !important;
+    }
+    .checkout-header h1 {
+        font-size: 20px !important;
+    }
+    .checkout-container {
+        padding: 0 12px !important;
+        margin: 14px auto !important;
+        gap: 12px !important;
+    }
+    .steps {
+        margin-bottom: 16px !important;
+        gap: 4px !important;
+    }
+    .step {
+        font-size: 12px !important;
+    }
+    .checkout-card {
+        padding: 18px 14px !important;
+        border-radius: 8px !important;
+    }
+    .checkout-card h2 {
+        font-size: 18px !important;
+        margin-bottom: 14px !important;
+    }
+    .form-row {
+        flex-direction: column !important;
+        gap: 0 !important;
+    }
+    .form-control {
+        font-size: 15px !important;
+        padding: 12px !important;
+    }
+    .btn-primary {
+        width: 100% !important;
+        padding: 14px 16px !important;
+        font-size: 15px !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Checkout Review Layout */
+    .checkout-container > div[style*="display: flex"] {
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+    .checkout-container div[style*="flex: 2"],
+    .checkout-container div[style*="flex: 1"] {
+        flex: auto !important;
+        width: 100% !important;
+    }
+
+    /* --- Auth Pages --- */
+    .auth-header-yellow {
+        height: 180px !important;
+        padding: 16px !important;
+    }
+    .auth-header-yellow h1 {
+        font-size: 22px !important;
+        margin-top: 20px !important;
+    }
+    .auth-card {
+        margin: -60px 12px 30px !important;
+        padding: 24px 16px !important;
+    }
+
+    /* --- Carousel Component --- */
+    .carousel-container {
+        padding: 0 10px !important;
+    }
+    .carousel-item {
+        flex: 0 0 75% !important;
+        min-width: 220px !important;
+        height: 220px !important;
+    }
+}
+
+/* Extra Small Phones (≤ 360px) */
+@media (max-width: 360px) {
+    .product-grid,
+    .products-grid,
+    .grid-products {
+        grid-template-columns: 1fr !important;
+    }
+    .card-img-placeholder {
+        height: 180px !important;
+    }
+    .supermarket-hero h1 {
+        font-size: 22px !important;
+    }
+}

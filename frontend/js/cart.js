@@ -74,12 +74,16 @@ function getCartItemCount() {
 }
 
 function updateCartCounter() {
-    const counterElements = document.querySelectorAll('.cart-counter');
+    const counterElements = document.querySelectorAll('.cart-counter, .ml-bottom-nav-badge, #mobileBottomCartBadge');
     const count = getCartItemCount();
     
     counterElements.forEach(el => {
         el.textContent = count;
-        el.style.display = count > 0 ? 'inline-block' : 'none';
+        if (el.classList.contains('ml-bottom-nav-badge')) {
+            el.style.display = count > 0 ? 'flex' : 'none';
+        } else {
+            el.style.display = count > 0 ? 'inline-block' : 'none';
+        }
     });
 }
 

@@ -41,6 +41,19 @@
         .empty-cart h2 { color: #333; margin-bottom: 10px; }
         .empty-cart p { color: #999; margin-bottom: 25px; }
         .empty-cart .btn-primary { width: auto; display: inline-block; padding: 12px 30px; }
+
+        @media (max-width: 768px) {
+            .cart-container { flex-direction: column; padding: 0 10px; margin: 12px auto; }
+            .cart-card { padding: 16px 12px; }
+            .cart-card-title { font-size: 17px; }
+            .cart-item { gap: 12px; padding: 14px 0; }
+            .cart-item img { width: 70px; height: 70px; }
+            .cart-item-title { font-size: 13.5px; }
+            .cart-item-price { font-size: 18px; font-weight: 700; }
+            .cart-item-actions { flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+            .qty-btn { padding: 8px 14px; min-width: 40px; min-height: 40px; }
+            .btn-primary { padding: 14px; font-size: 15px; }
+        }
     </style>
 </head>
 <body>

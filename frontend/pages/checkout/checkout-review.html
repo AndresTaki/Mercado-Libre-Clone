@@ -32,6 +32,15 @@
         .review-item { display: flex; gap: 15px; padding: 15px 0; border-bottom: 1px solid #eee; }
         .review-item:last-child { border-bottom: none; }
         .review-item img { width: 60px; height: 60px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; }
+
+        @media (max-width: 768px) {
+            .checkout-container { padding: 0 12px; margin: 16px auto; }
+            .checkout-content-row { flex-direction: column !important; gap: 14px !important; }
+            .checkout-left-col, .checkout-right-col { flex: auto !important; width: 100% !important; }
+            .checkout-card { padding: 18px 14px; }
+            .steps { gap: 4px; }
+            .step { font-size: 12px; }
+        }
     </style>
 </head>
 <body>
@@ -46,8 +55,8 @@
             <div class="step active">3. Revisión</div>
         </div>
         
-        <div style="display: flex; gap: 20px;">
-            <div style="flex: 2;">
+        <div class="checkout-content-row" style="display: flex; gap: 20px;">
+            <div class="checkout-left-col" style="flex: 2;">
                 <div class="checkout-card">
                     <h2>Revisa y confirma tu compra</h2>
                     
@@ -72,7 +81,7 @@
                 </div>
             </div>
             
-            <div style="flex: 1;">
+            <div class="checkout-right-col" style="flex: 1;">
                 <div class="checkout-card">
                     <h2 style="font-size: 18px;">Resumen</h2>
                     

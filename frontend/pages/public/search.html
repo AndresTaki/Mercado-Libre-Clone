@@ -343,14 +343,207 @@
             line-height: 1.5;
         }
 
-        @media (max-width: 900px) {
+        /* Mobile Filter Toolbar (hidden on desktop) */
+        .mobile-filters-toolbar {
+            display: none;
+        }
+
+        .mobile-sidebar-header,
+        .mobile-apply-bar {
+            display: none;
+        }
+
+        @media (max-width: 840px) {
             .search-page-layout {
                 flex-direction: column;
+                padding: 0 10px;
+                margin: 12px auto 60px;
+                gap: 10px;
             }
+
+            /* Hide desktop top bar on mobile */
+            .results-top-bar {
+                display: none !important;
+            }
+
+            /* Mobile toolbar */
+            .mobile-filters-toolbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                background: white;
+                padding: 10px 14px;
+                border-radius: 8px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+                margin-bottom: 8px;
+            }
+
+            .btn-toggle-filters {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: #f1f5f9;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                padding: 8px 14px;
+                font-size: 13.5px;
+                font-weight: 600;
+                color: #1e293b;
+                cursor: pointer;
+            }
+
+            .filter-count-badge {
+                background: #3483fa;
+                color: white;
+                font-size: 11px;
+                padding: 1px 6px;
+                border-radius: 10px;
+                font-weight: 700;
+            }
+
+            .mobile-sort-wrap {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .mobile-sort-select {
+                padding: 7px 10px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                font-size: 13px;
+                background: white;
+                color: #1e293b;
+                outline: none;
+            }
+
+            /* Filters Sidebar as a Clean Mobile Drawer */
             .filters-sidebar {
-                flex: auto;
-                width: 100%;
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                z-index: 10000;
+                background: white;
+                overflow-y: auto;
+                padding: 20px 20px 90px;
+                border-radius: 0;
+                margin: 0;
                 box-sizing: border-box;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .filters-sidebar.mobile-open {
+                display: block;
+                animation: slideInSidebar 0.22s ease-out;
+            }
+
+            @keyframes slideInSidebar {
+                from { transform: translateY(100%); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            .mobile-sidebar-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .btn-close-sidebar {
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: #64748b;
+                cursor: pointer;
+                padding: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mobile-apply-bar {
+                display: block;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 12px 20px;
+                background: white;
+                box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+                z-index: 10001;
+            }
+
+            .btn-mobile-apply {
+                width: 100%;
+                background: #3483fa;
+                color: white;
+                border: none;
+                padding: 14px;
+                border-radius: 6px;
+                font-weight: 700;
+                font-size: 15px;
+                cursor: pointer;
+            }
+
+            /* Results Grid 2-Column on Mobile */
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+
+            .product-card-img-wrap {
+                height: 140px !important;
+                padding: 8px !important;
+            }
+
+            .product-card-body {
+                padding: 10px 8px !important;
+            }
+
+            .product-card-title {
+                font-size: 12.5px !important;
+                min-height: 32px !important;
+                line-height: 1.3 !important;
+                margin-bottom: 4px !important;
+            }
+
+            .product-card-price {
+                font-size: 17px !important;
+            }
+
+            .product-card-discount {
+                font-size: 11px !important;
+            }
+
+            .product-card-installments {
+                font-size: 10.5px !important;
+                margin-bottom: 4px !important;
+            }
+
+            .product-shipping-badge {
+                font-size: 10.5px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .btn-add-search-cart {
+                padding: 8px 10px !important;
+                font-size: 12px !important;
+                min-height: 38px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .results-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .product-card-img-wrap {
+                height: 180px !important;
             }
         }
     </style>
@@ -426,7 +619,14 @@
     <!-- Search Main Layout -->
     <main class="search-page-layout">
         <!-- Sidebar Filters -->
-        <aside class="filters-sidebar">
+        <aside class="filters-sidebar" id="filtersSidebar">
+            <div class="mobile-sidebar-header">
+                <span style="font-weight: 700; font-size: 18px; color: #1a1a1a;">Filtros de búsqueda</span>
+                <button type="button" class="btn-close-sidebar" onclick="toggleMobileFilters()" aria-label="Cerrar filtros">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
             <div class="filters-breadcrumb" id="search-breadcrumb">Inicio > Búsqueda</div>
             <h1 class="filters-title" id="search-title">Cargando...</h1>
             <div class="results-count-text" id="results-count">Buscando productos en catálogo...</div>
@@ -490,15 +690,40 @@
                     <i class="ph ph-flower"></i> Belleza
                 </div>
             </div>
+
+            <!-- Mobile Apply Bar -->
+            <div class="mobile-apply-bar">
+                <button type="button" class="btn-mobile-apply" onclick="toggleMobileFilters()">
+                    Ver resultados
+                </button>
+            </div>
         </aside>
         
         <!-- Results Main Area -->
         <section class="results-main">
+            <!-- Mobile Filters and Sort Toolbar -->
+            <div class="mobile-filters-toolbar">
+                <button type="button" class="btn-toggle-filters" onclick="toggleMobileFilters()">
+                    <i class="ph ph-funnel" style="font-size: 16px; color: #3483fa;"></i>
+                    <span>Filtrar</span>
+                    <span id="mobileFilterBadge" class="filter-count-badge" style="display: none;">0</span>
+                </button>
+                <div class="mobile-sort-wrap">
+                    <i class="ph ph-arrows-down-up" style="color: #64748b; font-size: 15px;"></i>
+                    <select id="mobileSortSelector" class="mobile-sort-select" onchange="syncSort(this.value)">
+                        <option value="relevant">Más relevantes</option>
+                        <option value="price_asc">Menor precio</option>
+                        <option value="price_desc">Mayor precio</option>
+                        <option value="rating">Mejor calificación</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="results-top-bar">
                 <span style="font-size: 13.5px; color: #64748b;" id="resultsSummaryText">Mostrando resultados</span>
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <label for="sortSelector" style="font-size: 13.5px; color: #64748b;">Ordenar por:</label>
-                    <select id="sortSelector" class="sort-select" onchange="applyFilters()">
+                    <select id="sortSelector" class="sort-select" onchange="syncSort(this.value)">
                         <option value="relevant">Más relevantes</option>
                         <option value="price_asc">Menor precio</option>
                         <option value="price_desc">Mayor precio</option>
@@ -622,6 +847,23 @@
             return card;
         }
 
+        // Toggle mobile filter drawer
+        function toggleMobileFilters() {
+            const sidebar = document.getElementById('filtersSidebar');
+            if (!sidebar) return;
+            const isOpen = sidebar.classList.toggle('mobile-open');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        // Synchronize desktop and mobile sort selectors
+        function syncSort(val) {
+            const desktopSort = document.getElementById('sortSelector');
+            const mobileSort = document.getElementById('mobileSortSelector');
+            if (desktopSort) desktopSort.value = val;
+            if (mobileSort) mobileSort.value = val;
+            applyFilters();
+        }
+
         // Apply real-time filters and sorting
         function applyFilters() {
             const isFullOnly = document.getElementById('filterFull').checked;
@@ -629,7 +871,24 @@
             const priceRangeRadio = document.querySelector('input[name="priceRange"]:checked')?.value || 'all';
             const customMin = parseFloat(document.getElementById('customMinPrice').value) || 0;
             const customMax = parseFloat(document.getElementById('customMaxPrice').value) || Infinity;
-            const sortBy = document.getElementById('sortSelector').value;
+            const sortBy = document.getElementById('sortSelector')?.value || 'relevant';
+
+            // Active filters counter for mobile badge
+            let activeCount = 0;
+            if (isFullOnly) activeCount++;
+            if (isFreeOnly) activeCount++;
+            if (priceRangeRadio !== 'all') activeCount++;
+            if (customMin > 0 || customMax < Infinity) activeCount++;
+
+            const badge = document.getElementById('mobileFilterBadge');
+            if (badge) {
+                if (activeCount > 0) {
+                    badge.textContent = activeCount;
+                    badge.style.display = 'inline-block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
 
             filteredProducts = allProducts.filter(p => {
                 if (isFullOnly && !p.isFull) return false;

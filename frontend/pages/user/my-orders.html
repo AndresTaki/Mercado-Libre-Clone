@@ -304,6 +304,81 @@
             text-align: center;
             box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
+
+        @media (max-width: 768px) {
+            .orders-page-container {
+                padding: 0 10px;
+                margin: 12px auto 60px;
+            }
+            .orders-header-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+            .orders-header-row h1 {
+                font-size: 22px;
+            }
+            .orders-search-input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .orders-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                flex-wrap: nowrap;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+            .orders-tabs::-webkit-scrollbar {
+                display: none;
+            }
+            .order-tab {
+                white-space: nowrap;
+                padding: 8px 12px;
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+            .order-card {
+                border-radius: 8px;
+                margin-bottom: 14px;
+            }
+            .order-card-header {
+                padding: 10px 14px;
+                font-size: 12px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .order-card-body {
+                padding: 16px 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+            .order-item-row {
+                gap: 12px;
+            }
+            .order-item-img {
+                width: 60px;
+                height: 60px;
+            }
+            .order-actions-col {
+                width: 100%;
+                min-width: auto;
+            }
+            .btn-order-action {
+                width: 100%;
+                padding: 12px;
+                font-size: 14px;
+            }
+            .tracking-modal-card {
+                padding: 20px 16px;
+                width: 95%;
+                max-width: 440px;
+            }
+        }
     </style>
 </head>
 <body>
