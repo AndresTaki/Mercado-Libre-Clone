@@ -993,21 +993,42 @@
             });
         }
 
-        // Wishlist Toggle
-        function toggleWishlist(e, btn) {
+        // Wishlist / Favorites Toggle
+        function isFavorite(id) {
+            try {
+                const favs = JSON.parse(localStorage.getItem('meli_favorites') || '[]');
+                return favs.some(f => f.id === id);
+            } catch(e) { return false; }
+        }
+
+        function toggleWishlist(e, btn, id, title, price, image, discount, isFull) {
             e.stopPropagation();
-            btn.classList.toggle('active');
-            const icon = btn.querySelector('i');
-            if (btn.classList.contains('active')) {
-                icon.className = 'ph-fill ph-heart';
-                window.showModernToast('Guardado en tus Favoritos');
-            } else {
-                icon.className = 'ph-bold ph-heart';
+            try {
+                let favs = JSON.parse(localStorage.getItem('meli_favorites') || '[]');
+                const idx = id ? favs.findIndex(f => f.id === id) : -1;
+                if (idx >= 0) {
+                    favs.splice(idx, 1);
+                    localStorage.setItem('meli_favorites', JSON.stringify(favs));
+                    btn.classList.remove('active');
+                    btn.querySelector('i').className = 'ph-bold ph-heart';
+                    window.showModernToast('Eliminado de tus Favoritos');
+                } else {
+                    if (id) {
+                        favs.unshift({ id, title, price, image, discount, isFull: !!isFull });
+                        localStorage.setItem('meli_favorites', JSON.stringify(favs));
+                    }
+                    btn.classList.add('active');
+                    btn.querySelector('i').className = 'ph-fill ph-heart';
+                    window.showModernToast('¡Guardado en tus Favoritos!');
+                }
+            } catch (err) {
+                console.error(err);
             }
         }
 
         // Helper: Render an authentic Mercado Libre product card
         function renderCardHTML(p, defaultBadge = 'OFERTA') {
+            const isFav = isFavorite(p.id);
             const priceFormatted = window.salesApi ? window.salesApi.formatCurrency(p.price) : `$ ${p.price}`;
             const oldPriceFormatted = p.originalPrice ? (window.salesApi ? window.salesApi.formatCurrency(p.originalPrice) : `$ ${p.originalPrice}`) : '';
             const installmentAmount = Math.round(p.price / 12);
@@ -1018,8 +1039,8 @@
             <article class="ml-card" onclick="window.location.href='./pages/public/product-detail.html?id=${p.id}'">
                 <div class="ml-card-badge-row">
                     <span class="ml-badge-pill">${badgeLabel}</span>
-                    <button class="ml-wishlist-heart" onclick="toggleWishlist(event, this)" aria-label="Favorito">
-                        <i class="ph-bold ph-heart"></i>
+                    <button class="ml-wishlist-heart ${isFav ? 'active' : ''}" onclick="toggleWishlist(event, this, '${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.discount || ''}', ${!!p.isFull})" aria-label="Favorito">
+                        <i class="${isFav ? 'ph-fill ph-heart' : 'ph-bold ph-heart'}"></i>
                     </button>
                 </div>
                 <div class="ml-card-img-box">

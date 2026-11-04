@@ -201,6 +201,38 @@
             transform: scale(1.04);
         }
 
+        .btn-card-fav {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #64748b;
+            cursor: pointer;
+            z-index: 5;
+            transition: all 0.2s;
+        }
+
+        .btn-card-fav:hover {
+            color: #e11d48;
+            transform: scale(1.15);
+            border-color: #fecdd3;
+        }
+
+        .btn-card-fav.active {
+            background: #ffe4e6;
+            color: #e11d48;
+            border-color: #f43f5e;
+        }
+
         .product-card-body { 
             padding: 16px; 
             flex: 1; 
@@ -822,6 +854,42 @@
             showModernToast(title);
         }
 
+        // Favorites helper
+        function isFavorite(id) {
+            try {
+                const favs = JSON.parse(localStorage.getItem('meli_favorites') || '[]');
+                return favs.some(f => f.id === id);
+            } catch(e) { return false; }
+        }
+
+        function toggleCardFavorite(id, title, price, image, discount, isFull, btnEl) {
+            try {
+                let favs = JSON.parse(localStorage.getItem('meli_favorites') || '[]');
+                const idx = favs.findIndex(f => f.id === id);
+                if (idx >= 0) {
+                    favs.splice(idx, 1);
+                    localStorage.setItem('meli_favorites', JSON.stringify(favs));
+                    if (btnEl) {
+                        btnEl.classList.remove('active');
+                        const icon = btnEl.querySelector('i');
+                        if (icon) icon.className = 'ph ph-heart';
+                    }
+                    showModernToast('Eliminado de tus favoritos');
+                } else {
+                    favs.unshift({ id, title, price, image, discount, isFull: !!isFull });
+                    localStorage.setItem('meli_favorites', JSON.stringify(favs));
+                    if (btnEl) {
+                        btnEl.classList.add('active');
+                        const icon = btnEl.querySelector('i');
+                        if (icon) icon.className = 'ph-fill ph-heart';
+                    }
+                    showModernToast('¡Guardado en tus favoritos!');
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
         // Render card
         function createProductCard(p) {
             const card = document.createElement('div');
@@ -830,6 +898,7 @@
                 window.location.href = `./product-detail.html?id=${p.id}`;
             };
 
+            const isFav = isFavorite(p.id);
             const formattedPrice = window.salesApi ? window.salesApi.formatCurrency(p.price) : `$ ${p.price}`;
             const formattedOldPrice = p.originalPrice ? (window.salesApi ? window.salesApi.formatCurrency(p.originalPrice) : `$ ${p.originalPrice}`) : '';
             const installmentAmount = Math.round(p.price / 12);
@@ -837,6 +906,9 @@
 
             card.innerHTML = `
                 <div class="product-card-img-wrap">
+                    <button class="btn-card-fav ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleCardFavorite('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.discount || ''}', ${!!p.isFull}, this)" title="Favorito" aria-label="Favorito">
+                        <i class="${isFav ? 'ph-fill ph-heart' : 'ph ph-heart'}"></i>
+                    </button>
                     <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80'">
                 </div>
                 <div class="product-card-body">

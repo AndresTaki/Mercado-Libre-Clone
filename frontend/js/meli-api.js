@@ -7,21 +7,33 @@
 (function(global) {
     'use strict';
 
-    // Source catalog: checks window.MELI_CATALOG or falls back safely
+    // Source catalog: checks window.MELI_CATALOG, global, or merges custom published items
     function getCatalog() {
+        let list = [];
         if (typeof window !== 'undefined' && window.MELI_CATALOG && Array.isArray(window.MELI_CATALOG)) {
-            return window.MELI_CATALOG;
+            list = window.MELI_CATALOG;
+        } else if (typeof global !== 'undefined' && global.MELI_CATALOG && Array.isArray(global.MELI_CATALOG)) {
+            list = global.MELI_CATALOG;
+        } else {
+            try {
+                if (typeof require !== 'undefined') {
+                    const cat = require('./catalog.js');
+                    if (cat && cat.MELI_CATALOG) list = cat.MELI_CATALOG;
+                }
+            } catch (e) {}
         }
-        if (typeof global !== 'undefined' && global.MELI_CATALOG && Array.isArray(global.MELI_CATALOG)) {
-            return global.MELI_CATALOG;
+
+        // Merge locally published products from localStorage
+        if (typeof localStorage !== 'undefined') {
+            try {
+                const custom = JSON.parse(localStorage.getItem('meli_custom_products') || '[]');
+                if (Array.isArray(custom) && custom.length > 0) {
+                    return [...custom, ...list];
+                }
+            } catch (e) {}
         }
-        try {
-            if (typeof require !== 'undefined') {
-                const cat = require('./catalog.js');
-                if (cat && cat.MELI_CATALOG) return cat.MELI_CATALOG;
-            }
-        } catch (e) {}
-        return [];
+
+        return list;
     }
 
     const meliApi = {

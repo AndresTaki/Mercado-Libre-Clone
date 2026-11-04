@@ -3,57 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - ABOUT</title>
+    <title>Acerca de Nosotros | Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ededed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .about-hero {
+            background: linear-gradient(135deg, #ffe600 0%, #ffd000 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .about-hero h1 {
+            font-size: 38px;
+            font-weight: 800;
+            color: #2b3377;
+            margin: 0 0 14px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .about-hero p {
+            font-size: 17px;
+            color: #334155;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .about-container {
+            max-width: 1080px;
+            margin: 32px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .about-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #f1f5f9;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: #3483fa;
+            margin-bottom: 6px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .about-section-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            margin-bottom: 28px;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        .about-section-card h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-section-card h2 i {
+            color: #3483fa;
+            font-size: 26px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .value-item {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .value-item h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .value-item h3 i {
+            color: #00a650;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 28px;
+            }
+            .about-section-card {
+                padding: 24px 18px;
+            }
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Unified Mercado Libre Navbar -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="./search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="./history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="./help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box" id="locationSelector">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../categories/supermarket.html" class="ml-nav-link">Supermercado</a>
+                    <a href="../categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="./help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../user/favorites.html" class="ml-user-link">Favoritos</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" id="cartButton" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>ABOUT</h1>
-        </div>
-    </div>
+    <!-- Hero Banner -->
+    <section class="about-hero">
+        <h1>Democratizamos el comercio y los pagos en Colombia</h1>
+        <p>Conectamos a millones de compradores y emprendedores colombianos mediante tecnología de vanguardia, logística integral y soluciones financieras seguras.</p>
+    </section>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: about.html</h2>
+    <!-- Main Container -->
+    <main class="about-container">
+        
+        <!-- Metrics -->
+        <div class="about-metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">+15M</div>
+                <div class="metric-label">Usuarios activos en Colombia</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">24 Horas</div>
+                <div class="metric-label">Envíos FULL a ciudades principales</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">+100.000</div>
+                <div class="metric-label">Pymes y emprendimientos locales</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Compras protegidas con garantía</div>
+            </div>
         </div>
+
+        <!-- Section 1 -->
+        <article class="about-section-card">
+            <h2><i class="ph-bold ph-globe-hemisphere-west"></i> Nuestro Propósito en Colombia</h2>
+            <p>Desde nuestra llegada al país, Mercado Libre ha transformado la manera en que los colombianos compran y venden por internet. Nuestro ecosistema integra comercio electrónico, logística de alta precisión a través de <strong>Mercado Envíos</strong> y servicios financieros digitales mediante <strong>Mercado Pago</strong>.</p>
+            <p>Trabajamos diariamente para que una pequeña empresa en Nariño, Boyacá o Antioquia tenga las mismas oportunidades de llegar a clientes en Bogotá, Medellín, Cali, Barranquilla o cualquier rincón del país con envíos rápidos, seguros y tarifas transparentes.</p>
+        </article>
+
+        <!-- Section 2: Values -->
+        <article class="about-section-card">
+            <h2><i class="ph-bold ph-handshake"></i> Pilares de Nuestro Ecosistema</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <h3><i class="ph-fill ph-lightning"></i> Mercado Envíos FULL</h3>
+                    <p>Centros de almacenamiento y cumplimiento robotizados que empacan y despachan pedidos el mismo día con seguimiento satelital minuto a minuto.</p>
+                </div>
+                <div class="value-item">
+                    <h3><i class="ph-fill ph-shield-check"></i> Compra Protegida</h3>
+                    <p>Protección integral al comprador. Si tu producto no llega o no es exactamente lo que esperabas, gestionamos el reembolso inmediato de tu dinero.</p>
+                </div>
+                <div class="value-item">
+                    <h3><i class="ph-fill ph-credit-card"></i> Mercado Pago</h3>
+                    <p>Pagos transparentes en pesos colombianos (COP), cuotas sin interés y pasarela antifraude certificada a nivel global.</p>
+                </div>
+                <div class="value-item">
+                    <h3><i class="ph-fill ph-plant"></i> Sostenibilidad</h3>
+                    <p>Flotas de vehículos eléctricos de última milla y empaques 100% biodegradables y reciclables para mitigar nuestra huella de carbono.</p>
+                </div>
+            </div>
+        </article>
     </main>
 
+    <!-- Footer -->
+    <footer style="background: white; border-top: 1px solid #e2e8f0; padding: 32px 16px; font-size: 13px; color: #64748b; text-align: center;">
+        <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <a href="./about.html" style="color: #3483fa; text-decoration: none; font-weight: 700;">Acerca de Mercado Libre</a>
+                <a href="./terms.html" style="color: #475569; text-decoration: none;">Términos y condiciones</a>
+                <a href="./privacy.html" style="color: #475569; text-decoration: none;">Aviso de privacidad</a>
+                <a href="./help.html" style="color: #475569; text-decoration: none;">Ayuda / PQR</a>
+            </div>
+            <div>Copyright © 2026 MercadoLibre Colombia Ltda. NIT 830.067.404-1. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+        });
+    </script>
 </body>
 </html>

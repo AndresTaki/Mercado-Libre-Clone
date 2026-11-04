@@ -3,57 +3,548 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - MY-PRODUCTS</title>
+    <title>Mis Publicaciones | Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ededed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .seller-page-container {
+            max-width: 1180px;
+            margin: 28px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .seller-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .seller-title-box h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 4px 0;
+        }
+
+        .seller-title-box p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .btn-publish-new {
+            background: #3483fa;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-publish-new:hover {
+            background: #2968c8;
+        }
+
+        /* Filter Toolbar */
+        .seller-toolbar {
+            background: white;
+            border-radius: 8px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .seller-search-box {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            width: 320px;
+            gap: 8px;
+        }
+
+        .seller-search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13.5px;
+            width: 100%;
+        }
+
+        .seller-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .seller-tab-btn {
+            background: none;
+            border: none;
+            padding: 8px 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .seller-tab-btn.active, .seller-tab-btn:hover {
+            background: #eff6ff;
+            color: #3483fa;
+        }
+
+        /* Table Card */
+        .listings-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            overflow-x: auto;
+            border: 1px solid #f1f5f9;
+        }
+
+        .listings-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            text-align: left;
+        }
+
+        .listings-table th {
+            background: #f8fafc;
+            padding: 14px 18px;
+            font-weight: 700;
+            color: #475569;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .listings-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .listing-product-cell {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 280px;
+        }
+
+        .listing-thumb {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
+        .listing-title {
+            font-weight: 600;
+            color: #1e293b;
+            text-decoration: none;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .listing-title:hover {
+            color: #3483fa;
+        }
+
+        .listing-sku {
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-badge.active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-badge.paused {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .stock-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-stock {
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-stock:hover {
+            background: #e2e8f0;
+        }
+
+        .listing-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-action-icon:hover {
+            border-color: #3483fa;
+            color: #3483fa;
+        }
+
+        .btn-action-icon.delete:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+            background: #fee2e2;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Unified Navbar -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="../public/search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="./publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box" id="locationSelector">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="./seller-dashboard.html" class="ml-nav-link" style="color: #3483fa; font-weight: 700;">Resumen Vendedor</a>
+                    <a href="./my-products.html" class="ml-nav-link" style="font-weight: 700;">Publicaciones</a>
+                    <a href="./sales.html" class="ml-nav-link">Ventas</a>
+                    <a href="./questions.html" class="ml-nav-link">Preguntas</a>
+                    <a href="./publish.html" class="ml-nav-link">Publicar</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../user/favorites.html" class="ml-user-link">Favoritos</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" id="cartButton" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>MY-PRODUCTS</h1>
+    <!-- Main Container -->
+    <main class="seller-page-container">
+        
+        <div class="seller-header-row">
+            <div class="seller-title-box">
+                <h1>Administrador de Publicaciones</h1>
+                <p>Gestiona el inventario, precios y estado de tus productos activos en Mercado Libre.</p>
+            </div>
+            <a href="./publish.html" class="btn-publish-new">
+                <i class="ph-bold ph-plus-circle"></i> Publicar nuevo producto
+            </a>
         </div>
-    </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: my-products.html</h2>
+        <!-- Toolbar -->
+        <div class="seller-toolbar">
+            <div class="seller-search-box">
+                <i class="ph ph-magnifying-glass" style="color: #94a3b8;"></i>
+                <input type="text" id="listingSearch" placeholder="Buscar por título o código..." oninput="filterListings(this.value)">
+            </div>
+
+            <div class="seller-tabs">
+                <button class="seller-tab-btn active" onclick="switchFilter('all', this)">Todas (<span id="countAll">0</span>)</button>
+                <button class="seller-tab-btn" onclick="switchFilter('active', this)">Activas (<span id="countActive">0</span>)</button>
+                <button class="seller-tab-btn" onclick="switchFilter('paused', this)">Pausadas (<span id="countPaused">0</span>)</button>
+            </div>
         </div>
+
+        <!-- Listings Table Card -->
+        <div class="listings-card">
+            <table class="listings-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio (COP)</th>
+                        <th>Stock Físico</th>
+                        <th>Estado</th>
+                        <th>Envíos</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="listingsTableBody">
+                    <!-- Populated dynamically via JS -->
+                </tbody>
+            </table>
+        </div>
+
     </main>
 
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        let myItems = [];
+        let currentTab = 'all';
+
+        function loadListings() {
+            // Read custom items published by user
+            let custom = [];
+            try {
+                custom = JSON.parse(localStorage.getItem('meli_custom_products') || '[]');
+            } catch(e) {}
+
+            // Combine with catalog sample items
+            const catalogSamples = (window.MELI_CATALOG || []).slice(0, 12).map(p => ({
+                id: p.id,
+                title: p.title,
+                price: p.price,
+                stock: p.stock || 25,
+                image: p.image,
+                isFull: !!p.isFull,
+                status: 'active'
+            }));
+
+            // Merge with priority to user items
+            myItems = [...custom, ...catalogSamples];
+            updateCounts();
+            renderTable(myItems);
+        }
+
+        function updateCounts() {
+            document.getElementById('countAll').textContent = myItems.length;
+            document.getElementById('countActive').textContent = myItems.filter(i => i.status !== 'paused').length;
+            document.getElementById('countPaused').textContent = myItems.filter(i => i.status === 'paused').length;
+        }
+
+        function renderTable(itemsToRender) {
+            const tbody = document.getElementById('listingsTableBody');
+            tbody.innerHTML = '';
+
+            if (itemsToRender.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 40px; color: #94a3b8;">No se encontraron publicaciones en esta vista.</td></tr>`;
+                return;
+            }
+
+            itemsToRender.forEach(item => {
+                const tr = document.createElement('tr');
+                const isPaused = item.status === 'paused';
+                const formattedPrice = window.salesApi ? window.salesApi.formatCurrency(item.price) : `$ ${item.price}`;
+
+                tr.innerHTML = `
+                    <td>
+                        <div class="listing-product-cell">
+                            <img src="${item.image}" class="listing-thumb" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80'">
+                            <div>
+                                <a href="../public/product-detail.html?id=${item.id}" target="_blank" class="listing-title">${item.title}</a>
+                                <div class="listing-sku">ID: ${item.id} · Catálogo FULL</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><strong>${formattedPrice}</strong></td>
+                    <td>
+                        <div class="stock-control">
+                            <button class="btn-stock" onclick="adjustStock('${item.id}', -1)">-</button>
+                            <span style="font-weight: 700; min-width: 28px; text-align: center;">${item.stock || 1}</span>
+                            <button class="btn-stock" onclick="adjustStock('${item.id}', 1)">+</button>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge ${isPaused ? 'paused' : 'active'}">
+                            <i class="ph-fill ph-${isPaused ? 'pause-circle' : 'check-circle'}"></i>
+                            ${isPaused ? 'Pausada' : 'Activa'}
+                        </span>
+                    </td>
+                    <td>
+                        <span style="color: #00a650; font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">
+                            <i class="ph-fill ph-lightning"></i> FULL
+                        </span>
+                    </td>
+                    <td>
+                        <div class="listing-actions">
+                            <a href="../public/product-detail.html?id=${item.id}" target="_blank" class="btn-action-icon" title="Ver publicación live">
+                                <i class="ph-bold ph-eye"></i>
+                            </a>
+                            <button class="btn-action-icon" onclick="togglePause('${item.id}')" title="${isPaused ? 'Reanudar venta' : 'Pausar publicación'}">
+                                <i class="ph-bold ph-${isPaused ? 'play' : 'pause'}"></i>
+                            </button>
+                            <button class="btn-action-icon delete" onclick="deleteListing('${item.id}')" title="Eliminar publicación">
+                                <i class="ph-bold ph-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function adjustStock(id, delta) {
+            const item = myItems.find(i => i.id === id);
+            if (!item) return;
+            item.stock = Math.max(0, (item.stock || 1) + delta);
+            persistCustom();
+            renderTable(getFilteredItems());
+        }
+
+        function togglePause(id) {
+            const item = myItems.find(i => i.id === id);
+            if (!item) return;
+            item.status = (item.status === 'paused') ? 'active' : 'paused';
+            persistCustom();
+            updateCounts();
+            renderTable(getFilteredItems());
+        }
+
+        function deleteListing(id) {
+            if (!confirm('¿Estás seguro de que deseas eliminar esta publicación?')) return;
+            myItems = myItems.filter(i => i.id !== id);
+            persistCustom();
+            updateCounts();
+            renderTable(getFilteredItems());
+        }
+
+        function persistCustom() {
+            try {
+                // save custom items back
+                const customOnly = myItems.filter(i => i.id.startsWith('custom-'));
+                localStorage.setItem('meli_custom_products', JSON.stringify(customOnly));
+            } catch(e) {}
+        }
+
+        function switchFilter(tab, tabEl) {
+            currentTab = tab;
+            document.querySelectorAll('.seller-tab-btn').forEach(b => b.classList.remove('active'));
+            if (tabEl) tabEl.classList.add('active');
+            renderTable(getFilteredItems());
+        }
+
+        function getFilteredItems() {
+            if (currentTab === 'active') return myItems.filter(i => i.status !== 'paused');
+            if (currentTab === 'paused') return myItems.filter(i => i.status === 'paused');
+            return myItems;
+        }
+
+        function filterListings(query) {
+            const q = (query || '').toLowerCase().trim();
+            if (!q) {
+                renderTable(getFilteredItems());
+                return;
+            }
+            const filtered = getFilteredItems().filter(i => 
+                i.title.toLowerCase().includes(q) || i.id.toLowerCase().includes(q)
+            );
+            renderTable(filtered);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+            loadListings();
+        });
+    </script>
 </body>
 </html>

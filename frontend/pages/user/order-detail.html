@@ -3,57 +3,405 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - ORDER-DETAIL</title>
+    <title>Detalle de la Compra | Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ededed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .order-detail-container {
+            max-width: 980px;
+            margin: 28px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .back-link-row {
+            margin-bottom: 16px;
+        }
+
+        .back-link-row a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13.5px;
+            color: #3483fa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .order-detail-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .order-detail-header {
+            padding: 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .order-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .order-status-badge.delivered {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .order-status-badge.transit {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .order-items-section {
+            padding: 24px;
+        }
+
+        .order-item-detail {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+        }
+
+        .order-item-detail:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            padding: 4px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            text-decoration: none;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .order-item-title:hover {
+            color: #3483fa;
+        }
+
+        .order-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 24px;
+            background: #fafafa;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .summary-block h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-block p {
+            font-size: 13.5px;
+            color: #64748b;
+            margin: 0 0 4px 0;
+            line-height: 1.5;
+        }
+
+        .order-actions-bar {
+            padding: 20px 24px;
+            background: white;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-order-opt {
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .btn-order-primary {
+            background: #3483fa;
+            color: white;
+        }
+
+        .btn-order-primary:hover {
+            background: #2968c8;
+        }
+
+        .btn-order-secondary {
+            background: white;
+            border-color: #cbd5e1;
+            color: #475569;
+        }
+
+        .btn-order-secondary:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Unified Navbar -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="../public/search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="./my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box" id="locationSelector">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../categories/supermarket.html" class="ml-nav-link">Supermercado</a>
+                    <a href="../categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="./my-orders.html" class="ml-user-link" style="font-weight: 700;">Mis compras</a>
+                    <a href="./favorites.html" class="ml-user-link">Favoritos</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" id="cartButton" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>ORDER-DETAIL</h1>
+    <!-- Main Container -->
+    <main class="order-detail-container">
+        
+        <div class="back-link-row">
+            <a href="./my-orders.html"><i class="ph-bold ph-arrow-left"></i> Volver a mis compras</a>
         </div>
-    </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: order-detail.html</h2>
+        <div class="order-detail-card">
+            
+            <div class="order-detail-header">
+                <div>
+                    <h1 style="font-size: 20px; font-weight: 800; color: #1e293b; margin: 0 0 6px 0;" id="orderTitleHeading">
+                        Compra #<span id="orderIdText">CO-982314</span>
+                    </h1>
+                    <div style="font-size: 13px; color: #64748b;" id="orderDateText">Realizada el 2 de Noviembre de 2026</div>
+                </div>
+
+                <div id="statusBadgeContainer">
+                    <span class="order-status-badge delivered" id="statusBadge">
+                        <i class="ph-fill ph-check-circle"></i> Entregado
+                    </span>
+                </div>
+            </div>
+
+            <!-- Items -->
+            <div class="order-items-section" id="orderItemsSection">
+                <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- Summary Blocks -->
+            <div class="order-summary-grid">
+                <div class="summary-block">
+                    <h4><i class="ph-fill ph-map-pin" style="color: #3483fa;"></i> Dirección de Entrega</h4>
+                    <p><strong id="destName">Juan Pablo Montoya</strong></p>
+                    <p id="destAddress">Calle 93B # 13 - 45, Apto 502</p>
+                    <p id="destCity">Bogotá D.C., Colombia</p>
+                </div>
+
+                <div class="summary-block">
+                    <h4><i class="ph-fill ph-credit-card" style="color: #00a650;"></i> Pago con Mercado Pago</h4>
+                    <p>Total pagado: <strong id="totalPaidText" style="color: #1e293b;">$ 600.219</strong></p>
+                    <p id="paymentDetailText">Tarjeta de Crédito terminada en 4242</p>
+                    <p style="font-size: 11.5px; color: #00a650;"><i class="ph-fill ph-shield-check"></i> Pago aprobado y asegurado</p>
+                </div>
+
+                <div class="summary-block">
+                    <h4><i class="ph-fill ph-truck" style="color: #3483fa;"></i> Despacho Mercado Envíos</h4>
+                    <p>Guía: <strong id="trackingNumText" style="font-family: monospace;">CO-123456789ML</strong></p>
+                    <p>Modalidad: <span style="color: #00a650; font-weight: 700;"><i class="ph-fill ph-lightning"></i> FULL</span></p>
+                    <a href="../public/tracking.html" id="trackingLink" style="font-size: 13px; color: #3483fa; font-weight: 600; text-decoration: none;">Ver seguimiento satelital →</a>
+                </div>
+            </div>
+
+            <!-- Actions Bar -->
+            <div class="order-actions-bar">
+                <button onclick="window.print()" class="btn-order-opt btn-order-secondary">
+                    <i class="ph-bold ph-receipt"></i> Descargar Factura Legal
+                </button>
+                <a href="../communication/chat.html" class="btn-order-opt btn-order-secondary">
+                    <i class="ph-bold ph-chat-circle-dots"></i> Mensaje al Vendedor
+                </a>
+                <a href="../public/contact.html" class="btn-order-opt btn-order-secondary" style="color: #ef4444;">
+                    <i class="ph-bold ph-warning-circle"></i> Ayuda con la compra
+                </a>
+                <a href="../public/tracking.html" id="btnTrackOrder" class="btn-order-opt btn-order-primary">
+                    <i class="ph-bold ph-truck"></i> Seguir envío
+                </a>
+            </div>
+
         </div>
+
     </main>
 
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id') || 'ORD-982314';
+
+            let order = null;
+            if (window.salesApi) {
+                const orders = window.salesApi.getUserOrders();
+                order = orders.find(o => o.id === orderId) || orders[0];
+            }
+
+            if (!order) {
+                order = {
+                    id: orderId,
+                    date: '2 de Noviembre de 2026',
+                    status: 'Entregado el 3 de Noviembre',
+                    total: 600219,
+                    trackingNumber: `CO-${orderId}-FULL`,
+                    shippingAddress: savedLoc || 'Bogotá D.C., Colombia',
+                    items: [
+                        {
+                            id: 'prod-01',
+                            title: 'Audífonos Inalámbricos Bluetooth Diadema Pro Sound',
+                            price: 600219,
+                            quantity: 1,
+                            image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80'
+                        }
+                    ]
+                };
+            }
+
+            document.getElementById('orderIdText').textContent = order.id;
+            document.getElementById('orderDateText').textContent = `Realizada el ${order.date}`;
+            document.getElementById('totalPaidText').textContent = window.salesApi ? window.salesApi.formatCurrency(order.total) : `$ ${order.total}`;
+            document.getElementById('trackingNumText').textContent = order.trackingNumber || `CO-${order.id}-ML`;
+            document.getElementById('trackingLink').href = `../public/tracking.html?id=${order.id}`;
+            document.getElementById('btnTrackOrder').href = `../public/tracking.html?id=${order.id}`;
+            document.getElementById('destCity').textContent = order.shippingAddress || savedLoc || 'Bogotá D.C., Colombia';
+
+            // Items list
+            const itemsContainer = document.getElementById('orderItemsSection');
+            itemsContainer.innerHTML = (order.items || []).map(it => `
+                <div class="order-item-detail">
+                    <img src="${it.image}" class="order-item-thumb" alt="${it.title}">
+                    <div class="order-item-info">
+                        <a href="../public/product-detail.html?id=${it.id}" class="order-item-title">${it.title}</a>
+                        <div style="font-size: 13.5px; color: #64748b;">
+                            Cantidad: ${it.quantity} · ${window.salesApi ? window.salesApi.formatCurrency(it.price) : `$ ${it.price}`} c/u
+                        </div>
+                    </div>
+                    <div>
+                        <a href="../public/product-detail.html?id=${it.id}" class="btn-order-opt btn-order-secondary" style="font-size: 12.5px;">
+                            Volver a comprar
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
 </body>
 </html>

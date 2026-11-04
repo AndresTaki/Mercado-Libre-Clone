@@ -3,57 +3,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - FAVORITES</title>
+    <title>Mis Favoritos - Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ebebeb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .fav-page-layout {
+            max-width: 1200px;
+            margin: 28px auto 70px;
+            padding: 0 16px;
+        }
+
+        .fav-header {
+            background: white;
+            padding: 22px 28px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .fav-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fav-title-wrap h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+            color: #1a1a1a;
+        }
+
+        .fav-count-pill {
+            background: #ebf3ff;
+            color: #3483fa;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        /* Grid */
+        .fav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .fav-card {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .fav-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+        }
+
+        .btn-remove-fav {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.92);
+            border: 1px solid #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #e11d48;
+            font-size: 18px;
+            z-index: 5;
+            transition: all 0.2s;
+        }
+
+        .btn-remove-fav:hover {
+            background: #ffe4e6;
+            transform: scale(1.1);
+        }
+
+        .fav-img-wrap {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fafafa;
+            padding: 16px;
+            cursor: pointer;
+        }
+
+        .fav-img-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .fav-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .fav-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            height: 38px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            cursor: pointer;
+        }
+
+        .fav-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .fav-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .fav-discount {
+            color: #00a650;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .fav-installments {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .btn-add-fav-cart {
+            margin-top: auto;
+            background: #3483fa;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-add-fav-cart:hover {
+            background: #2968c8;
+        }
+
+        /* Empty State */
+        .fav-empty-card {
+            background: white;
+            border-radius: 12px;
+            padding: 60px 24px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .fav-empty-icon {
+            font-size: 64px;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        .fav-empty-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 8px 0;
+        }
+
+        .fav-empty-desc {
+            font-size: 14.5px;
+            color: #64748b;
+            max-width: 440px;
+            margin: 0 auto 24px;
+            line-height: 1.5;
+        }
+
+        .btn-discover {
+            background: #3483fa;
+            color: white;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="../public/search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../user/subscriptions.html" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="./my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver al inicio</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="./favorites.html" class="ml-nav-link" style="font-weight:700; color:#000;">Favoritos</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="./my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>FAVORITES</h1>
-        </div>
-    </div>
+    <!-- Main Container -->
+    <main class="fav-page-layout">
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: favorites.html</h2>
+        <div class="fav-header">
+            <div class="fav-title-wrap">
+                <i class="ph-fill ph-heart" style="color: #e11d48; font-size: 26px;"></i>
+                <h1>Mis Favoritos</h1>
+                <span class="fav-count-pill" id="favCountBadge">0 productos</span>
+            </div>
+            <div>
+                <a href="../public/search.html" style="font-size: 13.5px; color: #3483fa; text-decoration: none; font-weight: 600;">
+                    Seguir explorando <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
         </div>
+
+        <div class="fav-grid" id="favGrid">
+            <!-- Dynamically rendered -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="fav-empty-card" id="favEmptyState" style="display: none;">
+            <i class="ph ph-heart-break fav-empty-icon"></i>
+            <h2 class="fav-empty-title">Aún no tienes productos en Favoritos</h2>
+            <p class="fav-empty-desc">
+                Guarda los productos que más te gustan tocando el ícono de corazón en cualquier publicación para compararlos o comprarlos después.
+            </p>
+            <a href="../public/search.html" class="btn-discover">
+                <i class="ph ph-compass"></i> Descubrir publicaciones
+            </a>
+        </div>
+
     </main>
 
+    <!-- Floating Toast -->
+    <div class="ml-toast" id="modernToast" role="alert" aria-live="polite">
+        <i class="ph-fill ph-check-circle" style="color: #00A650; font-size: 22px;"></i>
+        <div style="display: flex; flex-direction: column;">
+            <span style="font-weight: 700; font-size: 13px;" id="toastTitle">¡Agregado al carrito!</span>
+            <span style="font-size: 11.5px; color: #A0AEC0;">Listo para pagar en tu compra</span>
+        </div>
+        <a href="../checkout/cart.html" class="ml-toast-btn">Ver carrito</a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        let favorites = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFavorites();
+        });
+
+        function loadFavorites() {
+            let saved = JSON.parse(localStorage.getItem('meli_favorites') || '[]');
+
+            // Pre-seed with sample products if empty on first visit
+            if (saved.length === 0 && window.MELI_CATALOG && window.MELI_CATALOG.length >= 3) {
+                saved = [
+                    window.MELI_CATALOG[0], // MacBook
+                    window.MELI_CATALOG[1], // Gamer HP
+                    window.MELI_CATALOG[2]  // Galaxy
+                ].map(p => ({
+                    id: p.id,
+                    title: p.title,
+                    price: p.price,
+                    originalPrice: p.originalPrice,
+                    discount: p.discount,
+                    image: p.image,
+                    isFull: p.isFull
+                }));
+                localStorage.setItem('meli_favorites', JSON.stringify(saved));
+            }
+
+            favorites = saved;
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const grid = document.getElementById('favGrid');
+            const empty = document.getElementById('favEmptyState');
+            const badge = document.getElementById('favCountBadge');
+
+            badge.textContent = `${favorites.length} productos`;
+
+            if (favorites.length === 0) {
+                grid.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            empty.style.display = 'none';
+            grid.innerHTML = '';
+
+            favorites.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'fav-card';
+
+                const formattedPrice = window.salesApi ? window.salesApi.formatCurrency(p.price) : `$ ${p.price}`;
+                const perMonth = Math.round(p.price / 12);
+                const formattedInstallment = window.salesApi ? window.salesApi.formatCurrency(perMonth) : `$ ${perMonth}`;
+
+                card.innerHTML = `
+                    <button type="button" class="btn-remove-fav" onclick="removeFavorite('${p.id}')" title="Quitar de favoritos" aria-label="Quitar de favoritos">
+                        <i class="ph-fill ph-heart"></i>
+                    </button>
+                    <div class="fav-img-wrap" onclick="window.location.href='../public/product-detail.html?id=${p.id}'">
+                        <img src="${p.image}" alt="${p.title}" loading="lazy">
+                    </div>
+                    <div class="fav-body">
+                        <div class="fav-item-title" onclick="window.location.href='../public/product-detail.html?id=${p.id}'">${p.title}</div>
+                        <div class="fav-price-row">
+                            <span class="fav-price">${formattedPrice}</span>
+                            ${p.discount ? `<span class="fav-discount">${p.discount}</span>` : ''}
+                        </div>
+                        <div class="fav-installments">en 12x ${formattedInstallment} sin interés</div>
+                        <div style="font-size:12px; color:#00a650; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:4px;">
+                            <i class="ph-fill ph-truck"></i> Envío gratis
+                            ${p.isFull ? '<span style="background:#00a650; color:white; font-size:9px; padding:1px 5px; border-radius:3px;"><i class="ph-fill ph-lightning"></i> FULL</span>' : ''}
+                        </div>
+                        <button type="button" class="btn-add-fav-cart" onclick="addFavToCart('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')">
+                            <i class="ph-bold ph-shopping-cart-simple"></i> Agregar al carrito
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function removeFavorite(id) {
+            favorites = favorites.filter(p => p.id !== id);
+            localStorage.setItem('meli_favorites', JSON.stringify(favorites));
+            renderFavorites();
+        }
+
+        function addFavToCart(id, title, price, image) {
+            addToCart({
+                id: id,
+                title: title,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+            showModernToast(title);
+        }
+
+        let toastTimeout;
+        function showModernToast(title) {
+            const toast = document.getElementById('modernToast');
+            const titleEl = document.getElementById('toastTitle');
+            if (!toast) return;
+
+            if (titleEl && title) {
+                titleEl.textContent = `¡${title.substring(0, 30)}... agregado!`;
+            }
+
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3500);
+
+            const counter = document.getElementById('cartCounter');
+            if (counter) {
+                counter.style.transform = 'scale(1.3)';
+                setTimeout(() => { counter.style.transform = 'scale(1)'; }, 250);
+            }
+        }
+    </script>
 </body>
 </html>

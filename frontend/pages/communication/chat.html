@@ -3,57 +3,500 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - CHAT</title>
+    <title>Mensajería y Chat - Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ebebeb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .chat-app-layout {
+            max-width: 1200px;
+            margin: 24px auto 60px;
+            padding: 0 16px;
+            height: calc(100vh - 160px);
+            min-height: 560px;
+            display: flex;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Sidebar Conversations */
+        .chat-sidebar {
+            flex: 0 0 340px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-sidebar-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-sidebar-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .chat-convos-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .convo-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-bottom: 1px solid #f8fafc;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .convo-item:hover {
+            background: #f8fafc;
+        }
+
+        .convo-item.active {
+            background: #ebf3ff;
+            border-left: 4px solid #3483fa;
+        }
+
+        .convo-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #2b3377;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .convo-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .convo-name-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .convo-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .convo-time {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .convo-snippet {
+            font-size: 12.5px;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Right Chat Window */
+        .chat-main-window {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 16px 22px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafafa;
+        }
+
+        .chat-header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-header-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 2px 0;
+        }
+
+        .chat-header-sub {
+            font-size: 12px;
+            color: #00a650;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .order-pill-tag {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        /* Messages Area */
+        .chat-messages-area {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: #fdfdfd;
+        }
+
+        .msg-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.45;
+            position: relative;
+            word-break: break-word;
+        }
+
+        .msg-bubble.incoming {
+            background: #f1f5f9;
+            color: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .msg-bubble.outgoing {
+            background: #3483fa;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.8;
+            text-align: right;
+        }
+
+        /* Input Bar */
+        .chat-input-bar {
+            padding: 16px 20px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+        }
+
+        .chat-text-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-size: 14.5px;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .chat-text-input:focus {
+            border-color: #3483fa;
+        }
+
+        .btn-chat-send {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #3483fa;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-chat-send:hover {
+            background: #2968c8;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .chat-app-layout {
+                flex-direction: column;
+                height: auto;
+            }
+            .chat-sidebar {
+                flex: none;
+                height: 200px;
+            }
+            .chat-main-window {
+                height: 450px;
+            }
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <div style="font-size: 18px; font-weight: 700; color: #2b3377; margin-left: 14px;">
+                    Mensajería con Vendedores
                 </div>
+
+                <a href="../user/my-orders.html" class="ml-promo-pill" style="margin-left: auto;">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span>Mis Compras</span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver al inicio</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links">
+                    <a href="../user/my-orders.html" class="ml-nav-link">Mis compras</a>
+                    <a href="./chat.html" class="ml-nav-link" style="font-weight:700; color:#000;">Mensajes</a>
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="../user/profile.html" class="ml-user-link">Mi cuenta</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>CHAT</h1>
-        </div>
-    </div>
+    <!-- Main Container -->
+    <main class="chat-app-layout">
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: chat.html</h2>
-        </div>
+        <!-- Conversations Sidebar -->
+        <aside class="chat-sidebar">
+            <div class="chat-sidebar-header">
+                <h1 class="chat-sidebar-title">Conversaciones</h1>
+                <i class="ph ph-chat-teardrop-dots" style="font-size: 20px; color: #3483fa;"></i>
+            </div>
+            <ul class="chat-convos-list" id="convosList">
+                <li class="convo-item active" onclick="selectConvo(this, 'Apple Store Colombia', 'AP', 'MacBook Air M2 256GB')">
+                    <div class="convo-avatar">AP</div>
+                    <div class="convo-meta">
+                        <div class="convo-name-row">
+                            <span class="convo-name">Apple Store Colombia</span>
+                            <span class="convo-time">11:32 AM</span>
+                        </div>
+                        <div class="convo-snippet">Tu paquete ya fue despachado desde bodega FULL...</div>
+                    </div>
+                </li>
+                <li class="convo-item" onclick="selectConvo(this, 'GW Bicycles Oficial', 'GW', 'Bicicleta GW Rin 29')">
+                    <div class="convo-avatar" style="background:#00a650;">GW</div>
+                    <div class="convo-meta">
+                        <div class="convo-name-row">
+                            <span class="convo-name">GW Bicycles Oficial</span>
+                            <span class="convo-time">Ayer</span>
+                        </div>
+                        <div class="convo-snippet">¡Hola! La bicicleta viaja semi-ensamblada al 90%...</div>
+                    </div>
+                </li>
+                <li class="convo-item" onclick="selectConvo(this, 'Mundomotos Colombia', 'MM', 'Casco Shaft Pro 502')">
+                    <div class="convo-avatar" style="background:#7c3aed;">MM</div>
+                    <div class="convo-meta">
+                        <div class="convo-name-row">
+                            <span class="convo-name">Mundomotos Colombia</span>
+                            <span class="convo-time">Hace 2 días</span>
+                        </div>
+                        <div class="convo-snippet">La talla L te queda perfecta según tus medidas...</div>
+                    </div>
+                </li>
+                <li class="convo-item" onclick="selectConvo(this, 'Soporte Mercado Libre', 'ML', 'Ticket de Ayuda #4491')">
+                    <div class="convo-avatar" style="background:#2b3377;">ML</div>
+                    <div class="convo-meta">
+                        <div class="convo-name-row">
+                            <span class="convo-name">Atención al Cliente</span>
+                            <span class="convo-time">Hace 3 días</span>
+                        </div>
+                        <div class="convo-snippet">Tu consulta sobre Compra Protegida ha sido resuelta.</div>
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Chat Window -->
+        <section class="chat-main-window">
+            <div class="chat-header">
+                <div class="chat-header-user">
+                    <div class="convo-avatar" id="activeAvatar">AP</div>
+                    <div>
+                        <h2 class="chat-header-name" id="activeVendorName">Apple Store Colombia</h2>
+                        <div class="chat-header-sub">
+                            <i class="ph-fill ph-circle" style="font-size: 8px;"></i> En línea • Responde al instante
+                        </div>
+                    </div>
+                </div>
+                <a href="../public/tracking.html?id=ML-984120" class="order-pill-tag" id="activeOrderPill">
+                    <i class="ph-fill ph-package" style="color: #3483fa;"></i>
+                    <span id="activeOrderDesc">MacBook Air M2 256GB</span>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="chat-messages-area" id="messagesArea">
+                <div class="msg-bubble incoming">
+                    ¡Hola Andres! Gracias por tu compra con nosotros en Mercado Libre. Hemos preparado tu MacBook Air M2 y el paquete ya se encuentra en manos de Mercado Envíos FULL.
+                    <div class="msg-time">11:30 AM</div>
+                </div>
+                <div class="msg-bubble outgoing">
+                    ¡Muchas gracias! ¿Llega con la factura electrónica a nombre de mi empresa?
+                    <div class="msg-time">11:31 AM</div>
+                </div>
+                <div class="msg-bubble incoming">
+                    Sí, correcto. La factura legal con IVA se adjunta automáticamente en formato PDF y XML en el detalle de tu compra tan pronto se complete la entrega.
+                    <div class="msg-time">11:32 AM</div>
+                </div>
+            </div>
+
+            <!-- Input Bar -->
+            <form class="chat-input-bar" onsubmit="sendMessage(event)">
+                <input 
+                    type="text" 
+                    id="chatInput" 
+                    class="chat-text-input" 
+                    placeholder="Escribe un mensaje al vendedor..." 
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="btn-chat-send" aria-label="Enviar mensaje">
+                    <i class="ph-bold ph-paper-plane-right"></i>
+                </button>
+            </form>
+        </section>
+
     </main>
 
-    <script src="../../js/api.js"></script>
+    <!-- Scripts -->
+    <script>
+        function selectConvo(el, name, initials, order) {
+            document.querySelectorAll('.convo-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+
+            document.getElementById('activeVendorName').textContent = name;
+            document.getElementById('activeAvatar').textContent = initials;
+            document.getElementById('activeOrderDesc').textContent = order;
+
+            const area = document.getElementById('messagesArea');
+            area.innerHTML = `
+                <div class="msg-bubble incoming">
+                    ¡Hola! Estás conectado con ${name}. ¿En qué podemos colaborarte hoy con tu pedido?
+                    <div class="msg-time">Hoy</div>
+                </div>
+            `;
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const area = document.getElementById('messagesArea');
+            const now = new Date();
+            const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            // User bubble
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg-bubble outgoing';
+            userMsg.innerHTML = `${escapeHtml(text)}<div class="msg-time">${timeStr} ✓✓</div>`;
+            area.appendChild(userMsg);
+
+            input.value = '';
+            area.scrollTop = area.scrollHeight;
+
+            // Simulated auto-reply from seller after 1.4s
+            setTimeout(() => {
+                const reply = document.createElement('div');
+                reply.className = 'msg-bubble incoming';
+                reply.innerHTML = `Hemos recibido tu mensaje. Nuestro asesor te confirma que la solicitud está en trámite prioritario. ¡Quedamos atentos a cualquier duda adicional!<div class="msg-time">${timeStr}</div>`;
+                area.appendChild(reply);
+                area.scrollTop = area.scrollHeight;
+            }, 1400);
+        }
+
+        function escapeHtml(string) {
+            const div = document.createElement('div');
+            div.textContent = string;
+            return div.innerHTML;
+        }
+    </script>
 </body>
 </html>

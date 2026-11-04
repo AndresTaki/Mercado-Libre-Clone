@@ -3,57 +3,476 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - ADDRESSES</title>
+    <title>Mis Direcciones - Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ebebeb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .addr-layout {
+            max-width: 900px;
+            margin: 32px auto 80px;
+            padding: 0 16px;
+        }
+
+        .addr-header {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .addr-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .addr-title-wrap h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+            color: #1a1a1a;
+        }
+
+        .btn-add-addr {
+            background: #3483fa;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-add-addr:hover {
+            background: #2968c8;
+        }
+
+        /* Address Cards */
+        .addr-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .addr-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .addr-card.default {
+            border-color: #3483fa;
+            background: #fbfdff;
+        }
+
+        .addr-info {
+            flex: 1;
+        }
+
+        .addr-street {
+            font-size: 17px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .default-pill {
+            background: #ebf3ff;
+            color: #3483fa;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .addr-details {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .addr-contact {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .addr-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-addr-action {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-addr-action:hover {
+            border-color: #3483fa;
+            color: #3483fa;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .modal-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .btn-close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .form-row {
+            margin-bottom: 16px;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .form-row input, .form-row select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .form-row input:focus, .form-row select:focus {
+            border-color: #3483fa;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <div style="font-size: 18px; font-weight: 700; color: #2b3377; margin-left: 14px;">
+                    Direcciones de Entrega
                 </div>
+
+                <a href="./profile.html" class="ml-promo-pill" style="margin-left: auto;">
+                    <i class="ph ph-user"></i>
+                    <span>Mi Perfil</span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="./my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver al inicio</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links">
+                    <a href="./profile.html" class="ml-nav-link">Mi cuenta</a>
+                    <a href="./my-orders.html" class="ml-nav-link">Mis compras</a>
+                    <a href="./addresses.html" class="ml-nav-link" style="font-weight:700; color:#000;">Direcciones</a>
+                    <a href="./favorites.html" class="ml-nav-link">Favoritos</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>ADDRESSES</h1>
+    <!-- Main Container -->
+    <main class="addr-layout">
+
+        <div class="addr-header">
+            <div class="addr-title-wrap">
+                <i class="ph-fill ph-map-pin" style="color: #3483fa; font-size: 28px;"></i>
+                <h1>Mis Domicilios de Entrega</h1>
+            </div>
+            <button type="button" class="btn-add-addr" onclick="openAddModal()">
+                <i class="ph-bold ph-plus"></i> Agregar Dirección
+            </button>
+        </div>
+
+        <div class="addr-cards-list" id="addressesList">
+            <!-- Rendered dynamically -->
+        </div>
+
+    </main>
+
+    <!-- Add Address Modal -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">Agregar nueva dirección</h2>
+                <button type="button" class="btn-close-modal" onclick="closeAddModal()">&times;</button>
+            </div>
+            <form onsubmit="saveNewAddress(event)">
+                <div class="form-row">
+                    <label>Nombre y apellido del destinatario *</label>
+                    <input type="text" id="newName" placeholder="Ej: Andres Moreno" required>
+                </div>
+                <div class="form-row">
+                    <label>Teléfono de contacto celular *</label>
+                    <input type="tel" id="newPhone" placeholder="Ej: 310 123 4567" required>
+                </div>
+                <div class="form-row">
+                    <label>Ciudad y Departamento *</label>
+                    <select id="newCity" required>
+                        <option value="Bogotá D.C.">Bogotá D.C.</option>
+                        <option value="Medellín, Antioquia">Medellín, Antioquia</option>
+                        <option value="Cali, Valle del Cauca">Cali, Valle del Cauca</option>
+                        <option value="Barranquilla, Atlántico">Barranquilla, Atlántico</option>
+                        <option value="Bucaramanga, Santander">Bucaramanga, Santander</option>
+                        <option value="Cartagena, Bolívar">Cartagena, Bolívar</option>
+                        <option value="Pereira, Risaralda">Pereira, Risaralda</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Dirección (Calle, Carrera, Número) *</label>
+                    <input type="text" id="newStreet" placeholder="Ej: Calle 100 # 15-20" required>
+                </div>
+                <div class="form-row">
+                    <label>Apto, Casa, Oficina, Torre (Opcional)</label>
+                    <input type="text" id="newApartment" placeholder="Ej: Apto 502 Torre 3">
+                </div>
+                <div class="form-row">
+                    <label>Barrio (Opcional)</label>
+                    <input type="text" id="newNeighborhood" placeholder="Ej: Chicó Norte">
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button type="button" class="btn-addr-action" onclick="closeAddModal()">Cancelar</button>
+                    <button type="submit" class="btn-add-addr">Guardar Dirección</button>
+                </div>
+            </form>
         </div>
     </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: addresses.html</h2>
-        </div>
-    </main>
+    <!-- Scripts -->
+    <script>
+        let addresses = [];
 
-    <script src="../../js/api.js"></script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAddresses();
+        });
+
+        function loadAddresses() {
+            let saved = JSON.parse(localStorage.getItem('meli_saved_addresses') || '[]');
+
+            // Initial default Colombian addresses
+            if (saved.length === 0) {
+                saved = [
+                    {
+                        id: 'addr-1',
+                        name: 'Andres Moreno',
+                        phone: '312 450 7890',
+                        city: 'Bogotá D.C.',
+                        street: 'Calle 100 # 15 - 20',
+                        apartment: 'Apto 502 Torre 3',
+                        neighborhood: 'Chicó Norte',
+                        isDefault: true
+                    },
+                    {
+                        id: 'addr-2',
+                        name: 'Andres Moreno',
+                        phone: '312 450 7890',
+                        city: 'Medellín, Antioquia',
+                        street: 'Carrera 43A # 1 Sur - 50',
+                        apartment: 'Oficina 801',
+                        neighborhood: 'El Poblado',
+                        isDefault: false
+                    }
+                ];
+                localStorage.setItem('meli_saved_addresses', JSON.stringify(saved));
+            }
+
+            addresses = saved;
+            renderAddresses();
+        }
+
+        function renderAddresses() {
+            const list = document.getElementById('addressesList');
+            list.innerHTML = '';
+
+            addresses.forEach(addr => {
+                const card = document.createElement('div');
+                card.className = `addr-card ${addr.isDefault ? 'default' : ''}`;
+                card.innerHTML = `
+                    <div class="addr-info">
+                        <div class="addr-street">
+                            ${addr.street} ${addr.apartment ? `- ${addr.apartment}` : ''}
+                            ${addr.isDefault ? '<span class="default-pill">PREDETERMINADA</span>' : ''}
+                        </div>
+                        <div class="addr-details">
+                            ${addr.neighborhood ? addr.neighborhood + ' • ' : ''}${addr.city}
+                        </div>
+                        <div class="addr-contact">
+                            Recibe: ${addr.name} • Tel: ${addr.phone}
+                        </div>
+                    </div>
+                    <div class="addr-actions">
+                        ${!addr.isDefault ? `
+                            <button type="button" class="btn-addr-action" onclick="setDefaultAddress('${addr.id}')">
+                                Usar predeterminada
+                            </button>
+                        ` : ''}
+                        <button type="button" class="btn-addr-action" onclick="deleteAddress('${addr.id}')" style="color:#ef4444;" title="Eliminar">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function setDefaultAddress(id) {
+            addresses.forEach(a => { a.isDefault = (a.id === id); });
+            localStorage.setItem('meli_saved_addresses', JSON.stringify(addresses));
+
+            const def = addresses.find(a => a.id === id);
+            if (def) {
+                localStorage.setItem('meli_saved_location', `${def.city.split(',')[0]}, Colombia`);
+            }
+
+            renderAddresses();
+        }
+
+        function deleteAddress(id) {
+            if (!confirm('¿Deseas eliminar esta dirección de tu cuenta?')) return;
+            addresses = addresses.filter(a => a.id !== id);
+            if (addresses.length > 0 && !addresses.some(a => a.isDefault)) {
+                addresses[0].isDefault = true;
+            }
+            localStorage.setItem('meli_saved_addresses', JSON.stringify(addresses));
+            renderAddresses();
+        }
+
+        function openAddModal() {
+            document.getElementById('addModal').classList.add('show');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('show');
+        }
+
+        function saveNewAddress(e) {
+            e.preventDefault();
+
+            const newAddr = {
+                id: `addr-${Date.now()}`,
+                name: document.getElementById('newName').value.trim(),
+                phone: document.getElementById('newPhone').value.trim(),
+                city: document.getElementById('newCity').value,
+                street: document.getElementById('newStreet').value.trim(),
+                apartment: document.getElementById('newApartment').value.trim(),
+                neighborhood: document.getElementById('newNeighborhood').value.trim(),
+                isDefault: addresses.length === 0
+            };
+
+            addresses.push(newAddr);
+            localStorage.setItem('meli_saved_addresses', JSON.stringify(addresses));
+
+            closeAddModal();
+            renderAddresses();
+        }
+    </script>
 </body>
 </html>

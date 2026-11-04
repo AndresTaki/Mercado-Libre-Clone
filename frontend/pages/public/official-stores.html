@@ -1,1 +1,478 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Tiendas Oficiales - Mercado Libre</title><link rel="stylesheet" href="../../css/style.css"></head><body><div style="text-align: center; margin-top: 50px;"><h2>Tiendas Oficiales</h2><p>Página en construcción.</p><a href="../../index.html" class="btn btn-primary">Volver al inicio</a></div></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiendas Oficiales Verificadas | Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            background-color: #ededed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .stores-hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 48px 20px;
+            text-align: center;
+        }
+
+        .stores-hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .stores-hero h1 i {
+            color: #00a650;
+        }
+
+        .stores-hero p {
+            font-size: 15.5px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stores-container {
+            max-width: 1140px;
+            margin: 32px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .stores-filter-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .store-cat-pill {
+            padding: 8px 18px;
+            background: white;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .store-cat-pill:hover, .store-cat-pill.active {
+            background: #3483fa;
+            color: white;
+            border-color: #3483fa;
+        }
+
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .store-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .store-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+        }
+
+        .store-banner {
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .store-logo-box {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            position: absolute;
+            bottom: -30px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid white;
+            font-size: 24px;
+            color: #1e293b;
+        }
+
+        .store-body {
+            padding: 40px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .store-title-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .store-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .store-verified-badge {
+            color: #00a650;
+            font-size: 17px;
+        }
+
+        .store-category {
+            font-size: 12.5px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .store-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: #64748b;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+            margin-top: auto;
+        }
+
+        .btn-visit-store {
+            margin-top: 14px;
+            background: #f1f5f9;
+            color: #3483fa;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .store-card:hover .btn-visit-store {
+            background: #3483fa;
+            color: white;
+        }
+    </style>
+</head>
+<body class="modern-index">
+
+    <!-- Unified Mercado Libre Navbar -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="./search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
+            </div>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box" id="locationSelector">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../categories/supermarket.html" class="ml-nav-link">Supermercado</a>
+                    <a href="../categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="./help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../user/favorites.html" class="ml-user-link">Favoritos</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" id="cartButton" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="stores-hero">
+        <h1><i class="ph-fill ph-seal-check"></i> Tiendas Oficiales</h1>
+        <p>Compra directamente con los fabricantes y distribuidores autorizados en Colombia con garantía 100% de fábrica y envíos FULL.</p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="stores-container">
+        
+        <!-- Filter Tabs -->
+        <div class="stores-filter-row">
+            <span class="store-cat-pill active" onclick="filterStores('all', this)">Todas las marcas</span>
+            <span class="store-cat-pill" onclick="filterStores('tech', this)">Tecnología & Celulares</span>
+            <span class="store-cat-pill" onclick="filterStores('fashion', this)">Moda & Deportes</span>
+            <span class="store-cat-pill" onclick="filterStores('appliances', this)">Electrodomésticos</span>
+            <span class="store-cat-pill" onclick="filterStores('gaming', this)">Gaming & Videojuegos</span>
+        </div>
+
+        <!-- Stores Grid -->
+        <div class="stores-grid" id="storesGrid">
+            <!-- Dynamically injected via JS -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: white; border-top: 1px solid #e2e8f0; padding: 32px 16px; font-size: 13px; color: #64748b; text-align: center;">
+        <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <a href="./about.html" style="color: #475569; text-decoration: none;">Acerca de Mercado Libre</a>
+                <a href="./terms.html" style="color: #475569; text-decoration: none;">Términos y condiciones</a>
+                <a href="./privacy.html" style="color: #475569; text-decoration: none;">Aviso de privacidad</a>
+                <a href="./help.html" style="color: #475569; text-decoration: none;">Ayuda / PQR</a>
+            </div>
+            <div>Copyright © 2026 MercadoLibre Colombia Ltda. NIT 830.067.404-1. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        const officialStores = [
+            {
+                name: 'Apple',
+                cat: 'tech',
+                categoryLabel: 'Smartphones & Computación',
+                banner: 'https://images.unsplash.com/photo-1510519138111-550daac1638f?w=600&q=80',
+                icon: '<i class="ph-bold ph-apple-logo"></i>',
+                productsCount: 48,
+                rating: 4.9,
+                query: 'Apple'
+            },
+            {
+                name: 'Samsung',
+                cat: 'tech',
+                categoryLabel: 'Celulares & Smart TVs',
+                banner: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=80',
+                icon: '<strong>S</strong>',
+                productsCount: 120,
+                rating: 4.8,
+                query: 'Samsung'
+            },
+            {
+                name: 'Sony',
+                cat: 'gaming',
+                categoryLabel: 'Audio & PlayStation',
+                banner: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600&q=80',
+                icon: '<strong>SONY</strong>',
+                productsCount: 75,
+                rating: 4.9,
+                query: 'Sony'
+            },
+            {
+                name: 'Nike',
+                cat: 'fashion',
+                categoryLabel: 'Calzado & Ropa Deportiva',
+                banner: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80',
+                icon: '<i class="ph-bold ph-sneaker-move"></i>',
+                productsCount: 190,
+                rating: 4.8,
+                query: 'Nike'
+            },
+            {
+                name: 'Xiaomi',
+                cat: 'tech',
+                categoryLabel: 'Smartphones & Gadgets',
+                banner: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80',
+                icon: '<strong>Mi</strong>',
+                productsCount: 85,
+                rating: 4.7,
+                query: 'Xiaomi'
+            },
+            {
+                name: 'Adidas',
+                cat: 'fashion',
+                categoryLabel: 'Moda Deportiva & Zapatillas',
+                banner: 'https://images.unsplash.com/photo-1518002171953-a080ee817e1f?w=600&q=80',
+                icon: '<i class="ph-bold ph-t-shirt"></i>',
+                productsCount: 160,
+                rating: 4.8,
+                query: 'Adidas'
+            },
+            {
+                name: 'Lenovo',
+                cat: 'tech',
+                categoryLabel: 'Portátiles & Accesorios',
+                banner: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80',
+                icon: '<strong>Lenovo</strong>',
+                productsCount: 52,
+                rating: 4.7,
+                query: 'Lenovo'
+            },
+            {
+                name: 'Asus',
+                cat: 'tech',
+                categoryLabel: 'Laptops Gamer & Zenbook',
+                banner: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&q=80',
+                icon: '<strong>ASUS</strong>',
+                productsCount: 42,
+                rating: 4.8,
+                query: 'Asus'
+            },
+            {
+                name: 'LG Electronics',
+                cat: 'appliances',
+                categoryLabel: 'Televisores & Refrigeración',
+                banner: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&q=80',
+                icon: '<strong>LG</strong>',
+                productsCount: 64,
+                rating: 4.8,
+                query: 'LG'
+            },
+            {
+                name: 'Nintendo',
+                cat: 'gaming',
+                categoryLabel: 'Consolas & Videojuegos',
+                banner: 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=600&q=80',
+                icon: '<i class="ph-bold ph-game-controller"></i>',
+                productsCount: 38,
+                rating: 4.9,
+                query: 'Nintendo'
+            },
+            {
+                name: 'DeWalt',
+                cat: 'appliances',
+                categoryLabel: 'Herramientas Profesionales',
+                banner: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=80',
+                icon: '<i class="ph-bold ph-wrench"></i>',
+                productsCount: 55,
+                rating: 4.9,
+                query: 'Dewalt'
+            },
+            {
+                name: 'GoPro',
+                cat: 'tech',
+                categoryLabel: 'Cámaras de Acción & Drones',
+                banner: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&q=80',
+                icon: '<i class="ph-bold ph-camera"></i>',
+                productsCount: 24,
+                rating: 4.9,
+                query: 'GoPro'
+            }
+        ];
+
+        function renderStores(list) {
+            const grid = document.getElementById('storesGrid');
+            if (!grid) return;
+            grid.innerHTML = list.map(s => `
+                <div class="store-card" onclick="window.location.href='./search.html?q=${encodeURIComponent(s.query)}'">
+                    <div class="store-banner" style="background-image: url('${s.banner}');">
+                        <div class="store-logo-box">${s.icon}</div>
+                    </div>
+                    <div class="store-body">
+                        <div class="store-title-row">
+                            <span class="store-name">${s.name}</span>
+                            <i class="ph-fill ph-seal-check store-verified-badge" title="Tienda Oficial Verificada"></i>
+                        </div>
+                        <div class="store-category">${s.categoryLabel}</div>
+                        <div class="store-stats">
+                            <span>+${s.productsCount} productos</span>
+                            <span><i class="ph-fill ph-star" style="color: #3483fa;"></i> ${s.rating}</span>
+                        </div>
+                        <div class="btn-visit-store">
+                            Ver tienda oficial <i class="ph ph-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterStores(category, tabEl) {
+            document.querySelectorAll('.store-cat-pill').forEach(p => p.classList.remove('active'));
+            if (tabEl) tabEl.classList.add('active');
+
+            if (category === 'all') {
+                renderStores(officialStores);
+            } else {
+                const filtered = officialStores.filter(s => s.cat === category);
+                renderStores(filtered);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+            renderStores(officialStores);
+        });
+    </script>
+</body>
+</html>

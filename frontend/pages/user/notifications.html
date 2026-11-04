@@ -3,57 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - NOTIFICATIONS</title>
+    <title>Notificaciones - Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ebebeb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .notif-layout {
+            max-width: 860px;
+            margin: 32px auto 80px;
+            padding: 0 16px;
+        }
+
+        .notif-header {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .notif-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notif-title-wrap h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+            color: #1a1a1a;
+        }
+
+        /* Filter Tabs */
+        .notif-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .notif-tab-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .notif-tab-btn.active {
+            background: #3483fa;
+            border-color: #3483fa;
+            color: white;
+        }
+
+        /* Notification List */
+        .notif-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .notif-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            position: relative;
+            transition: transform 0.15s, box-shadow 0.15s;
+            cursor: pointer;
+        }
+
+        .notif-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+        }
+
+        .notif-card.unread {
+            border-left: 4px solid #3483fa;
+            background: #fbfdff;
+        }
+
+        .notif-icon-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .notif-body {
+            flex: 1;
+        }
+
+        .notif-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .notif-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .notif-time {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .notif-desc {
+            font-size: 13.5px;
+            color: #64748b;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .notif-action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #3483fa;
+            text-decoration: none;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <div style="font-size: 18px; font-weight: 700; color: #2b3377; margin-left: 14px;">
+                    Centro de Notificaciones
                 </div>
+
+                <a href="./my-orders.html" class="ml-promo-pill" style="margin-left: auto;">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span>Mis Compras</span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="./my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver al inicio</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links">
+                    <a href="./profile.html" class="ml-nav-link">Mi cuenta</a>
+                    <a href="./my-orders.html" class="ml-nav-link">Mis compras</a>
+                    <a href="./favorites.html" class="ml-nav-link">Favoritos</a>
+                    <a href="./notifications.html" class="ml-nav-link" style="font-weight:700; color:#000;">Notificaciones</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>NOTIFICATIONS</h1>
-        </div>
-    </div>
+    <!-- Main Container -->
+    <main class="notif-layout">
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: notifications.html</h2>
+        <div class="notif-header">
+            <div class="notif-title-wrap">
+                <i class="ph-fill ph-bell" style="color: #3483fa; font-size: 28px;"></i>
+                <h1>Notificaciones</h1>
+            </div>
+            <button type="button" onclick="markAllAsRead()" style="background:none; border:none; color:#3483fa; font-weight:700; font-size:13.5px; cursor:pointer;">
+                Marcar todas como leídas
+            </button>
         </div>
+
+        <div class="notif-tabs">
+            <button type="button" class="notif-tab-btn active" onclick="filterNotifs(this, 'all')">Todas</button>
+            <button type="button" class="notif-tab-btn" onclick="filterNotifs(this, 'orders')">Compras y Envíos</button>
+            <button type="button" class="notif-tab-btn" onclick="filterNotifs(this, 'promos')">Promociones</button>
+            <button type="button" class="notif-tab-btn" onclick="filterNotifs(this, 'messages')">Mensajes</button>
+        </div>
+
+        <div class="notif-list" id="notifList">
+            <!-- 1. En camino -->
+            <div class="notif-card unread" data-category="orders" onclick="window.location.href='../public/tracking.html?id=ML-COL-782910-CO'">
+                <div class="notif-icon-wrap" style="background:#ecfdf5; color:#00a650;">
+                    <i class="ph-fill ph-truck"></i>
+                </div>
+                <div class="notif-body">
+                    <div class="notif-title-row">
+                        <span class="notif-title">Tu paquete ya está en camino</span>
+                        <span class="notif-time">Hace 30 min</span>
+                    </div>
+                    <div class="notif-desc">
+                        El pedido con tu Apple MacBook Air M2 256GB fue despachado desde bodega FULL y llegará a tu domicilio mañana.
+                    </div>
+                    <a href="../public/tracking.html?id=ML-COL-782910-CO" class="notif-action-link">
+                        Seguir envío en vivo <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Chat message -->
+            <div class="notif-card unread" data-category="messages" onclick="window.location.href='../communication/chat.html'">
+                <div class="notif-icon-wrap" style="background:#eff6ff; color:#2563eb;">
+                    <i class="ph-fill ph-chat-circle-dots"></i>
+                </div>
+                <div class="notif-body">
+                    <div class="notif-title-row">
+                        <span class="notif-title">Nuevo mensaje de Apple Store Colombia</span>
+                        <span class="notif-time">Hoy 11:32 AM</span>
+                    </div>
+                    <div class="notif-desc">
+                        "Sí, correcto. La factura legal con IVA se adjunta automáticamente en formato PDF y XML en tu compra..."
+                    </div>
+                    <a href="../communication/chat.html" class="notif-action-link">
+                        Abrir chat <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Favoritos price drop -->
+            <div class="notif-card" data-category="promos" onclick="window.location.href='./favorites.html'">
+                <div class="notif-icon-wrap" style="background:#fff1f2; color:#e11d48;">
+                    <i class="ph-fill ph-heart"></i>
+                </div>
+                <div class="notif-body">
+                    <div class="notif-title-row">
+                        <span class="notif-title">¡Bajó de precio un favorito!</span>
+                        <span class="notif-time">Ayer</span>
+                    </div>
+                    <div class="notif-desc">
+                        El Portátil Gamer HP Victus 15 Ryzen 7 ahora tiene 41% OFF por tiempo limitado. ¡Aprovecha antes de que se agote!
+                    </div>
+                    <a href="./favorites.html" class="notif-action-link">
+                        Ver mis favoritos <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Cupones -->
+            <div class="notif-card" data-category="promos" onclick="window.location.href='../seller/coupons.html'">
+                <div class="notif-icon-wrap" style="background:#fffbeb; color:#d97706;">
+                    <i class="ph-fill ph-ticket"></i>
+                </div>
+                <div class="notif-body">
+                    <div class="notif-title-row">
+                        <span class="notif-title">Nuevo cupón del 20% en Tecnología</span>
+                        <span class="notif-time">Hace 2 días</span>
+                    </div>
+                    <div class="notif-desc">
+                        Aplica el cupón TECH2026 y obtén hasta $ 150.000 COP de descuento adicional con cualquier medio de pago.
+                    </div>
+                    <a href="../seller/coupons.html" class="notif-action-link">
+                        Canjear cupón <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
     </main>
 
-    <script src="../../js/api.js"></script>
+    <!-- Scripts -->
+    <script>
+        function markAllAsRead() {
+            document.querySelectorAll('.notif-card.unread').forEach(c => c.classList.remove('unread'));
+        }
+
+        function filterNotifs(btn, cat) {
+            document.querySelectorAll('.notif-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.notif-card').forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>

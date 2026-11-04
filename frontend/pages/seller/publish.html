@@ -3,57 +3,989 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - PUBLISH</title>
+    <title>Publicar en Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ebebeb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .publish-container {
+            max-width: 900px;
+            margin: 32px auto 80px;
+            padding: 0 16px;
+        }
+
+        /* Step Indicator */
+        .publish-steps-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .publish-steps-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            right: 40px;
+            height: 3px;
+            background: #cbd5e1;
+            z-index: 1;
+        }
+
+        .publish-step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .publish-step-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #cbd5e1;
+            color: #64748b;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+        }
+
+        .publish-step-item.active .publish-step-circle {
+            border-color: #3483fa;
+            background: #3483fa;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(52, 131, 250, 0.2);
+        }
+
+        .publish-step-item.completed .publish-step-circle {
+            border-color: #00a650;
+            background: #00a650;
+            color: white;
+        }
+
+        .publish-step-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .publish-step-item.active .publish-step-label {
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        /* Card Container */
+        .publish-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .publish-card-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .publish-card-desc {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0 0 24px 0;
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: #3483fa;
+            box-shadow: 0 0 0 3px rgba(52, 131, 250, 0.15);
+        }
+
+        /* Category Picker Grid */
+        .category-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .cat-pick-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .cat-pick-btn:hover {
+            border-color: #3483fa;
+            background: #ebf3ff;
+            transform: translateY(-2px);
+        }
+
+        .cat-pick-btn.selected {
+            border-color: #3483fa;
+            background: #ebf3ff;
+            box-shadow: 0 0 0 2px #3483fa;
+        }
+
+        .cat-pick-btn i {
+            font-size: 26px;
+            color: #3483fa;
+        }
+
+        .cat-pick-btn span {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        /* Radio Pill Group */
+        .pill-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pill-label {
+            flex: 1;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .pill-label input {
+            display: none;
+        }
+
+        .pill-label.selected {
+            border-color: #3483fa;
+            background: #ebf3ff;
+            color: #3483fa;
+            font-weight: 700;
+        }
+
+        /* Image Preview Area */
+        .image-preview-wrap {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .image-preview-item {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        /* Pre-fill Sample Buttons */
+        .sample-presets {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-preset {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-preset:hover {
+            background: #e2e8f0;
+            color: #1a1a1a;
+        }
+
+        /* Actions Bar */
+        .publish-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .btn-publish-next, .btn-publish-submit {
+            background: #3483fa;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-publish-next:hover, .btn-publish-submit:hover {
+            background: #2968c8;
+            transform: translateY(-1px);
+        }
+
+        .btn-publish-prev {
+            background: white;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-publish-prev:hover {
+            background: #f8fafc;
+            color: #1a1a1a;
+        }
+
+        /* Success Modal */
+        .publish-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s, visibility 0.25s;
+        }
+
+        .publish-modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .publish-modal-card {
+            background: white;
+            border-radius: 16px;
+            padding: 36px 32px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transform: scale(0.95);
+            transition: transform 0.25s;
+        }
+
+        .publish-modal-overlay.show .publish-modal-card {
+            transform: scale(1);
+        }
+
+        .publish-modal-icon {
+            width: 72px;
+            height: 72px;
+            background: #ECFDF5;
+            color: #00A650;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 16px;
+        }
+
+        .publish-modal-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 0 0 10px 0;
+        }
+
+        .publish-modal-desc {
+            font-size: 14.5px;
+            color: #64748b;
+            margin: 0 0 24px 0;
+            line-height: 1.5;
+        }
+
+        .publish-modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-modal-view {
+            background: #3483fa;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-modal-dashboard {
+            background: #f1f5f9;
+            color: #334155;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <div style="font-size: 18px; font-weight: 700; color: #2b3377; margin-left: 12px;">
+                    Portal de Publicación de Vendedores
                 </div>
+
+                <a href="./seller-dashboard.html" class="ml-promo-pill" style="margin-left: auto;">
+                    <i class="ph ph-chart-line-up" style="font-size: 16px;"></i>
+                    <span>Ir a Mi Panel de Ventas</span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="./publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver al inicio</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links">
+                    <a href="./seller-dashboard.html" class="ml-nav-link">Resumen de Ventas</a>
+                    <a href="./publish.html" class="ml-nav-link" style="font-weight: 700; color: #000;">Publicar</a>
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda al Vendedor</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>PUBLISH</h1>
+    <!-- Main Container -->
+    <main class="publish-container">
+
+        <!-- Step Indicator -->
+        <div class="publish-steps-bar">
+            <div class="publish-step-item active" id="stepIndicator1" onclick="goToStep(1)">
+                <div class="publish-step-circle">1</div>
+                <span class="publish-step-label">Producto</span>
+            </div>
+            <div class="publish-step-item" id="stepIndicator2" onclick="goToStep(2)">
+                <div class="publish-step-circle">2</div>
+                <span class="publish-step-label">Categoría & Fotos</span>
+            </div>
+            <div class="publish-step-item" id="stepIndicator3" onclick="goToStep(3)">
+                <div class="publish-step-circle">3</div>
+                <span class="publish-step-label">Precio & Stock</span>
+            </div>
+            <div class="publish-step-item" id="stepIndicator4" onclick="goToStep(4)">
+                <div class="publish-step-circle">4</div>
+                <span class="publish-step-label">Publicar</span>
+            </div>
+        </div>
+
+        <form id="publishForm" onsubmit="handleFormSubmit(event)">
+
+            <!-- STEP 1: Basic Information -->
+            <div class="publish-card" id="stepCard1">
+                <h1 class="publish-card-title">
+                    <i class="ph-fill ph-tag" style="color: #3483fa;"></i> ¿Qué quieres publicar hoy?
+                </h1>
+                <p class="publish-card-desc">Indica el título de tu publicación con marca, modelo y características principales.</p>
+
+                <div class="form-group">
+                    <label class="form-label" for="prodTitle">Título de la publicación *</label>
+                    <input 
+                        type="text" 
+                        id="prodTitle" 
+                        class="form-input" 
+                        placeholder="Ej: Smart TV Samsung 55 Pulgadas 4K UHD Crystal..." 
+                        required
+                        maxlength="100"
+                        oninput="updateCharCounter(this)"
+                    >
+                    <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:12px; color:#64748b;">
+                        <span>Evita incluir datos de contacto o promociones en el título</span>
+                        <span id="titleCounter">0/100</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Condición del producto *</label>
+                    <div class="pill-group">
+                        <label class="pill-label selected" onclick="selectPill(this, 'prodCondition')">
+                            <input type="radio" name="prodCondition" value="Nuevo" checked>
+                            <i class="ph ph-sparkle"></i> Nuevo
+                        </label>
+                        <label class="pill-label" onclick="selectPill(this, 'prodCondition')">
+                            <input type="radio" name="prodCondition" value="Usado">
+                            <i class="ph ph-clock-counter-clockwise"></i> Usado
+                        </label>
+                        <label class="pill-label" onclick="selectPill(this, 'prodCondition')">
+                            <input type="radio" name="prodCondition" value="Reacondicionado">
+                            <i class="ph ph-arrows-clockwise"></i> Reacondicionado
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="prodBrand">Marca</label>
+                        <input type="text" id="prodBrand" class="form-input" placeholder="Ej: Apple, Samsung, Nike, DeWalt">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="prodModel">Modelo o Referencia</label>
+                        <input type="text" id="prodModel" class="form-input" placeholder="Ej: A2890, 2026 Edition">
+                    </div>
+                </div>
+
+                <div class="publish-actions" style="justify-content: flex-end;">
+                    <button type="button" class="btn-publish-next" onclick="goToStep(2)">
+                        Continuar <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Category and Photos -->
+            <div class="publish-card" id="stepCard2" style="display: none;">
+                <h2 class="publish-card-title">
+                    <i class="ph-fill ph-image" style="color: #3483fa;"></i> Categoría y Fotos del Producto
+                </h2>
+                <p class="publish-card-desc">Elige la categoría correcta y agrega imágenes de alta calidad para destacar en los resultados.</p>
+
+                <div class="form-group">
+                    <label class="form-label">Selecciona la categoría *</label>
+                    <div class="category-picker-grid" id="categoryGrid">
+                        <div class="cat-pick-btn selected" onclick="selectCategory(this, 'technology')">
+                            <i class="ph ph-laptop"></i>
+                            <span>Tecnología</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'fashion')">
+                            <i class="ph ph-t-shirt"></i>
+                            <span>Moda</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'home')">
+                            <i class="ph ph-armchair"></i>
+                            <span>Hogar</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'appliances')">
+                            <i class="ph ph-plug"></i>
+                            <span>Electro</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'supermarket')">
+                            <i class="ph ph-basket"></i>
+                            <span>Súper</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'sports')">
+                            <i class="ph ph-barbell"></i>
+                            <span>Deportes</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'beauty')">
+                            <i class="ph ph-flower"></i>
+                            <span>Belleza</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'vehicles')">
+                            <i class="ph ph-car"></i>
+                            <span>Vehículos</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'tools')">
+                            <i class="ph ph-wrench"></i>
+                            <span>Herramientas</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'toys')">
+                            <i class="ph ph-game-controller"></i>
+                            <span>Juguetes</span>
+                        </div>
+                        <div class="cat-pick-btn" onclick="selectCategory(this, 'pets')">
+                            <i class="ph ph-paw-print"></i>
+                            <span>Mascotas</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedCategory" value="technology">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="prodImage">URL de la foto principal (HD) *</label>
+                    <input 
+                        type="url" 
+                        id="prodImage" 
+                        class="form-input" 
+                        placeholder="https://images.unsplash.com/photo-..." 
+                        value="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80"
+                        oninput="previewMainImage(this.value)"
+                        required
+                    >
+
+                    <!-- Presets for fast testing -->
+                    <div style="font-size:12px; font-weight:600; color:#64748b; margin-top:10px;">O elige una foto de muestra rápida:</div>
+                    <div class="sample-presets">
+                        <button type="button" class="btn-preset" onclick="setSampleImg('https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800&q=80', 'technology', 'Smartwatch Deportivo Inteligente')">Reloj Smartwatch</button>
+                        <button type="button" class="btn-preset" onclick="setSampleImg('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80', 'fashion', 'Zapatillas Deportivas Running')">Tenis Running</button>
+                        <button type="button" class="btn-preset" onclick="setSampleImg('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80', 'sports', 'Set Mancuernas Ajustables')">Pesas Gym</button>
+                        <button type="button" class="btn-preset" onclick="setSampleImg('https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=80', 'tools', 'Taladro Inalámbrico 20V')">Taladro DeWalt</button>
+                    </div>
+
+                    <div class="image-preview-wrap">
+                        <img id="mainImagePreview" class="image-preview-item" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" alt="Vista previa">
+                    </div>
+                </div>
+
+                <div class="publish-actions">
+                    <button type="button" class="btn-publish-prev" onclick="goToStep(1)">
+                        <i class="ph ph-arrow-left"></i> Anterior
+                    </button>
+                    <button type="button" class="btn-publish-next" onclick="goToStep(3)">
+                        Continuar <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Price and Stock -->
+            <div class="publish-card" id="stepCard3" style="display: none;">
+                <h2 class="publish-card-title">
+                    <i class="ph-fill ph-currency-circle-dollar" style="color: #00a650;"></i> Precio y Disponibilidad
+                </h2>
+                <p class="publish-card-desc">Define el valor de venta en pesos colombianos (COP) y las unidades disponibles en tu inventario.</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="prodPrice">Precio de venta (COP $) *</label>
+                        <input 
+                            type="number" 
+                            id="prodPrice" 
+                            class="form-input" 
+                            placeholder="Ej: 299900" 
+                            min="5000"
+                            required
+                            oninput="calcInstallments(this.value)"
+                        >
+                        <div id="installmentHint" style="font-size:12px; color:#00a650; font-weight:600; margin-top:6px;">
+                            en 12 cuotas sin interés
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="prodOriginalPrice">Precio anterior tachado (Opcional)</label>
+                        <input 
+                            type="number" 
+                            id="prodOriginalPrice" 
+                            class="form-input" 
+                            placeholder="Ej: 399900 (para mostrar descuento % OFF)"
+                        >
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="prodStock">Stock disponible *</label>
+                        <input 
+                            type="number" 
+                            id="prodStock" 
+                            class="form-input" 
+                            value="15" 
+                            min="1" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="prodSku">Código SKU interno (Opcional)</label>
+                        <input 
+                            type="text" 
+                            id="prodSku" 
+                            class="form-input" 
+                            placeholder="Ej: ML-COL-2026-X"
+                        >
+                    </div>
+                </div>
+
+                <div class="publish-actions">
+                    <button type="button" class="btn-publish-prev" onclick="goToStep(2)">
+                        <i class="ph ph-arrow-left"></i> Anterior
+                    </button>
+                    <button type="button" class="btn-publish-next" onclick="goToStep(4)">
+                        Continuar <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Shipping, Description & Submit -->
+            <div class="publish-card" id="stepCard4" style="display: none;">
+                <h2 class="publish-card-title">
+                    <i class="ph-fill ph-truck" style="color: #3483fa;"></i> Logística, Descripción y Publicar
+                </h2>
+                <p class="publish-card-desc">Últimos detalles antes de que tu producto esté disponible para millones de compradores.</p>
+
+                <div class="form-group" style="background:#f8fafc; padding:18px; border-radius:10px; border:1px solid #e2e8f0;">
+                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700;">
+                        <input type="checkbox" id="prodFreeShipping" checked style="width:18px; height:18px; accent-color:#00a650;">
+                        <span>Ofrecer Envío Gratis a todo el país</span>
+                        <span style="background:#00a650; color:white; font-size:10px; padding:2px 8px; border-radius:10px; font-weight:800;">RECOMENDADO</span>
+                    </label>
+                    <div style="font-size:12.5px; color:#64748b; margin-left:28px; margin-top:4px;">
+                        Las publicaciones con envío gratis tienen hasta 3 veces más visitas y ventas.
+                    </div>
+                </div>
+
+                <div class="form-group" style="background:#f8fafc; padding:18px; border-radius:10px; border:1px solid #e2e8f0;">
+                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700;">
+                        <input type="checkbox" id="prodIsFull" checked style="width:18px; height:18px; accent-color:#00a650;">
+                        <span>Despacho FULL desde bodegas de Mercado Libre</span>
+                        <span style="color:#00a650; font-weight:800; font-size:12px;"><i class="ph-fill ph-lightning"></i> FULL</span>
+                    </label>
+                    <div style="font-size:12.5px; color:#64748b; margin-left:28px; margin-top:4px;">
+                        Llega al comprador en 24 horas y con garantía de entrega asegurada.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="prodDescription">Descripción detallada del producto *</label>
+                    <textarea 
+                        id="prodDescription" 
+                        class="form-textarea" 
+                        rows="5" 
+                        placeholder="Describe el producto, materiales, dimensiones, garantía y qué incluye en la caja..."
+                        required
+                    >Producto totalmente nuevo y sellado de fábrica con garantía directa oficial. Envíos nacionales inmediatos con empaque protegido.</textarea>
+                </div>
+
+                <div class="publish-actions">
+                    <button type="button" class="btn-publish-prev" onclick="goToStep(3)">
+                        <i class="ph ph-arrow-left"></i> Anterior
+                    </button>
+                    <button type="submit" class="btn-publish-submit">
+                        <i class="ph-bold ph-check"></i> Confirmar y Publicar
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- Success Modal -->
+    <div class="publish-modal-overlay" id="successModal">
+        <div class="publish-modal-card">
+            <div class="publish-modal-icon">
+                <i class="ph-fill ph-check-circle"></i>
+            </div>
+            <h2 class="publish-modal-title">¡Publicación Exitosa!</h2>
+            <p class="publish-modal-desc" id="successModalDesc">
+                Tu producto ha sido indexado y ya está visible en el catálogo oficial de Mercado Libre Colombia con envíos y pagos activos.
+            </p>
+            <div class="publish-modal-buttons">
+                <a href="#" id="btnViewProduct" class="btn-modal-view">
+                    <i class="ph-bold ph-eye"></i> Ver Publicación en Vivo
+                </a>
+                <a href="./seller-dashboard.html" class="btn-modal-dashboard">
+                    Ir a Mi Panel de Ventas
+                </a>
+                <button type="button" class="btn-preset" onclick="resetForm()" style="padding:10px; margin-top:6px;">
+                    Publicar otro producto
+                </button>
+            </div>
         </div>
     </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: publish.html</h2>
-        </div>
-    </main>
-
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        let currentStep = 1;
+
+        function goToStep(step) {
+            // Basic validation when advancing
+            if (step > 1) {
+                const title = document.getElementById('prodTitle').value.trim();
+                if (!title) {
+                    alert('Por favor escribe el título del producto antes de continuar.');
+                    document.getElementById('prodTitle').focus();
+                    return;
+                }
+            }
+            if (step > 2) {
+                const img = document.getElementById('prodImage').value.trim();
+                if (!img) {
+                    alert('Por favor ingresa una URL de foto para el producto.');
+                    document.getElementById('prodImage').focus();
+                    return;
+                }
+            }
+            if (step > 3) {
+                const price = document.getElementById('prodPrice').value;
+                if (!price || parseFloat(price) <= 0) {
+                    alert('Por favor ingresa un precio de venta válido.');
+                    document.getElementById('prodPrice').focus();
+                    return;
+                }
+            }
+
+            currentStep = step;
+
+            // Update cards
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`stepCard${i}`);
+                const indicator = document.getElementById(`stepIndicator${i}`);
+                if (card) card.style.display = (i === step) ? 'block' : 'none';
+                if (indicator) {
+                    indicator.classList.remove('active', 'completed');
+                    if (i === step) indicator.classList.add('active');
+                    else if (i < step) indicator.classList.add('completed');
+                }
+            }
+
+            window.scrollTo({ top: 100, behavior: 'smooth' });
+        }
+
+        function updateCharCounter(el) {
+            const counter = document.getElementById('titleCounter');
+            if (counter) counter.textContent = `${el.value.length}/100`;
+        }
+
+        function selectPill(labelEl, name) {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                r.closest('.pill-label').classList.remove('selected');
+            });
+            labelEl.classList.add('selected');
+            const radio = labelEl.querySelector('input');
+            if (radio) radio.checked = true;
+        }
+
+        function selectCategory(btnEl, catId) {
+            document.querySelectorAll('.cat-pick-btn').forEach(b => b.classList.remove('selected'));
+            btnEl.classList.add('selected');
+            document.getElementById('selectedCategory').value = catId;
+        }
+
+        function previewMainImage(url) {
+            const preview = document.getElementById('mainImagePreview');
+            if (preview && url) {
+                preview.src = url;
+            }
+        }
+
+        function setSampleImg(url, cat, title) {
+            document.getElementById('prodImage').value = url;
+            previewMainImage(url);
+            if (cat) {
+                const catBtn = document.querySelector(`.cat-pick-btn[onclick*="'${cat}'"]`);
+                if (catBtn) selectCategory(catBtn, cat);
+            }
+            if (title && !document.getElementById('prodTitle').value) {
+                document.getElementById('prodTitle').value = title;
+                updateCharCounter(document.getElementById('prodTitle'));
+            }
+        }
+
+        function calcInstallments(price) {
+            const hint = document.getElementById('installmentHint');
+            if (!hint) return;
+            const val = parseFloat(price);
+            if (val > 0) {
+                const perMonth = Math.round(val / 12);
+                hint.textContent = `en 12 cuotas de $ ${perMonth.toLocaleString('es-CO')} sin interés`;
+            } else {
+                hint.textContent = 'en 12 cuotas sin interés';
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('prodTitle').value.trim();
+            const brand = document.getElementById('prodBrand').value.trim() || 'MERCADO LIBRE';
+            const model = document.getElementById('prodModel').value.trim() || 'Oficial';
+            const condition = document.querySelector('input[name="prodCondition"]:checked')?.value || 'Nuevo';
+            const category = document.getElementById('selectedCategory').value || 'technology';
+            const image = document.getElementById('prodImage').value.trim();
+            const price = parseFloat(document.getElementById('prodPrice').value) || 99900;
+            const origPrice = parseFloat(document.getElementById('prodOriginalPrice').value) || Math.round(price * 1.25);
+            const stock = parseInt(document.getElementById('prodStock').value, 10) || 10;
+            const sku = document.getElementById('prodSku').value.trim() || `SKU-${Date.now().toString().slice(-6)}`;
+            const freeShipping = document.getElementById('prodFreeShipping').checked;
+            const isFull = document.getElementById('prodIsFull').checked;
+            const description = document.getElementById('prodDescription').value.trim();
+
+            const calcDiscount = origPrice > price ? `${Math.round(((origPrice - price) / origPrice) * 100)}% OFF` : '';
+
+            // Unique ID
+            const newId = `prod-custom-${Date.now().toString().slice(-6)}`;
+
+            const newProduct = {
+                id: newId,
+                aliasId: newId,
+                title: title,
+                sku: sku,
+                price: price,
+                originalPrice: origPrice,
+                discount: calcDiscount,
+                rating: 5.0,
+                reviewsCount: 1,
+                sold: 0,
+                category: category,
+                subcategory: category,
+                brand: brand,
+                model: model,
+                condition: condition,
+                isFull: isFull,
+                freeShipping: freeShipping,
+                deliveryDate: 'Llega gratis mañana',
+                stock: stock,
+                image: image,
+                images: [image],
+                specs: {
+                    'Marca': brand,
+                    'Modelo': model,
+                    'Condición': condition,
+                    'Disponibilidad': `${stock} unidades disponibles`,
+                    'Garantía': '12 meses con vendedor y Compra Protegida'
+                },
+                description: description,
+                boxContents: [
+                    title,
+                    'Caja sellada original de fábrica',
+                    'Certificado de garantía legal en Colombia'
+                ],
+                seller: {
+                    name: 'Vendedor Mercado Libre Oficial',
+                    badge: 'MercadoLíder Platinum',
+                    rating: '5.0',
+                    sales: '+1 venta concretada',
+                    responseTime: 'Responde de inmediato'
+                },
+                qa: []
+            };
+
+            // Save to localStorage
+            const existing = JSON.parse(localStorage.getItem('meli_custom_products') || '[]');
+            existing.unshift(newProduct);
+            localStorage.setItem('meli_custom_products', JSON.stringify(existing));
+
+            // Also push to global in-memory catalog
+            if (typeof window !== 'undefined' && window.MELI_CATALOG) {
+                window.MELI_CATALOG.unshift(newProduct);
+            }
+
+            // Open success modal
+            const modal = document.getElementById('successModal');
+            const modalDesc = document.getElementById('successModalDesc');
+            const btnView = document.getElementById('btnViewProduct');
+
+            modalDesc.textContent = `¡"${title}" se ha publicado correctamente en Mercado Libre por $ ${price.toLocaleString('es-CO')}!`;
+            btnView.href = `../public/product-detail.html?id=${newId}`;
+
+            modal.classList.add('show');
+        }
+
+        function resetForm() {
+            document.getElementById('publishForm').reset();
+            document.getElementById('successModal').classList.remove('show');
+            goToStep(1);
+        }
+    </script>
 </body>
 </html>

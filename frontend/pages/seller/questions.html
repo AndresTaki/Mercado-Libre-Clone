@@ -3,57 +3,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - QUESTIONS</title>
+    <title>Preguntas de Compradores | Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ededed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .questions-container {
+            max-width: 1040px;
+            margin: 28px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .questions-header {
+            margin-bottom: 24px;
+        }
+
+        .questions-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 6px 0;
+        }
+
+        .questions-header p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 20px;
+        }
+
+        .product-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 16px;
+        }
+
+        .product-preview-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            object-fit: contain;
+            border: 1px solid #e2e8f0;
+        }
+
+        .product-preview-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1e293b;
+            text-decoration: none;
+        }
+
+        .product-preview-title:hover {
+            color: #3483fa;
+        }
+
+        .buyer-question-box {
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        .buyer-meta {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .buyer-text {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .reply-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .reply-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .reply-input:focus {
+            border-color: #3483fa;
+        }
+
+        .btn-send-reply {
+            background: #3483fa;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .btn-send-reply:hover {
+            background: #2968c8;
+        }
+
+        .answered-box {
+            padding-left: 18px;
+            border-left: 3px solid #00a650;
+            font-size: 13.5px;
+            color: #334155;
+            margin-top: 12px;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Unified Navbar -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="../public/search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="./publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box" id="locationSelector">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="./seller-dashboard.html" class="ml-nav-link" style="color: #3483fa; font-weight: 700;">Resumen Vendedor</a>
+                    <a href="./my-products.html" class="ml-nav-link">Publicaciones</a>
+                    <a href="./sales.html" class="ml-nav-link">Ventas</a>
+                    <a href="./questions.html" class="ml-nav-link" style="font-weight: 700;">Preguntas</a>
+                    <a href="./publish.html" class="ml-nav-link">Publicar</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../user/favorites.html" class="ml-user-link">Favoritos</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" id="cartButton" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>QUESTIONS</h1>
+    <!-- Main Container -->
+    <main class="questions-container">
+        
+        <div class="questions-header">
+            <h1>Preguntas de Compradores</h1>
+            <p>Responde rápido a las consultas de compradores para mejorar tu reputación y multiplicar tus ventas.</p>
         </div>
-    </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: questions.html</h2>
+        <div id="questionsFeed">
+            <!-- Dynamically populated via JS -->
         </div>
+
     </main>
 
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        const initialQuestions = [
+            {
+                id: 'q-101',
+                productId: 'prod-01',
+                productTitle: 'Audífonos Inalámbricos Bluetooth Diadema Pro Sound',
+                productThumb: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80',
+                buyer: 'Mateo Valencia (Bogotá)',
+                time: 'Hace 25 minutos',
+                question: '¿Buenas tardes, si compro hoy antes de las 3:00 PM me llega mañana a Bogotá?',
+                answer: null
+            },
+            {
+                id: 'q-102',
+                productId: 'prod-07',
+                productTitle: 'Smartwatch Deportivo Inteligente GPS Ritmo Cardíaco IP68',
+                productThumb: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80',
+                buyer: 'Laura Castro (Medellín)',
+                time: 'Hace 1 hora',
+                question: '¿Es compatible con iPhone 15 Pro y mide el oxígeno en sangre continuo?',
+                answer: '¡Hola Laura! Sí, 100% compatible con iOS y Android mediante la app oficial. Cuenta con sensor óptico SpO2 para monitoreo continuo. ¡Esperamos tu compra!'
+            },
+            {
+                id: 'q-103',
+                productId: 'prod-08',
+                productTitle: 'Cámara Fotográfica Vintage Mirrorless Sensor 4K',
+                productThumb: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=200&q=80',
+                buyer: 'Gabriel Torres (Bucaramanga)',
+                time: 'Hace 3 horas',
+                question: '¿Viene con el lente 16-50mm incluido y batería original recargable?',
+                answer: null
+            }
+        ];
+
+        function renderQuestions() {
+            const feed = document.getElementById('questionsFeed');
+            feed.innerHTML = initialQuestions.map(q => `
+                <div class="question-card" id="card-${q.id}">
+                    <div class="product-preview-row">
+                        <img src="${q.productThumb}" class="product-preview-thumb" alt="${q.productTitle}">
+                        <a href="../public/product-detail.html?id=${q.productId}" target="_blank" class="product-preview-title">
+                            ${q.productTitle}
+                        </a>
+                    </div>
+
+                    <div class="buyer-question-box">
+                        <div class="buyer-meta">
+                            <span><i class="ph ph-user"></i> ${q.buyer}</span>
+                            <span>${q.time}</span>
+                        </div>
+                        <div class="buyer-text">${q.question}</div>
+                    </div>
+
+                    ${q.answer ? `
+                        <div class="answered-box">
+                            <strong style="color: #00a650;"><i class="ph-fill ph-check-circle"></i> Tu respuesta:</strong>
+                            <div style="margin-top: 4px;">${q.answer}</div>
+                        </div>
+                    ` : `
+                        <div class="reply-input-row" id="replyRow-${q.id}">
+                            <input type="text" id="input-${q.id}" class="reply-input" placeholder="Escribe una respuesta clara y cordial..." onkeydown="if(event.key === 'Enter') sendAnswer('${q.id}')">
+                            <button class="btn-send-reply" onclick="sendAnswer('${q.id}')">
+                                <i class="ph-bold ph-paper-plane-right"></i> Responder
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        function sendAnswer(questionId) {
+            const input = document.getElementById(`input-${questionId}`);
+            if (!input || !input.value.trim()) return;
+
+            const qObj = initialQuestions.find(q => q.id === questionId);
+            if (qObj) {
+                qObj.answer = input.value.trim();
+                renderQuestions();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+            renderQuestions();
+        });
+    </script>
 </body>
 </html>

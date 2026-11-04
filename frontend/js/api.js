@@ -69,15 +69,27 @@ const salesApi = {
 
     // Reference to current active catalog
     getCatalog() {
-        if (typeof window !== 'undefined' && window.MELI_CATALOG) return window.MELI_CATALOG;
-        if (typeof global !== 'undefined' && global.MELI_CATALOG) return global.MELI_CATALOG;
-        try {
-            if (typeof require !== 'undefined') {
-                const c = require('./catalog.js');
-                if (c && c.MELI_CATALOG) return c.MELI_CATALOG;
-            }
-        } catch (e) {}
-        return [];
+        let list = [];
+        if (typeof window !== 'undefined' && window.MELI_CATALOG) list = window.MELI_CATALOG;
+        else if (typeof global !== 'undefined' && global.MELI_CATALOG) list = global.MELI_CATALOG;
+        else {
+            try {
+                if (typeof require !== 'undefined') {
+                    const c = require('./catalog.js');
+                    if (c && c.MELI_CATALOG) list = c.MELI_CATALOG;
+                }
+            } catch (e) {}
+        }
+
+        if (typeof localStorage !== 'undefined') {
+            try {
+                const custom = JSON.parse(localStorage.getItem('meli_custom_products') || '[]');
+                if (Array.isArray(custom) && custom.length > 0) {
+                    return [...custom, ...list];
+                }
+            } catch (e) {}
+        }
+        return list;
     },
 
     // Fallback products getter for backward compatibility

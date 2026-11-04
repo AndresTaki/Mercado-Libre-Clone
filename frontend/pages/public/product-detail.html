@@ -495,6 +495,109 @@
             flex-shrink: 0;
         }
 
+        .btn-detail-fav {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #64748b;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-detail-fav:hover {
+            transform: scale(1.1);
+            color: #e11d48;
+            border-color: #fecdd3;
+        }
+        .btn-detail-fav.active {
+            background: #ffe4e6;
+            color: #e11d48;
+            border-color: #f43f5e;
+        }
+        .btn-detail-fav.active i {
+            font-weight: bold;
+        }
+
+        /* Reviews Section Styles */
+        .reviews-summary-layout {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f1f5f9;
+            flex-wrap: wrap;
+        }
+        .reviews-score-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 130px;
+        }
+        .reviews-big-number {
+            font-size: 52px;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1;
+        }
+        .reviews-breakdown-bars {
+            flex: 1;
+            min-width: 240px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .review-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .review-progress {
+            flex: 1;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .review-fill {
+            height: 100%;
+            background: #3483fa;
+            border-radius: 4px;
+        }
+        .comment-card {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid #f1f5f9;
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .comment-user {
+            font-weight: 700;
+            font-size: 13.5px;
+            color: #1e293b;
+        }
+        .comment-text {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.5;
+        }
+
         /* Mobile Sticky Buy Bar */
         .mobile-sticky-buy-bar {
             display: none;
@@ -764,6 +867,9 @@
             <!-- Column 2: Main Image and Center Details -->
             <div class="product-main-showcase">
                 <div class="main-image-viewport">
+                    <button class="btn-detail-fav" id="btnDetailFav" onclick="toggleFavorite()" title="Guardar en favoritos" aria-label="Favorito">
+                        <i class="ph-bold ph-heart" id="favHeartIcon"></i>
+                    </button>
                     <img id="mainImage" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&q=80" alt="Producto">
                 </div>
 
@@ -919,6 +1025,35 @@
             </div>
         </div>
 
+        <!-- Reviews Card -->
+        <div class="product-lower-card" id="reviewsCard">
+            <h2>Opiniones del producto</h2>
+            <div class="reviews-summary-layout">
+                <div class="reviews-score-box">
+                    <div class="reviews-big-number" id="reviewBigScore">4.8</div>
+                    <div class="rating-stars" style="font-size: 18px; margin: 4px 0;">
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star-half"></i>
+                    </div>
+                    <div style="font-size: 13px; color: #64748b;" id="reviewTotalLabel">340 calificaciones</div>
+                </div>
+                <div class="reviews-breakdown-bars">
+                    <div class="review-bar-row"><span>5 estrellas</span><div class="review-progress"><div class="review-fill" style="width: 86%;"></div></div><span>86%</span></div>
+                    <div class="review-bar-row"><span>4 estrellas</span><div class="review-progress"><div class="review-fill" style="width: 10%;"></div></div><span>10%</span></div>
+                    <div class="review-bar-row"><span>3 estrellas</span><div class="review-progress"><div class="review-fill" style="width: 3%;"></div></div><span>3%</span></div>
+                    <div class="review-bar-row"><span>2 estrellas</span><div class="review-progress"><div class="review-fill" style="width: 1%;"></div></div><span>1%</span></div>
+                    <div class="review-bar-row"><span>1 estrella</span><div class="review-progress"><div class="review-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                </div>
+            </div>
+
+            <div class="user-comments-list" id="userCommentsList" style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;">
+                <!-- Comments populated dynamically -->
+            </div>
+        </div>
+
     </main>
 
     <!-- Mobile Sticky Buy Bar -->
@@ -1015,26 +1150,194 @@
             window.location.href = '../checkout/checkout-review.html';
         }
 
-        // Submit user question
+        // Favorites Toggle
+        function isCurrentProductFavorite() {
+            if (!currentProduct) return false;
+            try {
+                const favs = JSON.parse(localStorage.getItem('meli_favorites') || '[]');
+                return favs.some(f => f.id === currentProduct.id);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updateFavoriteButtonState() {
+            const btn = document.getElementById('btnDetailFav');
+            const icon = document.getElementById('favHeartIcon');
+            if (!btn || !icon) return;
+
+            if (isCurrentProductFavorite()) {
+                btn.classList.add('active');
+                icon.className = 'ph-fill ph-heart';
+            } else {
+                btn.classList.remove('active');
+                icon.className = 'ph-bold ph-heart';
+            }
+        }
+
+        function toggleFavorite() {
+            if (!currentProduct) return;
+            try {
+                let favs = JSON.parse(localStorage.getItem('meli_favorites') || '[]');
+                const existsIndex = favs.findIndex(f => f.id === currentProduct.id);
+
+                if (existsIndex >= 0) {
+                    favs.splice(existsIndex, 1);
+                    localStorage.setItem('meli_favorites', JSON.stringify(favs));
+                    updateFavoriteButtonState();
+                    showModernToast('Eliminado de tus favoritos');
+                } else {
+                    favs.unshift({
+                        id: currentProduct.id,
+                        title: currentProduct.title,
+                        price: currentProduct.price,
+                        image: currentProduct.image,
+                        discount: currentProduct.discount || '',
+                        isFull: !!currentProduct.isFull
+                    });
+                    localStorage.setItem('meli_favorites', JSON.stringify(favs));
+                    updateFavoriteButtonState();
+                    showModernToast('¡Guardado en tus favoritos!');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Submit user question and persist
+        function getStoredQA(productId) {
+            try {
+                return JSON.parse(localStorage.getItem(`meli_qa_${productId}`) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderQAList(productId, defaultQA) {
+            const list = document.getElementById('qaList');
+            if (!list) return;
+
+            const stored = getStoredQA(productId);
+            const combined = [...stored, ...(defaultQA || [])];
+
+            list.innerHTML = '';
+            if (combined.length === 0) {
+                list.innerHTML = `
+                    <div style="background: #f8fafc; padding: 14px 18px; border-radius: 6px; font-size: 14px;">
+                        <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">¿El producto viene sellado en caja original?</div>
+                        <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ¡Hola! Sí, producto 100% nuevo y sellado de fábrica con garantía nacional. Esperamos tu compra.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            combined.forEach(item => {
+                const qDiv = document.createElement('div');
+                qDiv.style.background = '#f8fafc';
+                qDiv.style.padding = '14px 18px';
+                qDiv.style.borderRadius = '6px';
+                qDiv.style.fontSize = '14px';
+                qDiv.innerHTML = `
+                    <div style="font-weight: 600; color: #1e293b; margin-bottom: 6px;">${item.q}</div>
+                    <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ${item.a}</div>
+                `;
+                list.appendChild(qDiv);
+            });
+        }
+
         function submitQuestion() {
             const input = document.getElementById('questionInput');
-            if (!input || !input.value.trim()) return;
+            if (!input || !input.value.trim() || !currentProduct) return;
             
             const questionText = input.value.trim();
-            const list = document.getElementById('qaList');
-            if (list) {
-                const item = document.createElement('div');
-                item.style.background = '#f8fafc';
-                item.style.padding = '14px 18px';
-                item.style.borderRadius = '6px';
-                item.style.fontSize = '14px';
-                item.innerHTML = `
-                    <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">${questionText}</div>
-                    <div style="color: #00a650; font-size: 13.5px;"><i class="ph-fill ph-clock"></i> Pregunta enviada al vendedor. Te notificaremos cuando responda.</div>
-                `;
-                list.insertBefore(item, list.firstChild);
-            }
             input.value = '';
+
+            const list = document.getElementById('qaList');
+            const pendingDiv = document.createElement('div');
+            pendingDiv.style.background = '#f8fafc';
+            pendingDiv.style.padding = '14px 18px';
+            pendingDiv.style.borderRadius = '6px';
+            pendingDiv.style.fontSize = '14px';
+            pendingDiv.innerHTML = `
+                <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">${questionText}</div>
+                <div style="color: #f59e0b; font-size: 13px;"><i class="ph-fill ph-hourglass"></i> Pregunta enviada al vendedor...</div>
+            `;
+            list.insertBefore(pendingDiv, list.firstChild);
+
+            // Simulate instant realistic seller reply after 1.8s
+            setTimeout(() => {
+                const answerText = `¡Hola! Gracias por tu consulta. Sí tenemos inventario disponible en bodega FULL para envío inmediato hoy mismo. Incluye garantía oficial de 12 meses. ¡Quedamos atentos a tu orden!`;
+                
+                try {
+                    const stored = getStoredQA(currentProduct.id);
+                    stored.unshift({ q: questionText, a: answerText, date: 'Hoy' });
+                    localStorage.setItem(`meli_qa_${currentProduct.id}`, JSON.stringify(stored));
+                } catch (e) {
+                    console.error(e);
+                }
+
+                renderQAList(currentProduct.id, currentProduct.qa);
+                showModernToast('El vendedor ha respondido a tu pregunta');
+            }, 1800);
+        }
+
+        // Render customer reviews
+        function renderCustomerReviews(product) {
+            const list = document.getElementById('userCommentsList');
+            const scoreEl = document.getElementById('reviewBigScore');
+            const totalLabel = document.getElementById('reviewTotalLabel');
+            if (!list) return;
+
+            const score = product.rating || 4.8;
+            const count = product.reviewsCount || 340;
+            if (scoreEl) scoreEl.textContent = score;
+            if (totalLabel) totalLabel.textContent = `${count} opiniones calificadas`;
+
+            const sampleReviews = [
+                {
+                    name: 'Carlos Méndez',
+                    city: 'Bogotá D.C.',
+                    date: 'Hace 3 días',
+                    rating: 5,
+                    title: 'Excelente producto, 100% recomendado',
+                    comment: 'Llegó al día siguiente de la compra en perfecto estado con empaque sellado Mercado Envíos FULL. Funciona perfecto y superó mis expectativas.'
+                },
+                {
+                    name: 'Valentina Restrepo',
+                    city: 'Medellín',
+                    date: 'Hace 1 semana',
+                    rating: 5,
+                    title: 'Calidad insuperable y entrega veloz',
+                    comment: 'Original con su certificado de garantía. La relación calidad/precio es inmejorable. Volveré a comprar con este vendedor.'
+                },
+                {
+                    name: 'Andrés Felipe Gómez',
+                    city: 'Cali',
+                    date: 'Hace 2 semanas',
+                    rating: 4,
+                    title: 'Muy buen producto',
+                    comment: 'Cumple a cabalidad con la descripción técnica. Todo venía sellado y con accesorios completos.'
+                }
+            ];
+
+            list.innerHTML = sampleReviews.map(r => `
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <div>
+                            <span class="comment-user">${r.name}</span>
+                            <span style="font-size: 12px; color: #94a3b8; margin-left: 8px;">${r.city} · ${r.date}</span>
+                        </div>
+                        <div class="rating-stars" style="font-size: 14px;">
+                            ${Array(r.rating).fill('<i class="ph-fill ph-star"></i>').join('')}
+                        </div>
+                    </div>
+                    <div style="font-weight: 700; font-size: 13.5px; color: #1e293b; margin-bottom: 4px;">${r.title}</div>
+                    <div class="comment-text">${r.comment}</div>
+                    <div style="margin-top: 10px; font-size: 11.5px; color: #00a650; display: flex; align-items: center; gap: 4px;">
+                        <i class="ph-fill ph-check-circle"></i> Compra verificada por Mercado Libre
+                    </div>
+                </div>
+            `).join('');
         }
 
         // Initialize Product
@@ -1084,6 +1387,9 @@
             document.getElementById('reviewsCount').textContent = `(${currentProduct.reviewsCount || 340} opiniones de compradores)`;
             document.getElementById('stockQuantity').textContent = `(${currentProduct.stock || 25} disponibles)`;
             
+            // Sync favorite icon
+            updateFavoriteButtonState();
+
             // Seller info
             const sellerObj = currentProduct.seller || {};
             document.getElementById('sellerName').textContent = sellerObj.name || (currentProduct.brand ? `Tienda Oficial ${currentProduct.brand}` : 'Tienda Oficial Verificada');
@@ -1173,33 +1479,11 @@
                 }
             }
 
-            // Dynamic Questions and Answers
-            const qaList = document.getElementById('qaList');
-            if (qaList) {
-                qaList.innerHTML = '';
-                const qaItems = currentProduct.qa || [];
-                if (qaItems.length > 0) {
-                    qaItems.forEach(item => {
-                        const qDiv = document.createElement('div');
-                        qDiv.style.background = '#f8fafc';
-                        qDiv.style.padding = '14px 18px';
-                        qDiv.style.borderRadius = '6px';
-                        qDiv.style.fontSize = '14px';
-                        qDiv.innerHTML = `
-                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 6px;">${item.q}</div>
-                            <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ${item.a}</div>
-                        `;
-                        qaList.appendChild(qDiv);
-                    });
-                } else {
-                    qaList.innerHTML = `
-                        <div style="background: #f8fafc; padding: 14px 18px; border-radius: 6px; font-size: 14px;">
-                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 4px;">¿El producto viene sellado en caja original?</div>
-                            <div style="color: #64748b; font-size: 13.5px;"><i class="ph-fill ph-corner-down-right" style="color: #3483fa;"></i> ¡Hola! Sí, producto 100% nuevo y sellado de fábrica con garantía nacional. Esperamos tu compra.</div>
-                        </div>
-                    `;
-                }
-            }
+            // Render Questions and Answers
+            renderQAList(currentProduct.id, currentProduct.qa);
+
+            // Render Customer Reviews
+            renderCustomerReviews(currentProduct);
 
             // Thumbnails
             const thumbsContainer = document.getElementById('galleryThumbs');

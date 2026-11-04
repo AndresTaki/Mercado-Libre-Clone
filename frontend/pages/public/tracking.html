@@ -3,57 +3,420 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - TRACKING</title>
+    <title>Seguimiento de Envío - Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ebebeb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .tracking-layout {
+            max-width: 860px;
+            margin: 32px auto 80px;
+            padding: 0 16px;
+        }
+
+        /* Tracking Main Card */
+        .track-card {
+            background: white;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .track-status-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 28px;
+        }
+
+        .track-status-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .track-status-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #00a650;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .track-status-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #065f46;
+            margin: 0 0 2px 0;
+        }
+
+        .track-status-desc {
+            font-size: 13.5px;
+            color: #047857;
+            margin: 0;
+        }
+
+        /* Timeline */
+        .track-timeline {
+            position: relative;
+            margin: 32px 0 32px 20px;
+            padding-left: 32px;
+        }
+
+        .track-timeline::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            bottom: 10px;
+            left: 7px;
+            width: 3px;
+            background: #e2e8f0;
+        }
+
+        .timeline-step {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 2px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #cbd5e1;
+            z-index: 2;
+        }
+
+        .timeline-step.completed .timeline-dot {
+            background: #00a650;
+            border-color: #00a650;
+            box-shadow: 0 0 0 3px rgba(0, 166, 80, 0.2);
+        }
+
+        .timeline-step.current .timeline-dot {
+            background: #3483fa;
+            border-color: #3483fa;
+            box-shadow: 0 0 0 4px rgba(52, 131, 250, 0.25);
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .timeline-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 4px 0;
+        }
+
+        .timeline-step.completed .timeline-title {
+            color: #00a650;
+        }
+
+        .timeline-step.current .timeline-title {
+            color: #3483fa;
+        }
+
+        .timeline-time {
+            font-size: 12.5px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .timeline-info {
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        /* Order Details in Tracking */
+        .track-product-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-top: 24px;
+        }
+
+        .track-product-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+            background: white;
+        }
+
+        .track-product-info {
+            flex: 1;
+        }
+
+        .track-product-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .track-product-meta {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Actions Bar */
+        .track-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn-track-action {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-track-action.primary {
+            background: #3483fa;
+            color: white;
+        }
+
+        .btn-track-action.primary:hover {
+            background: #2968c8;
+        }
+
+        .btn-track-action.secondary {
+            background: white;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-track-action.secondary:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <div style="font-size: 18px; font-weight: 700; color: #2b3377; margin-left: 14px;">
+                    Rastreo Oficial de Envíos
                 </div>
+
+                <a href="../user/my-orders.html" class="ml-promo-pill" style="margin-left: auto;">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span>Mis Compras</span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="./history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="./help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver a inicio</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links">
+                    <a href="../user/my-orders.html" class="ml-nav-link">Mis compras</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="./help.html" class="ml-nav-link">Centro de Ayuda</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="../user/profile.html" class="ml-user-link">Mi cuenta</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>TRACKING</h1>
-        </div>
-    </div>
+    <!-- Main Container -->
+    <main class="tracking-layout">
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: tracking.html</h2>
+        <!-- Tracking Card -->
+        <div class="track-card">
+            
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <div>
+                    <span style="font-size:12px; font-weight:700; color:#64748b; text-transform:uppercase;">NÚMERO DE GUÍA</span>
+                    <div style="font-size:18px; font-weight:800; color:#1e293b;" id="trackingCode">ML-COL-782910-CO</div>
+                </div>
+                <div style="background:#00a650; color:white; font-size:11px; font-weight:800; padding:4px 10px; border-radius:12px;">
+                    <i class="ph-fill ph-lightning"></i> MERCADO ENVÍOS FULL
+                </div>
+            </div>
+
+            <div class="track-status-banner">
+                <div class="track-status-left">
+                    <div class="track-status-icon">
+                        <i class="ph ph-truck"></i>
+                    </div>
+                    <div>
+                        <h1 class="track-status-title" id="statusTitle">Tu paquete está en camino</h1>
+                        <p class="track-status-desc" id="statusEstimate">Llega mañana entre las 8:00 AM y 2:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="track-timeline">
+                
+                <!-- Step 1 -->
+                <div class="timeline-step completed">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">Compra confirmada y pago aprobado</div>
+                    <div class="timeline-time">Ayer 02:40 PM</div>
+                    <div class="timeline-info">Tu pago se acreditó exitosamente mediante Compra Protegida de Mercado Libre.</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-step completed">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">Empacado en Centro de Distribución FULL</div>
+                    <div class="timeline-time">Ayer 06:15 PM • Bogotá D.C.</div>
+                    <div class="timeline-info">El producto fue verificado, embalado y precintado con empaque oficial Mercado Libre.</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-step current">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">En tránsito hacia centro de distribución local</div>
+                    <div class="timeline-time">Hoy 04:30 AM • En viaje</div>
+                    <div class="timeline-info">El transporte logístico se desplaza hacia la sucursal de última milla de tu ciudad.</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-step">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">En reparto a domicilio</div>
+                    <div class="timeline-time">Programado para mañana</div>
+                    <div class="timeline-info">El mensajero saldrá a tu dirección con tu paquete.</div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="timeline-step">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">Entregado al comprador</div>
+                    <div class="timeline-time">Pendiente</div>
+                    <div class="timeline-info">Se solicitará firma o código de seguridad al recibir.</div>
+                </div>
+
+            </div>
+
+            <!-- Product in this package -->
+            <div class="track-product-box">
+                <img id="trackProdImg" class="track-product-img" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80" alt="Producto">
+                <div class="track-product-info">
+                    <div class="track-product-name" id="trackProdTitle">Apple MacBook Air 13.6" Chip M2 256GB SSD Medianoche</div>
+                    <div class="track-product-meta" id="trackProdMeta">Vendido por: Tienda Oficial Apple • Cantidad: 1 unidad</div>
+                    <div style="font-size:12px; color:#00a650; font-weight:600; margin-top:4px;">
+                        <i class="ph-fill ph-shield-check"></i> Compra Protegida con 30 días de garantía de devolución gratis
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions Bar -->
+            <div class="track-actions">
+                <a href="../communication/chat.html" class="btn-track-action primary">
+                    <i class="ph ph-chat-teardrop-dots"></i> Mensaje al Vendedor
+                </a>
+                <a href="../user/my-orders.html" class="btn-track-action secondary">
+                    <i class="ph ph-arrow-left"></i> Volver a Mis Compras
+                </a>
+            </div>
+
         </div>
+
     </main>
 
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id') || 'ML-COL-782910-CO';
+
+            document.getElementById('trackingCode').textContent = orderId;
+
+            // Check if there is order info in localStorage or catalog
+            const savedOrders = JSON.parse(localStorage.getItem('meli_user_orders') || '[]');
+            const foundOrder = savedOrders.find(o => o.id === orderId || o.code === orderId);
+
+            if (foundOrder && foundOrder.items && foundOrder.items.length > 0) {
+                const item = foundOrder.items[0];
+                document.getElementById('trackProdTitle').textContent = item.title || 'Producto de tu pedido';
+                if (item.image) document.getElementById('trackProdImg').src = item.image;
+                document.getElementById('trackProdMeta').textContent = `Cantidad: ${item.quantity || 1} • Total: $ ${foundOrder.total?.toLocaleString('es-CO') || ''}`;
+            } else if (window.MELI_CATALOG && window.MELI_CATALOG.length > 0) {
+                const p = window.MELI_CATALOG[0];
+                document.getElementById('trackProdTitle').textContent = p.title;
+                document.getElementById('trackProdImg').src = p.image;
+                document.getElementById('trackProdMeta').textContent = `Vendido por: ${p.seller?.name || 'Mercado Libre'} • Cantidad: 1`;
+            }
+        });
+    </script>
 </body>
 </html>

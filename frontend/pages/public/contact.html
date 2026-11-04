@@ -3,57 +3,440 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - CONTACT</title>
+    <title>Contacto y Radicación de PQR | Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ededed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contact-container {
+            max-width: 1040px;
+            margin: 32px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .contact-form-card {
+            background: white;
+            border-radius: 10px;
+            padding: 36px 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #f1f5f9;
+        }
+
+        .contact-form-card h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 6px 0;
+        }
+
+        .contact-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .pqr-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1e293b;
+            outline: none;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: #3483fa;
+            box-shadow: 0 0 0 3px rgba(52, 131, 250, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .btn-submit-pqr {
+            background: #3483fa;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit-pqr:hover {
+            background: #2968c8;
+        }
+
+        .contact-info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #f1f5f9;
+        }
+
+        .contact-info-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 16px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .contact-channel-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+            color: #475569;
+        }
+
+        .contact-channel-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #3483fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 16px;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 12px;
+            max-width: 480px;
+            width: 100%;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 800px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Unified Mercado Libre Navbar -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="./search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="./history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="./help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box" id="locationSelector">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../categories/supermarket.html" class="ml-nav-link">Supermercado</a>
+                    <a href="../categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="./help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../user/favorites.html" class="ml-user-link">Favoritos</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" id="cartButton" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>CONTACT</h1>
+    <!-- Main Container -->
+    <main class="contact-container">
+        
+        <!-- Form Section -->
+        <div class="contact-form-card">
+            <span class="pqr-badge"><i class="ph-bold ph-shield-check"></i> Canales Oficiales Ley 1480 de 2011</span>
+            <h1>Radicación de PQR y Contacto</h1>
+            <p class="contact-subtitle">Diligencia el formulario oficial para presentar peticiones, quejas, reclamos o recursos. Te responderemos formalmente en el menor tiempo posible.</p>
+
+            <form id="pqrForm" onsubmit="handlePQRSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="pqrType">Tipo de Solicitud *</label>
+                        <select id="pqrType" class="form-select" required>
+                            <option value="Reclamo por producto">Reclamo por producto o envío</option>
+                            <option value="Petición de información">Petición de información / Garantía</option>
+                            <option value="Queja por servicio">Queja por atención o vendedor</option>
+                            <option value="Devolución o retracto">Devolución / Derecho de retracto</option>
+                            <option value="Felicitación o sugerencia">Sugerencia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="docNumber">Cédula o NIT *</label>
+                        <input type="text" id="docNumber" class="form-input" placeholder="Ej: 1020304050" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Nombre Completo *</label>
+                        <input type="text" id="fullName" class="form-input" placeholder="Tu nombre y apellidos" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="userEmail">Correo Electrónico *</label>
+                        <input type="email" id="userEmail" class="form-input" placeholder="correo@ejemplo.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Teléfono de Contacto (Colombia) *</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Ej: 3101234567" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="orderId">Número de Compra (Opcional)</label>
+                        <input type="text" id="orderId" class="form-input" placeholder="Ej: ML-982314">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="subject">Asunto Breve *</label>
+                    <input type="text" id="subject" class="form-input" placeholder="Resumen de tu solicitud" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="message">Detalle de los hechos *</label>
+                    <textarea id="message" class="form-textarea" placeholder="Describe claramente lo sucedido con fechas, productos o detalles relevantes..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit-pqr">
+                    <i class="ph-bold ph-paper-plane-tilt"></i> Radicar Solicitud Oficial
+                </button>
+            </form>
+        </div>
+
+        <!-- Sidebar Info -->
+        <aside>
+            <div class="contact-info-card">
+                <h3>Atención al Cliente</h3>
+                
+                <div class="contact-channel-item">
+                    <div class="contact-channel-icon"><i class="ph-fill ph-whatsapp-logo" style="color: #00a650;"></i></div>
+                    <div>
+                        <div style="font-weight: 700; color: #1e293b;">Línea WhatsApp</div>
+                        <div>+57 (300) 912-3456</div>
+                        <div style="font-size: 11.5px; color: #94a3b8;">Lunes a Domingo 24h</div>
+                    </div>
+                </div>
+
+                <div class="contact-channel-item">
+                    <div class="contact-channel-icon"><i class="ph-fill ph-phone-call"></i></div>
+                    <div>
+                        <div style="font-weight: 700; color: #1e293b;">Línea Nacional Gratuita</div>
+                        <div>01 8000 913 654</div>
+                        <div style="font-size: 11.5px; color: #94a3b8;">Bogotá: (601) 745-6789</div>
+                    </div>
+                </div>
+
+                <div class="contact-channel-item">
+                    <div class="contact-channel-icon"><i class="ph-fill ph-envelope"></i></div>
+                    <div>
+                        <div style="font-weight: 700; color: #1e293b;">Correo PQR</div>
+                        <div>soporte@mercadolibre.com.co</div>
+                    </div>
+                </div>
+
+                <div class="contact-channel-item">
+                    <div class="contact-channel-icon"><i class="ph-fill ph-buildings"></i></div>
+                    <div>
+                        <div style="font-weight: 700; color: #1e293b;">Oficinas Corporativas</div>
+                        <div>Carrera 17 # 93 - 09, Piso 3, Bogotá D.C., Colombia</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="pqrSuccessModal">
+        <div class="success-card">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #dcfce7; color: #00a650; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 16px;">
+                <i class="ph-bold ph-check"></i>
+            </div>
+            <h2 style="font-size: 20px; font-weight: 800; color: #1e293b; margin: 0 0 8px 0;">¡Solicitud Radicada con Éxito!</h2>
+            <p style="font-size: 14px; color: #64748b; margin: 0 0 16px 0;">Tu número de radicado legal ante Mercado Libre Colombia es:</p>
+            <div style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 12px; border-radius: 8px; font-size: 18px; font-weight: 800; color: #3483fa; margin-bottom: 16px; font-family: monospace;" id="modalTicketNumber">
+                PQR-2026-CO-89123
+            </div>
+            <p style="font-size: 12.5px; color: #475569; margin: 0 0 24px 0;">Hemos enviado copia de la radicación a tu correo. De acuerdo con el marco legal colombiano, recibirás respuesta formal en un plazo máximo de 15 días hábiles.</p>
+            <button onclick="closeSuccessModal()" class="btn-submit-pqr" style="width: auto; padding: 10px 24px; margin: 0 auto;">
+                Aceptar y Volver
+            </button>
         </div>
     </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: contact.html</h2>
+    <!-- Footer -->
+    <footer style="background: white; border-top: 1px solid #e2e8f0; padding: 32px 16px; font-size: 13px; color: #64748b; text-align: center;">
+        <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <a href="./about.html" style="color: #475569; text-decoration: none;">Acerca de Mercado Libre</a>
+                <a href="./terms.html" style="color: #475569; text-decoration: none;">Términos y condiciones</a>
+                <a href="./privacy.html" style="color: #475569; text-decoration: none;">Aviso de privacidad</a>
+                <a href="./help.html" style="color: #3483fa; text-decoration: none; font-weight: 700;">Ayuda / PQR</a>
+            </div>
+            <div>Copyright © 2026 MercadoLibre Colombia Ltda. NIT 830.067.404-1. Todos los derechos reservados.</div>
         </div>
-    </main>
+    </footer>
 
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        function handlePQRSubmit(e) {
+            e.preventDefault();
+            const ticketId = 'PQR-2026-CO-' + Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('modalTicketNumber').textContent = ticketId;
+            document.getElementById('pqrSuccessModal').classList.add('show');
+            document.getElementById('pqrForm').reset();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('pqrSuccessModal').classList.remove('show');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+        });
+    </script>
 </body>
 </html>

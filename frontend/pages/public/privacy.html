@@ -3,57 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - PRIVACY</title>
+    <title>Política de Privacidad y Habeas Data | Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ededed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .legal-container {
+            max-width: 1120px;
+            margin: 28px auto 80px;
+            padding: 0 16px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .legal-sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 20px;
+        }
+
+        .legal-sidebar h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 14px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .legal-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: #475569;
+            text-decoration: none;
+            font-size: 13.5px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+        }
+
+        .legal-nav-link:hover, .legal-nav-link.active {
+            background: #eff6ff;
+            color: #3483fa;
+            font-weight: 600;
+        }
+
+        .legal-content-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            line-height: 1.7;
+            font-size: 14.5px;
+            color: #334155;
+        }
+
+        .legal-content-card h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 12px 0;
+        }
+
+        .legal-last-update {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .legal-content-card h2 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 32px 0 14px 0;
+            scroll-margin-top: 30px;
+        }
+
+        .legal-content-card p {
+            margin: 0 0 16px 0;
+        }
+
+        .legal-content-card ul {
+            margin: 0 0 16px 20px;
+            padding: 0;
+        }
+
+        .legal-content-card li {
+            margin-bottom: 8px;
+        }
+
+        .legal-alert-box {
+            background: #f0fdf4;
+            border-left: 4px solid #00a650;
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            margin: 20px 0;
+            font-size: 13.5px;
+            color: #166534;
+        }
+
+        @media (max-width: 860px) {
+            .legal-container {
+                grid-template-columns: 1fr;
+            }
+            .legal-sidebar {
+                position: static;
+            }
+            .legal-content-card {
+                padding: 24px 18px;
+            }
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Unified Mercado Libre Navbar -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="./search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../../index.html#meli-vip" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="./history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="./help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box" id="locationSelector">
+                    <i class="ph ph-map-pin" style="font-size: 20px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-sub">Enviar a</span>
+                        <span class="ml-location-city" id="navCityText">Colombia</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Categorías">
+                    <a href="../categories/categories.html" class="ml-nav-link">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../categories/supermarket.html" class="ml-nav-link">Supermercado</a>
+                    <a href="../categories/fashion.html" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="./help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links">
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../user/favorites.html" class="ml-user-link">Favoritos</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" id="cartButton" aria-label="Carrito de compras">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>PRIVACY</h1>
-        </div>
-    </div>
+    <!-- Main Container -->
+    <main class="legal-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="legal-sidebar">
+            <h3>Declaración de Privacidad</h3>
+            <a href="#responsable" class="legal-nav-link active"><i class="ph ph-buildings"></i> 1. Responsable del Tratamiento</a>
+            <a href="#datos" class="legal-nav-link"><i class="ph ph-database"></i> 2. Datos que Recolectamos</a>
+            <a href="#finalidad" class="legal-nav-link"><i class="ph ph-target"></i> 3. Finalidad del Tratamiento</a>
+            <a href="#seguridad" class="legal-nav-link"><i class="ph ph-lock-key"></i> 4. Seguridad de la Información</a>
+            <a href="#derechos" class="legal-nav-link"><i class="ph ph-user-check"></i> 5. Derechos ARCO</a>
+            <a href="#cookies" class="legal-nav-link"><i class="ph ph-cookie"></i> 6. Cookies y Rastreo</a>
+            <a href="#canales" class="legal-nav-link"><i class="ph ph-envelope"></i> 7. Canales de Atención Habeas Data</a>
+        </aside>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: privacy.html</h2>
-        </div>
+        <!-- Privacy Content -->
+        <article class="legal-content-card">
+            <h1>Política de Privacidad y Protección de Datos Personales</h1>
+            <div class="legal-last-update">En cumplimiento de la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013 de la República de Colombia.</div>
+
+            <section id="responsable">
+                <h2>1. Responsable del Tratamiento</h2>
+                <p><strong>MercadoLibre Colombia Ltda.</strong>, sociedad legalmente constituida bajo las leyes colombianas, con domicilio principal en la ciudad de Bogotá D.C., identificada con NIT 830.067.404-1, actúa como Responsable del Tratamiento de los datos personales suministrados por sus usuarios.</p>
+            </section>
+
+            <section id="datos">
+                <h2>2. Datos Personales que Recolectamos</h2>
+                <p>Recolectamos información necesaria para la prestación óptima de los servicios de comercio electrónico, procesamiento de pagos y logística:</p>
+                <ul>
+                    <li><strong>Datos de Identificación y Contacto:</strong> Nombre completo, documento de identidad (C.C., C.E. o NIT), número de teléfono celular, correo electrónico y dirección física de entrega en Colombia.</li>
+                    <li><strong>Datos Transaccionales:</strong> Historial de compras, publicaciones, métodos de pago tokenizados con certificación bancaria PCI-DSS y movimientos en cuenta Mercado Pago.</li>
+                    <li><strong>Datos Técnicos:</strong> Dirección IP, información del dispositivo móvil, geolocalización aproximada para el cálculo de fletes y cookies de navegación.</li>
+                </ul>
+            </section>
+
+            <section id="finalidad">
+                <h2>3. Finalidad del Tratamiento</h2>
+                <p>Los datos personales recolectados son tratados con las siguientes finalidades legítimas:</p>
+                <ul>
+                    <li>Gestionar el perfeccionamiento de órdenes de compra, despacho y entrega de paquetes mediante Mercado Envíos.</li>
+                    <li>Procesar cobros y pagos de manera segura y mitigar intentos de fraude electrónico.</li>
+                    <li>Notificar el estado de las compras, guías de rastreo y comunicaciones entre comprador y vendedor.</li>
+                    <li>Brindar soporte técnico y tramitar solicitudes, quejas o reclamos (PQR).</li>
+                </ul>
+            </section>
+
+            <section id="seguridad">
+                <h2>4. Medidas de Seguridad</h2>
+                <div class="legal-alert-box">
+                    <i class="ph-bold ph-shield-check" style="font-size: 16px;"></i> <strong>Cifrado de Extremo a Extremo:</strong> Todos los datos sensibles viajan encriptados bajo protocolos TLS 1.3 de 256 bits y los datos de tarjetas nunca se almacenan en texto plano en nuestros servidores.
+                </div>
+            </section>
+
+            <section id="derechos">
+                <h2>5. Derechos de los Titulares (Habeas Data)</h2>
+                <p>Como titular de datos personales en Colombia, el usuario cuenta con los derechos reconocidos en el artículo 8 de la Ley 1581 de 2012:</p>
+                <ul>
+                    <li><strong>Conocer, actualizar y rectificar</strong> sus datos personales frente a Mercado Libre.</li>
+                    <li><strong>Solicitar prueba</strong> de la autorización otorgada para el tratamiento.</li>
+                    <li><strong>Ser informado</strong> sobre el uso que se le ha dado a sus datos personales.</li>
+                    <li><strong>Revocar la autorización o solicitar la supresión</strong> de datos cuando considere que no se respetan los principios legales.</li>
+                </ul>
+            </section>
+
+            <section id="canales">
+                <h2>6. Canales de Atención para Ejercicio de Habeas Data</h2>
+                <p>Para formular consultas, reclamos o peticiones relativas a la privacidad y protección de sus datos personales, el titular puede contactar a nuestro Oficial de Protección de Datos:</p>
+                <ul>
+                    <li><strong>Correo electrónico:</strong> <a href="mailto:privacidad@mercadolibre.com.co" style="color: #3483fa;">privacidad@mercadolibre.com.co</a></li>
+                    <li><strong>Centro de Ayuda / PQR:</strong> <a href="./help.html" style="color: #3483fa;">Sección de Ayuda y Soporte</a></li>
+                    <li><strong>Domicilio:</strong> Carrera 17 # 93 - 09, Piso 3, Bogotá D.C., Colombia.</li>
+                </ul>
+            </section>
+        </article>
     </main>
 
+    <!-- Footer -->
+    <footer style="background: white; border-top: 1px solid #e2e8f0; padding: 32px 16px; font-size: 13px; color: #64748b; text-align: center;">
+        <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <a href="./about.html" style="color: #475569; text-decoration: none;">Acerca de Mercado Libre</a>
+                <a href="./terms.html" style="color: #475569; text-decoration: none;">Términos y condiciones</a>
+                <a href="./privacy.html" style="color: #3483fa; text-decoration: none; font-weight: 700;">Aviso de privacidad</a>
+                <a href="./help.html" style="color: #475569; text-decoration: none;">Ayuda / PQR</a>
+            </div>
+            <div>Copyright © 2026 MercadoLibre Colombia Ltda. NIT 830.067.404-1. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLoc = localStorage.getItem('meli_saved_location');
+            if (savedLoc) {
+                const navCity = document.getElementById('navCityText');
+                if (navCity) navCity.textContent = savedLoc.split(',')[0];
+            }
+        });
+    </script>
 </body>
 </html>

@@ -3,57 +3,552 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - SELLER-DASHBOARD</title>
+    <title>Panel del Vendedor - Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #f1f5f9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+        }
+
+        .dashboard-layout {
+            max-width: 1240px;
+            margin: 28px auto 70px;
+            padding: 0 16px;
+        }
+
+        /* Top Banner */
+        .dash-hero-card {
+            background: linear-gradient(135deg, #2b3377 0%, #151b4f 100%);
+            border-radius: 14px;
+            padding: 28px 32px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .dash-hero-left h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 0 6px 0;
+        }
+
+        .dash-hero-left p {
+            font-size: 14px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .btn-new-publish {
+            background: #FFE600;
+            color: #2b3377;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14.5px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-new-publish:hover {
+            background: #f5dc00;
+            transform: translateY(-2px);
+        }
+
+        /* KPI Cards Grid */
+        .dash-kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .kpi-icon-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .kpi-info {
+            flex: 1;
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .kpi-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .kpi-trend {
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Main Section Cards */
+        .dash-section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 26px;
+        }
+
+        .dash-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .dash-section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Reputation Meter */
+        .reputation-meter-row {
+            display: flex;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .rep-bar {
+            flex: 1;
+            height: 10px;
+            border-radius: 5px;
+            background: #e2e8f0;
+        }
+
+        .rep-bar.red { background: #ef4444; }
+        .rep-bar.orange { background: #f97316; }
+        .rep-bar.yellow { background: #eab308; }
+        .rep-bar.lime { background: #84cc16; }
+        .rep-bar.green { background: #00a650; }
+
+        /* Tables */
+        .dash-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .dash-table th {
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #64748b;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dash-table td {
+            padding: 14px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .dash-table tr:hover td {
+            background: #f8fafc;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .status-pill.active { background: #ecfdf5; color: #00a650; }
+        .status-pill.paused { background: #fef3c7; color: #b45309; }
+        .status-pill.shipping { background: #ebf3ff; color: #3483fa; }
+
+        .btn-action-sm {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid #cbd5e1;
+            background: white;
+            color: #475569;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.15s;
+        }
+
+        .btn-action-sm:hover {
+            border-color: #3483fa;
+            color: #3483fa;
+        }
+
+        @media (max-width: 768px) {
+            .dash-hero-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+                padding: 20px;
+            }
+            .dash-table-wrap {
+                overflow-x: auto;
+            }
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <div style="font-size: 18px; font-weight: 700; color: #2b3377; margin-left: 14px;">
+                    Panel de Control del Vendedor
                 </div>
+
+                <a href="./publish.html" class="btn-new-publish" style="margin-left: auto;">
+                    <i class="ph-bold ph-plus"></i> Publicar Producto
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="../categories/categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="../categories/supermarket.html">Supermercado</a>
-                    <a href="../categories/fashion.html">Moda</a>
-                    <a href="./publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver a la tienda</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links">
+                    <a href="./seller-dashboard.html" class="ml-nav-link" style="font-weight:700; color:#000;">Resumen</a>
+                    <a href="./publish.html" class="ml-nav-link">Publicar</a>
+                    <a href="./coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../communication/chat.html" class="ml-nav-link">Mensajería</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda al Vendedor</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>SELLER-DASHBOARD</h1>
-        </div>
-    </div>
+    <!-- Main Content -->
+    <main class="dashboard-layout">
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: seller-dashboard.html</h2>
+        <!-- Top Banner -->
+        <div class="dash-hero-card">
+            <div class="dash-hero-left">
+                <h1>Hola, Vendedor MercadoLíder Platinum 👋</h1>
+                <p>Tu reputación está en el nivel más alto. Tus ventas se despachan en menos de 24 horas con garantía FULL.</p>
+            </div>
+            <div>
+                <a href="./publish.html" class="btn-new-publish">
+                    <i class="ph-bold ph-plus-circle"></i> Nueva Publicación
+                </a>
+            </div>
         </div>
+
+        <!-- KPIs Row -->
+        <div class="dash-kpis-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon-badge" style="background:#ecfdf5; color:#00a650;">
+                    <i class="ph ph-currency-dollar"></i>
+                </div>
+                <div class="kpi-info">
+                    <div class="kpi-label">Ventas del Mes</div>
+                    <div class="kpi-val" id="kpiRevenue">$ 14.850.000</div>
+                    <div class="kpi-trend" style="color:#00a650;">
+                        <i class="ph-bold ph-trend-up"></i> +18.4% vs mes anterior
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-badge" style="background:#ebf3ff; color:#3483fa;">
+                    <i class="ph ph-tag"></i>
+                </div>
+                <div class="kpi-info">
+                    <div class="kpi-label">Publicaciones Activas</div>
+                    <div class="kpi-val" id="kpiActiveListings">12</div>
+                    <div class="kpi-trend" style="color:#3483fa;">
+                        <i class="ph ph-check"></i> Todas con stock disponible
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-badge" style="background:#fef3c7; color:#d97706;">
+                    <i class="ph ph-chat-circle-dots"></i>
+                </div>
+                <div class="kpi-info">
+                    <div class="kpi-label">Preguntas Pendientes</div>
+                    <div class="kpi-val">2</div>
+                    <div class="kpi-trend" style="color:#d97706;">
+                        <i class="ph ph-clock"></i> Tiempo prom: 8 minutos
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-badge" style="background:#f3e8ff; color:#9333ea;">
+                    <i class="ph ph-medal"></i>
+                </div>
+                <div class="kpi-info">
+                    <div class="kpi-label">Reputación MercadoLíder</div>
+                    <div class="kpi-val" style="color:#00a650; font-size:18px;">Platinum</div>
+                    <div class="reputation-meter-row">
+                        <div class="rep-bar red"></div>
+                        <div class="rep-bar orange"></div>
+                        <div class="rep-bar yellow"></div>
+                        <div class="rep-bar lime"></div>
+                        <div class="rep-bar green"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Active Listings Management -->
+        <div class="dash-section-card">
+            <div class="dash-section-header">
+                <h2 class="dash-section-title">
+                    <i class="ph-fill ph-package" style="color:#3483fa;"></i> Mis Publicaciones de Catálogo
+                </h2>
+                <div style="display:flex; gap:10px;">
+                    <a href="./publish.html" class="btn-action-sm" style="border-color:#3483fa; color:#3483fa; font-weight:700;">
+                        <i class="ph ph-plus"></i> Publicar producto
+                    </a>
+                </div>
+            </div>
+
+            <div class="dash-table-wrap">
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio (COP)</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th>Visitas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listingsTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 2: Recent Sales & Shipments -->
+        <div class="dash-section-card">
+            <div class="dash-section-header">
+                <h2 class="dash-section-title">
+                    <i class="ph-fill ph-shopping-bag" style="color:#00a650;"></i> Últimas Ventas Recibidas
+                </h2>
+                <a href="../communication/chat.html" class="btn-action-sm">
+                    <i class="ph ph-chat-teardrop-dots"></i> Ver todos los mensajes
+                </a>
+            </div>
+
+            <div class="dash-table-wrap">
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>ID Venta</th>
+                            <th>Fecha</th>
+                            <th>Comprador</th>
+                            <th>Total</th>
+                            <th>Estado Logística</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        <tr>
+                            <td><strong>#ML-984120</strong></td>
+                            <td>Hoy 11:30 AM</td>
+                            <td>Carlos Mendoza (Bogotá D.C.)</td>
+                            <td>$ 4.899.900</td>
+                            <td><span class="status-pill shipping"><i class="ph-fill ph-lightning"></i> FULL Despachado</span></td>
+                            <td>
+                                <a href="../public/tracking.html?id=ML-984120" class="btn-action-sm">Seguir Guía</a>
+                                <a href="../communication/chat.html" class="btn-action-sm"><i class="ph ph-chat"></i> Chat</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#ML-983945</strong></td>
+                            <td>Ayer 04:15 PM</td>
+                            <td>Mariana Gómez (Medellín)</td>
+                            <td>$ 1.299.900</td>
+                            <td><span class="status-pill active"><i class="ph ph-check-circle"></i> Entregado</span></td>
+                            <td>
+                                <a href="../public/tracking.html?id=ML-983945" class="btn-action-sm">Ver Detalle</a>
+                                <a href="../communication/chat.html" class="btn-action-sm"><i class="ph ph-chat"></i> Chat</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#ML-982811</strong></td>
+                            <td>Hace 2 días</td>
+                            <td>Julián Castro (Cali)</td>
+                            <td>$ 649.900</td>
+                            <td><span class="status-pill active"><i class="ph ph-check-circle"></i> Entregado</span></td>
+                            <td>
+                                <a href="../public/tracking.html?id=ML-982811" class="btn-action-sm">Ver Detalle</a>
+                                <a href="../communication/chat.html" class="btn-action-sm"><i class="ph ph-chat"></i> Chat</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
     </main>
 
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderListings();
+        });
+
+        function renderListings() {
+            const tbody = document.getElementById('listingsTableBody');
+            if (!tbody) return;
+
+            // Merge custom products and default items
+            const custom = JSON.parse(localStorage.getItem('meli_custom_products') || '[]');
+            const catalog = (window.MELI_CATALOG || []).slice(0, 8);
+            const all = [...custom, ...catalog];
+
+            document.getElementById('kpiActiveListings').textContent = all.length;
+
+            tbody.innerHTML = '';
+            all.forEach((p, idx) => {
+                const tr = document.createElement('tr');
+                const isPaused = p.isPaused || false;
+                const statusHtml = isPaused 
+                    ? `<span class="status-pill paused"><i class="ph ph-pause"></i> Pausada</span>`
+                    : `<span class="status-pill active"><i class="ph ph-check-circle"></i> Activa</span>`;
+                
+                const formattedPrice = window.salesApi ? window.salesApi.formatCurrency(p.price) : `$ ${p.price}`;
+
+                tr.innerHTML = `
+                    <td>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <img src="${p.image}" alt="${p.title}" style="width:48px; height:48px; border-radius:6px; object-fit:cover; border:1px solid #e2e8f0;">
+                            <div>
+                                <a href="../public/product-detail.html?id=${p.id}" style="font-weight:700; color:#1a1a1a; text-decoration:none;">${p.title.substring(0, 42)}...</a>
+                                <div style="font-size:11.5px; color:#64748b;">SKU: ${p.sku || p.id} | ${p.brand || 'Mercado Libre'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><strong>${formattedPrice}</strong></td>
+                    <td>${p.stock || 12} uds</td>
+                    <td>${statusHtml}</td>
+                    <td>${(p.sold || 10) * 12 + 140}</td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <a href="../public/product-detail.html?id=${p.id}" class="btn-action-sm" title="Ver publicación">
+                                <i class="ph ph-eye"></i>
+                            </a>
+                            <button type="button" class="btn-action-sm" onclick="togglePause('${p.id}')" title="Pausar o activar">
+                                <i class="ph ph-arrows-clockwise"></i>
+                            </button>
+                            ${p.id.startsWith('prod-custom') ? `
+                                <button type="button" class="btn-action-sm" onclick="deleteListing('${p.id}')" style="color:#ef4444;" title="Eliminar">
+                                    <i class="ph ph-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function togglePause(id) {
+            const custom = JSON.parse(localStorage.getItem('meli_custom_products') || '[]');
+            const found = custom.find(p => p.id === id);
+            if (found) {
+                found.isPaused = !found.isPaused;
+                localStorage.setItem('meli_custom_products', JSON.stringify(custom));
+            }
+            renderListings();
+        }
+
+        function deleteListing(id) {
+            if (!confirm('¿Estás seguro de que deseas eliminar esta publicación?')) return;
+            let custom = JSON.parse(localStorage.getItem('meli_custom_products') || '[]');
+            custom = custom.filter(p => p.id !== id);
+            localStorage.setItem('meli_custom_products', JSON.stringify(custom));
+            renderListings();
+        }
+    </script>
 </body>
 </html>
