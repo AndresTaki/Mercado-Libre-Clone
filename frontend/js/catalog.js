@@ -3321,6 +3321,812 @@ const MELI_CATALOG = [
             }
         ]
     }
+,
+
+    {
+    "id": "prod-sport-01",
+    "aliasId": "ml-sp1",
+    "title": "Bicicleta Montaña GW Alligator Rin 29 Shimano 21 Vel Bloqueo",
+    "sku": "GW-ALLI-R29-SHM",
+    "price": 1299900,
+    "originalPrice": 1899900,
+    "discount": "31% OFF",
+    "rating": 4.9,
+    "reviewsCount": 420,
+    "sold": 1150,
+    "category": "sports",
+    "subcategory": "bicicletas",
+    "brand": "GW",
+    "model": "Alligator 2026 Rin 29",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 18,
+    "image": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=1000&q=80",
+        "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "GW Bicycles Colombia",
+        "Marco": "Aluminio hidroformado ultraliviano 6061",
+        "Transmisión": "Shimano Tourney TY300 21 velocidades",
+        "Frenos": "Disco mecánico delantero y trasero 160mm",
+        "Suspensión": "Delantera GW con bloqueo al hombro 100mm recorrido",
+        "Rin": "29 pulgadas doble pared aluminio",
+        "Llantas": "Kenda 29 x 2.10 todo terreno MTB",
+        "Garantía": "De por vida en el marco / 1 año componentes"
+    },
+    "description": "La bicicleta GW Alligator Rin 29 es la compañera definitiva para conquistar tanto la trocha como las calles de la ciudad. Equipada con marco en aluminio ultraliviano, transmisión Shimano original de 21 velocidades y frenos de disco de alta potencia para máxima seguridad en todo clima.\n\nIncluye suspensión delantera con palanca de bloqueo para pedalear más eficiente en subidas pavimentadas.",
+    "boxContents": [
+        "Bicicleta GW Alligator Rin 29 semiensamblada (90%)",
+        "Pedales de resina reforzada reflectivos",
+        "Manual de usuario y póliza de garantía oficial GW Colombia",
+        "Kit básico de llaves para ajuste de manubrio y sillín"
+    ],
+    "seller": {
+        "name": "GW Tienda Oficial",
+        "badge": "MercadoLíder Platinum",
+        "rating": "4.9",
+        "sales": "+12.000 ventas",
+        "responseTime": "Responde en menos de 10 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿Viene armada o en caja?",
+            "a": "¡Hola! Viene en su caja original ensamblada al 90%. Solo requieres ajustar manubrio, rueda delantera y pedales."
+        },
+        {
+            "q": "¿Qué talla de marco me recomiendan si mido 1.75m?",
+            "a": "Para tu estatura la talla ideal es M (17-18 pulgadas)."
+        }
+    ]
+},
+
+    {
+    "id": "prod-sport-02",
+    "aliasId": "ml-sp2",
+    "title": "Set Mancuernas Ajustables 2.5kg A 24kg Bowflex Con Base Home Gym",
+    "sku": "BW-ADJ-DB-24K",
+    "price": 849900,
+    "originalPrice": 1250000,
+    "discount": "32% OFF",
+    "rating": 4.8,
+    "reviewsCount": 275,
+    "sold": 680,
+    "category": "sports",
+    "subcategory": "fitness",
+    "brand": "Bowflex",
+    "model": "SelectTech 552",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 25,
+    "image": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1000&q=80",
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Bowflex",
+        "Rango de peso": "De 2.5 kg a 24 kg (5 a 52.5 lbs) por mancuerna",
+        "Mecanismo": "Selector rotatorio de dial rápido",
+        "Material": "Acero reforzado con revestimiento en polímero termoplástico antirruido",
+        "Dimensiones": "40 x 20 x 23 cm por unidad",
+        "Incluye": "Bases de almacenamiento y soporte ergonómico"
+    },
+    "description": "Reemplaza 15 pares de mancuernas tradicionales con un solo par de diseño inteligente. Con solo girar el dial lateral seleccionas el peso exacto entre 2.5 kg y 24 kg para ejercitar pecho, espalda, brazos y piernas desde la comodidad de tu hogar sin ocupar espacio.",
+    "boxContents": [
+        "2 Mancuernas ajustables SelectTech 24kg",
+        "2 Bases modulares de descanso",
+        "Guía de ejercicios y rutinas ilustrada",
+        "Garantía oficial por 12 meses"
+    ],
+    "seller": {
+        "name": "Fitness Store Colombia",
+        "badge": "MercadoLíder Platinum",
+        "rating": "4.8",
+        "sales": "+5.400 ventas",
+        "responseTime": "Responde en menos de 15 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿El precio es por el par de mancuernas?",
+            "a": "¡Hola! Sí, el precio publicado incluye el par completo con sus respectivas bases de soporte."
+        }
+    ]
+},
+
+    {
+    "id": "prod-sport-03",
+    "aliasId": "ml-sp3",
+    "title": "Balón Fútbol Profesional Golty Origen No 5 Certificado Dimayor",
+    "sku": "GLT-ORIG-N5",
+    "price": 189900,
+    "originalPrice": 249900,
+    "discount": "24% OFF",
+    "rating": 5,
+    "reviewsCount": 890,
+    "sold": 3400,
+    "category": "sports",
+    "subcategory": "futbol",
+    "brand": "Golty",
+    "model": "Origen Profesional No. 5",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 60,
+    "image": "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Golty",
+        "Modelo": "Origen C-Line Oficial",
+        "Tamaño": "No. 5 (Reglamentario FIFA)",
+        "Tecnología": "Termosellado C-Line Cero Absorción de Agua",
+        "Cámara": "Butilo con válvula de seguridad",
+        "Uso": "Césped natural y sintético profesional"
+    },
+    "description": "El balón oficial del fútbol profesional colombiano. Desarrollado con tecnología termosellada impermeable que garantiza trayectoria aerodinámica perfecta y máxima retención de aire bajo cualquier condición meteorológica.",
+    "boxContents": [
+        "Balón Golty Origen No. 5 inflado y calibrado",
+        "Malla protectora de transporte",
+        "Aguja para inflado de repuesto"
+    ],
+    "seller": {
+        "name": "Golty Oficial",
+        "badge": "Tienda Oficial",
+        "rating": "5.0",
+        "sales": "+25.000 ventas",
+        "responseTime": "Responde al instante"
+    },
+    "qa": [
+        {
+            "q": "¿Es el original que usan en la Liga Betplay?",
+            "a": "¡Hola! Sí, es el balón oficial de alta competencia certificado por la Dimayor."
+        }
+    ]
+},
+
+    {
+    "id": "prod-veh-01",
+    "aliasId": "ml-vh1",
+    "title": "Casco Moto Abatible Shaft Pro 502 SV Doble Visor Certificado ECE DOT",
+    "sku": "SHF-502SV-MATT",
+    "price": 389900,
+    "originalPrice": 499900,
+    "discount": "22% OFF",
+    "rating": 4.9,
+    "reviewsCount": 612,
+    "sold": 1890,
+    "category": "vehicles",
+    "subcategory": "motos",
+    "brand": "Shaft",
+    "model": "SH-502 SV Solid Matt Black",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 30,
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Shaft Helmets",
+        "Tipo": "Abatible modular con visor interno oscuro retráctil",
+        "Certificaciones": "ECE R22-05 europea y DOT estadounidense",
+        "Coraza": "Termoplástico de alta resistencia (ABS)",
+        "Interior": "Desmontable, lavable y antibacterial",
+        "Cierre": "Hebilla micrométrica de liberación rápida"
+    },
+    "description": "El Shaft SH-502 SV es un casco modular abatible de alta gama diseñado para motociclistas exigentes. Su sistema de doble visor te protege de los rayos UV sin necesidad de cambiar micas, mientras su ventilación multicanal mantiene el flujo de aire fresco en recorridos largos.",
+    "boxContents": [
+        "Casco Shaft SH-502 SV",
+        "Tula protectora de transporte en microfibra",
+        "Adhesivos reflectivos reglamentarios",
+        "Manual y garantía Shaft"
+    ],
+    "seller": {
+        "name": "Mundomotos Colombia",
+        "badge": "MercadoLíder Platinum",
+        "rating": "4.9",
+        "sales": "+8.900 ventas",
+        "responseTime": "Responde en menos de 10 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿Cumple con la nueva resolución de tránsito en Colombia?",
+            "a": "¡Hola! Sí, cumple 100% con la norma ECE 22-05 y DOT vigentes para todo el territorio nacional."
+        }
+    ]
+},
+
+    {
+    "id": "prod-veh-02",
+    "aliasId": "ml-vh2",
+    "title": "Compresor De Aire Portátil Michelin Digital 150 PSI Para Autos Y Motos",
+    "sku": "MCH-CMP-150P",
+    "price": 249900,
+    "originalPrice": 349900,
+    "discount": "28% OFF",
+    "rating": 4.8,
+    "reviewsCount": 340,
+    "sold": 920,
+    "category": "vehicles",
+    "subcategory": "accesorios",
+    "brand": "Michelin",
+    "model": "Digital Pro 12V 150 PSI",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 42,
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Michelin",
+        "Presión máxima": "150 PSI con paro automático programable",
+        "Pantalla": "LCD digital retroiluminada",
+        "Alimentación": "Conector para encendedor de 12V / Cable 3 metros",
+        "Luz LED": "Linterna incorporada de emergencia para noche",
+        "Boquillas": "Incluye adaptadores para balones, bicicletas y botes"
+    },
+    "description": "Infla las llantas de tu carro o moto en minutos y con precisión milimétrica. Ajusta en su pantalla digital los PSI deseados y el compresor Michelin se apagará automáticamente al alcanzar la presión perfecta.",
+    "boxContents": [
+        "Compresor Michelin Digital 150 PSI",
+        "Set de boquillas y adaptadores de inflado",
+        "Estuche rígido de almacenamiento para baúl",
+        "Fusible de repuesto y manual en español"
+    ],
+    "seller": {
+        "name": "AutoPartes & Accesorios Colombia",
+        "badge": "MercadoLíder Platinum",
+        "rating": "4.8",
+        "sales": "+4.100 ventas",
+        "responseTime": "Responde en menos de 15 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿Sirve para camioneta 4x4?",
+            "a": "¡Hola! Sí, calibra e infla perfectamente llantas de camionetas, SUVs, autos compactos y motocicletas."
+        }
+    ]
+},
+
+    {
+    "id": "prod-tool-01",
+    "aliasId": "ml-tl1",
+    "title": "Taladro Percutor Inalámbrico DeWalt DCD776 20V Max 2 Baterías + Maletín",
+    "sku": "DWT-DCD776-20V",
+    "price": 649900,
+    "originalPrice": 899900,
+    "discount": "27% OFF",
+    "rating": 5,
+    "reviewsCount": 810,
+    "sold": 2900,
+    "category": "tools",
+    "subcategory": "taladros",
+    "brand": "DeWalt",
+    "model": "DCD776C2-B3 20V MAX",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 35,
+    "image": "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "DeWalt",
+        "Voltaje": "20V MAX Ion de Litio",
+        "Mandril": "1/2 pulgada (13mm) autoajustable sin llave",
+        "Velocidades": "2 velocidades mecánicas (0-450 y 0-1500 RPM)",
+        "Impactos": "Hasta 25.500 GPM para mampostería y concreto",
+        "Torque": "42 Nm con 15 posiciones de embrague",
+        "Garantía": "3 años de garantía oficial DeWalt con 1 año de mantenimiento gratis"
+    },
+    "description": "El taladro percutor inalámbrico DeWalt de 20V MAX ofrece la potencia y durabilidad industrial que exigen los profesionales. Perfora concreto, madera, metal y atornilla con precisión gracias a su diseño ergonómico y luz LED frontal para zonas oscuras.",
+    "boxContents": [
+        "Taladro Percutor DeWalt DCD776 20V",
+        "2 Baterías de Ion de Litio 20V MAX",
+        "Cargador rápido bivoltaje",
+        "Maletín de transporte rígido de alto impacto",
+        "Manual de usuario y tarjeta de garantía"
+    ],
+    "seller": {
+        "name": "Ferretería Central DeWalt",
+        "badge": "Tienda Oficial",
+        "rating": "5.0",
+        "sales": "+18.000 ventas",
+        "responseTime": "Responde al instante"
+    },
+    "qa": [
+        {
+            "q": "¿Sirve para perforar paredes de concreto?",
+            "a": "¡Hola! Sí, cuenta con función percutor con 25.500 golpes por minuto diseñada específicamente para concreto y ladrillo."
+        }
+    ]
+},
+
+    {
+    "id": "prod-tool-02",
+    "aliasId": "ml-tl2",
+    "title": "Caja Kit De Herramientas Stanley 65 Piezas Profesionales En Cromo Vanadio",
+    "sku": "STY-KIT-65PZ",
+    "price": 289900,
+    "originalPrice": 399900,
+    "discount": "27% OFF",
+    "rating": 4.9,
+    "reviewsCount": 450,
+    "sold": 1600,
+    "category": "tools",
+    "subcategory": "herramientas-manuales",
+    "brand": "Stanley",
+    "model": "STMT73795 65 Piezas",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 50,
+    "image": "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Stanley",
+        "Piezas": "65 herramientas esenciales",
+        "Material": "Acero Cromo Vanadio forjado anticorrosión",
+        "Incluye": "Ratchets, copas métricas, alicates, martillo, bisturí, nivel y puntas",
+        "Estuche": "Maletín organizador soplado de cierre hermético"
+    },
+    "description": "El kit de herramientas para el hogar y taller más completo del mercado. Cada herramienta cuenta con acabado pulido en cromo vanadio para resistencia extrema al desgaste y mangos ergonómicos antideslizantes.",
+    "boxContents": [
+        "Maletín organizador Stanley con 65 piezas",
+        "Martillo tubular de uña 16 oz",
+        "Alicate universal y alicate de punta",
+        "Ratchet reversible 1/4\" con extensiones y copas",
+        "Juego destornilladores y llaves bristol"
+    ],
+    "seller": {
+        "name": "Stanley Colombia",
+        "badge": "Tienda Oficial",
+        "rating": "4.9",
+        "sales": "+11.000 ventas",
+        "responseTime": "Responde en menos de 10 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿Son herramientas para trabajo pesado?",
+            "a": "¡Hola! Sí, son herramientas profesionales Stanley en aleación cromo-vanadio certificadas para uso rudo y continuo."
+        }
+    ]
+},
+
+    {
+    "id": "prod-toy-01",
+    "aliasId": "ml-ty1",
+    "title": "Set LEGO Star Wars Halcón Milenario 75257 Millennium Falcon 1351 Piezas",
+    "sku": "LGO-SW-75257",
+    "price": 899900,
+    "originalPrice": 1199900,
+    "discount": "25% OFF",
+    "rating": 5,
+    "reviewsCount": 395,
+    "sold": 780,
+    "category": "toys",
+    "subcategory": "lego",
+    "brand": "LEGO",
+    "model": "Star Wars Millennium Falcon 75257",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 16,
+    "image": "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "LEGO",
+        "Línea": "Star Wars The Rise of Skywalker",
+        "Número de piezas": "1.351 bloques de construcción",
+        "Minifiguras": "7 personajes icónicos (Finn, Chewbacca, Lando Calrissian, C-3PO, Boolio, D-O, R2-D2)",
+        "Dimensiones nave armada": "44 cm de largo x 32 cm de ancho x 14 cm de alto",
+        "Edad recomendada": "9 años en adelante"
+    },
+    "description": "Construye la legendaria nave de Star Wars con torretas giratorias superiores e inferiores, dos cañones automáticos, rampa abatible y cabina con espacio para dos minifiguras. El techo se abre para revelar el detallado interior con sala de descanso y mesa de holoajedrez Dejarik.",
+    "boxContents": [
+        "Caja sellada LEGO Star Wars 75257 (1.351 piezas)",
+        "7 Minifiguras Star Wars con armas y accesorios",
+        "Manual de armado ilustrado a todo color paso a paso"
+    ],
+    "seller": {
+        "name": "LEGO Store Oficial",
+        "badge": "Tienda Oficial",
+        "rating": "5.0",
+        "sales": "+7.500 ventas",
+        "responseTime": "Responde al instante"
+    },
+    "qa": [
+        {
+            "q": "¿Es original sellado de fábrica?",
+            "a": "¡Hola! 100% original LEGO Dinamarca en caja sellada con sus sellos holográficos intactos."
+        }
+    ]
+},
+
+    {
+    "id": "prod-toy-02",
+    "aliasId": "ml-ty2",
+    "title": "Pista Hot Wheels City Ataque Del Tiburón Robótico Con Auto Incluido",
+    "sku": "HTW-CITY-SHARK",
+    "price": 149900,
+    "originalPrice": 199900,
+    "discount": "25% OFF",
+    "rating": 4.8,
+    "reviewsCount": 510,
+    "sold": 1950,
+    "category": "toys",
+    "subcategory": "pistas",
+    "brand": "Hot Wheels",
+    "model": "City Robo Shark Track",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 40,
+    "image": "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Hot Wheels (Mattel)",
+        "Línea": "City Nemesis",
+        "Compatibilidad": "Conectable a todas las pistas y sets de Hot Wheels City",
+        "Mecanismo": "Lanzador de impulso con mandíbulas mecánicas de tiburón",
+        "Edad recomendada": "3 a 8 años"
+    },
+    "description": "Lanza tu vehículo a toda velocidad para pasar las fauces del gigantesco tiburón robótico sin ser atrapado. Si el tiburón muerde el auto, ¡intenta rescatarlo con otro lanzamiento a máxima velocidad!",
+    "boxContents": [
+        "Pista Ataque del Tiburón Robótico",
+        "1 Auto metálico Hot Wheels escala 1:64 exclusivo",
+        "Guía de ensamble ilustrada"
+    ],
+    "seller": {
+        "name": "Juguetería Mattel Oficial",
+        "badge": "Tienda Oficial",
+        "rating": "4.9",
+        "sales": "+14.000 ventas",
+        "responseTime": "Responde en menos de 10 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿Se puede unir a otras pistas de Hot Wheels?",
+            "a": "¡Hola! Sí, tiene conectores universales en ambos extremos para ampliar con otros circuitos Hot Wheels."
+        }
+    ]
+},
+
+    {
+    "id": "prod-pet-01",
+    "aliasId": "ml-pt1",
+    "title": "Alimento Para Perro Adulto Taste Of The Wild High Prairie Bisonte 12.7 Kg",
+    "sku": "TOTW-HP-127K",
+    "price": 379900,
+    "originalPrice": 489900,
+    "discount": "22% OFF",
+    "rating": 5,
+    "reviewsCount": 730,
+    "sold": 2200,
+    "category": "pets",
+    "subcategory": "perros",
+    "brand": "Taste of the Wild",
+    "model": "High Prairie Canine with Roasted Bison & Venison",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 35,
+    "image": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Taste of the Wild",
+        "Fórmula": "High Prairie (Bisonte y Venado asados)",
+        "Peso neto": "12.7 kg (28 lbs)",
+        "Proteína": "32% proteína animal de alta digestibilidad",
+        "Granos": "100% libre de granos (Grain-Free), maíz y trigo",
+        "Probióticos": "K9 Strain Probiotics para salud digestiva y pelaje brillante"
+    },
+    "description": "Nutrición holística superior inspirada en la dieta ancestral canina. Elaborada con verdadera carne de bisonte y venado asados, camote y arándanos para proporcionar energía digestible, antioxidantes naturales y pelaje sedoso.",
+    "boxContents": [
+        "Bulto sellado Taste of the Wild High Prairie 12.7 kg",
+        "Garantía de frescura con fecha de vencimiento mayor a 14 meses"
+    ],
+    "seller": {
+        "name": "Pet Gourmet Colombia",
+        "badge": "MercadoLíder Platinum",
+        "rating": "5.0",
+        "sales": "+9.800 ventas",
+        "responseTime": "Responde al instante"
+    },
+    "qa": [
+        {
+            "q": "¿Cuál es la fecha de vencimiento del lote disponible?",
+            "a": "¡Hola! Todos nuestros lotes en bodega FULL tienen vigencia mínima de 14 a 18 meses hacia adelante."
+        }
+    ]
+},
+
+    {
+    "id": "prod-pet-02",
+    "aliasId": "ml-pt2",
+    "title": "Árbol Rascador Para Gatos 4 Niveles 140cm Con Hamaca Y Casa Acolchada",
+    "sku": "PET-RASC-140CM",
+    "price": 229900,
+    "originalPrice": 319900,
+    "discount": "28% OFF",
+    "rating": 4.9,
+    "reviewsCount": 480,
+    "sold": 1340,
+    "category": "pets",
+    "subcategory": "gatos",
+    "brand": "PetComfort",
+    "model": "Cat Tree Tower Deluxe 140cm",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 28,
+    "image": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "PetComfort",
+        "Altura": "140 cm (4 niveles)",
+        "Material postes": "Sisal natural resistente a uñas afiladas",
+        "Revestimiento": "Felpa suave aterciopelada antialérgica",
+        "Incluye": "Cueva refugio, hamaca colgante, plataformas y juguetes sonajeros",
+        "Base": "Reforzada 50x50 cm antivuelco"
+    },
+    "description": "El paraíso de juegos y descanso que tu felino necesita. Postes enrollados en sisal natural para afilar sus garras saludablemente protegiendo tus muebles, más plataformas elevadas para vigilar su territorio.",
+    "boxContents": [
+        "Partes del árbol rascador desmontadas con etiquetas guía",
+        "Tornillería completa y llave Allen de montaje",
+        "Manual ilustrado de ensamble fácil"
+    ],
+    "seller": {
+        "name": "Mascotas & Moda Pets",
+        "badge": "MercadoLíder Platinum",
+        "rating": "4.9",
+        "sales": "+6.300 ventas",
+        "responseTime": "Responde en menos de 10 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿Es estable para un gato grande de 6 kilos?",
+            "a": "¡Hola! Sí, la base reforzada de 50x50 cm soporta gatos de hasta 9 kilos sin tambalearse."
+        }
+    ]
+},
+
+    {
+    "id": "prod-sup-01",
+    "aliasId": "ml-sm1",
+    "title": "Café Especial Juan Valdez Colina Molido 454g Pack x 3 Unidades",
+    "sku": "JVD-COL-454G-X3",
+    "price": 89900,
+    "originalPrice": 119900,
+    "discount": "25% OFF",
+    "rating": 5,
+    "reviewsCount": 1150,
+    "sold": 4800,
+    "category": "supermarket",
+    "subcategory": "despensa",
+    "brand": "Juan Valdez",
+    "model": "Colina Café de Origen 100% Arábico",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 80,
+    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Juan Valdez",
+        "Tipo": "Café 100% arábico colombiano premium",
+        "Tueste": "Medio con notas cítricas y afrutadas",
+        "Molienda": "Media fina para cafetera de goteo, prensa o moka",
+        "Contenido": "3 bolsas de 454 gramos (1.362 gramos total)",
+        "Empaque": "Válvula desgasificadora protectora de aroma"
+    },
+    "description": "El auténtico café de las montañas colombianas. Cosechado a mano en las altas laderas andinas para brindar una taza balanceada con aroma pronunciado y notas dulces de durazno.",
+    "boxContents": [
+        "3 Paquetes sellados al vacío Juan Valdez Colina de 454g"
+    ],
+    "seller": {
+        "name": "Supermercado Mercado Libre",
+        "badge": "Tienda Oficial",
+        "rating": "5.0",
+        "sales": "+50.000 ventas",
+        "responseTime": "Responde al instante"
+    },
+    "qa": [
+        {
+            "q": "¿Viene en grano o molido?",
+            "a": "¡Hola! Esta presentación viene con molienda media lista para preparar en cualquier cafetera tradicional o filtro."
+        }
+    ]
+},
+
+    {
+    "id": "prod-sup-02",
+    "aliasId": "ml-sm2",
+    "title": "Chocolates Ferrero Rocher Caja Corazón De 24 Bombones 300g",
+    "sku": "FRR-ROCH-24PZ",
+    "price": 54900,
+    "originalPrice": 72900,
+    "discount": "25% OFF",
+    "rating": 4.9,
+    "reviewsCount": 940,
+    "sold": 3900,
+    "category": "supermarket",
+    "subcategory": "dulces",
+    "brand": "Ferrero Rocher",
+    "model": "Caja Dorada Clásica x 24",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 100,
+    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Ferrero",
+        "Presentación": "Caja transparente x 24 bombones individuales",
+        "Ingredientes": "Avellana entera tostada, crema de cacao y barquillo crujiente",
+        "Origen": "Italia",
+        "Peso neto": "300 gramos"
+    },
+    "description": "Una experiencia multisensorial inigualable: una avellana entera en el corazón, envuelta en un relleno de crema suave y una cobertura crujiente con trozos de avellana y chocolate con leche.",
+    "boxContents": [
+        "Caja Ferrero Rocher 24 bombones sellada"
+    ],
+    "seller": {
+        "name": "Supermercado Mercado Libre",
+        "badge": "Tienda Oficial",
+        "rating": "5.0",
+        "sales": "+50.000 ventas",
+        "responseTime": "Responde al instante"
+    },
+    "qa": [
+        {
+            "q": "¿Llega en buen estado sin derretirse?",
+            "a": "¡Hola! Enviamos con empaque térmico protegido desde bodega climatizada FULL para que llegue impecable."
+        }
+    ]
+},
+
+    {
+    "id": "prod-bt-01",
+    "aliasId": "ml-bt1",
+    "title": "Perfume Carolina Herrera Good Girl Eau De Parfum 80ml Original Dama",
+    "sku": "CH-GG-EDP-80ML",
+    "price": 549900,
+    "originalPrice": 720000,
+    "discount": "24% OFF",
+    "rating": 5,
+    "reviewsCount": 1420,
+    "sold": 4100,
+    "category": "beauty",
+    "subcategory": "perfumes",
+    "brand": "Carolina Herrera",
+    "model": "Good Girl Eau de Parfum 80ml Stiletto",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 25,
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Carolina Herrera New York",
+        "Fragancia": "Good Girl EDP",
+        "Volumen": "80 ml (2.7 fl oz)",
+        "Familia olfativa": "Ámbar Floral con haba tonka, nardo y jazmín",
+        "Frasco": "Icónico tacón stiletto azul medianoche con detalles dorados",
+        "Garantía": "100% original con sello importador legal y batch code verificable"
+    },
+    "description": "La icónica fragancia Good Girl de Carolina Herrera es una oda a la dualidad femenina: seductora, audaz y elegante. Sus notas luminosas de jazmín sambac y nardo contrastan con los acordes oscuros y golosos del cacao y la haba tonka.",
+    "boxContents": [
+        "Perfume Carolina Herrera Good Girl EDP 80ml sellado con celofán",
+        "Caja con batch code coincidente con la botella",
+        "Certificado de importación legal"
+    ],
+    "seller": {
+        "name": "La Parfumerie Oficial",
+        "badge": "Tienda Oficial",
+        "rating": "5.0",
+        "sales": "+19.000 ventas",
+        "responseTime": "Responde al instante"
+    },
+    "qa": [
+        {
+            "q": "¿El producto viene sellado en celofán con código de lote?",
+            "a": "¡Hola! Sí, es 100% original importado, sellado con celofán de fábrica y código de lote grabado en base de botella y caja."
+        }
+    ]
+},
+
+    {
+    "id": "prod-bt-02",
+    "aliasId": "ml-bt2",
+    "title": "Secador De Pelo Profesional Remington Silk Cerámica Iónico 2400W",
+    "sku": "RMG-SLK-2400W",
+    "price": 199900,
+    "originalPrice": 279900,
+    "discount": "29% OFF",
+    "rating": 4.9,
+    "reviewsCount": 830,
+    "sold": 2800,
+    "category": "beauty",
+    "subcategory": "cuidado-cabello",
+    "brand": "Remington",
+    "model": "Silk AC9096 2400W",
+    "condition": "Nuevo",
+    "isFull": true,
+    "freeShipping": true,
+    "deliveryDate": "Llega gratis mañana",
+    "stock": 45,
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80",
+    "images": [
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1000&q=80"
+    ],
+    "specs": {
+        "Marca": "Remington",
+        "Potencia": "2400W motor profesional AC de larga duración",
+        "Rejilla": "Cerámica con proteínas de seda para peinado suave y brillante",
+        "Generador iónico": "90% más iones para eliminar el frizz y estática",
+        "Velocidades y temperatura": "2 velocidades, 3 niveles de temperatura + golpe de aire frío",
+        "Cable": "3 metros profesional de salón giratorio"
+    },
+    "description": "Logra un secado sedoso de calidad de peluquería en la mitad del tiempo con el secador Remington Silk. Su potente flujo de aire de 140 km/h y tecnología iónica dejan el cabello suave, reluciente y libre de encrespamiento.",
+    "boxContents": [
+        "Secador profesional Remington Silk 2400W",
+        "Boquilla concentradora estilizada de precisión",
+        "Difusor de volumen para rizos definidos",
+        "Manual de usuario y garantía de 4 años"
+    ],
+    "seller": {
+        "name": "Remington Oficial",
+        "badge": "Tienda Oficial",
+        "rating": "4.9",
+        "sales": "+15.000 ventas",
+        "responseTime": "Responde en menos de 10 minutos"
+    },
+    "qa": [
+        {
+            "q": "¿Incluye el difusor para pelo crespo?",
+            "a": "¡Hola! Sí, incluye tanto el difusor ancho para rizos como la boquilla concentradora para alisados."
+        }
+    ]
+}
 ];
 
 // Expose globally for browser and Node.js

@@ -3,57 +3,505 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre - CATEGORIES</title>
+    <title>Todas las Categorías - Mercado Libre Colombia</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/index-modern.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        .page-header { background-color: white; padding: 24px 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.1); margin-bottom: 24px; }
-        .page-header-content { max-width: 1200px; margin: 0 auto; }
-        .page-header h1 { font-size: 24px; font-weight: 600; color: #333; }
-        .content-card { background: white; border-radius: 4px; padding: 24px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.12); min-height: 400px; display: flex; justify-content: center; align-items: center; color: #999;}
+        body {
+            background-color: #ebebeb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .cat-page-container {
+            max-width: 1200px;
+            margin: 28px auto 60px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .cat-hero-banner {
+            background: linear-gradient(135deg, #2b3377 0%, #151b4f 100%);
+            border-radius: 12px;
+            padding: 32px 36px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cat-hero-text h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .cat-hero-text p {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 20px;
+        }
+
+        .cat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+        }
+
+        .cat-card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            text-decoration: none;
+        }
+
+        .cat-icon-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .cat-card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0;
+            flex: 1;
+        }
+
+        .cat-card-arrow {
+            color: #94a3b8;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .cat-card:hover .cat-card-arrow {
+            transform: translateX(4px);
+            color: #3483fa;
+        }
+
+        .cat-sub-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .cat-sub-link {
+            font-size: 13.5px;
+            color: #475569;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 8px;
+            border-radius: 6px;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .cat-sub-link:hover {
+            background: #f8fafc;
+            color: #3483fa;
+        }
+
+        .cat-card-footer {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .btn-view-all-cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3483fa;
+            text-decoration: none;
+        }
+
+        .btn-view-all-cat:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .cat-hero-banner {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+            .cat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
-<body>
-    <header class="nav-header">
-        <div class="nav-container">
-            <div class="nav-top">
-                <a href="../../index.html" class="nav-brand">mercado libre</a>
-                <div class="nav-search">
-                    <input type="text" placeholder="Buscar productos, marcas y más...">
-                    <button>🔍</button>
-                </div>
+<body class="modern-index">
+
+    <!-- Header -->
+    <header class="ml-header" role="banner">
+        <div class="ml-header-container">
+            <div class="ml-header-top">
+                <a href="../../index.html" class="ml-logo" id="brandLogo" aria-label="Mercado Libre Colombia">
+                    <div class="ml-logo-badge">
+                        <i class="ph-fill ph-handshake" style="color: #2b3377; font-size: 22px;"></i>
+                    </div>
+                    <span class="ml-logo-text">mercado<br>libre</span>
+                </a>
+
+                <form action="../public/search.html" method="GET" class="ml-search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput"
+                        class="ml-search-input" 
+                        placeholder="Buscar productos, marcas y más..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" class="ml-search-btn" aria-label="Buscar">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.25rem;"></i>
+                    </button>
+                </form>
+
+                <a href="../user/subscriptions.html" class="ml-promo-pill">
+                    <span class="ml-promo-meli-logo">meli+</span>
+                    <span class="ml-promo-tag">DESDE <strong>$9.900</strong>/MES</span>
+                    <span class="ml-promo-shipping">
+                        <i class="ph-fill ph-truck" style="font-size: 14px;"></i> ENVÍOS GRATIS
+                    </span>
+                </a>
             </div>
-            <div class="nav-bottom">
-                <div class="nav-links">
-                    <a href="./categories.html">Categorías ⌄</a>
-                    <a href="../marketing/offers.html">Ofertas</a>
-                    <a href="../public/history.html">Historial</a>
-                    <a href="./supermarket.html">Supermercado</a>
-                    <a href="./fashion.html">Moda</a>
-                    <a href="../seller/publish.html">Vender</a>
-                    <a href="../public/help.html">Ayuda / PQR</a>
-                </div>
-                <div class="nav-user-links">
-                    <a href="../auth/register.html">Crea tu cuenta</a>
-                    <a href="../auth/login.html">Ingresa</a>
-                    <a href="../user/my-orders.html">Mis compras</a>
-                    <a href="../checkout/cart.html">🛒</a>
+
+            <div class="ml-header-bottom">
+                <a href="../../index.html" class="ml-location-box">
+                    <i class="ph ph-arrow-left" style="font-size: 18px; color: #333;"></i>
+                    <div class="ml-location-text">
+                        <span class="ml-location-city">Volver al inicio</span>
+                    </div>
+                </a>
+
+                <nav class="ml-nav-links" aria-label="Navegación">
+                    <a href="./categories.html" class="ml-nav-link" style="font-weight: 700; color: #000;">Categorías</a>
+                    <a href="../marketing/offers.html" class="ml-nav-link">Ofertas</a>
+                    <a href="../seller/coupons.html" class="ml-nav-link">Cupones</a>
+                    <a href="../public/search.html?category=supermarket" class="ml-nav-link">Supermercado</a>
+                    <a href="../public/search.html?category=fashion" class="ml-nav-link">Moda</a>
+                    <a href="../seller/publish.html" class="ml-nav-link">Vender</a>
+                    <a href="../public/help.html" class="ml-nav-link">Ayuda / PQR</a>
+                </nav>
+
+                <div class="ml-user-links" id="auth-links">
+                    <a href="../auth/register.html" class="ml-user-link">Crea tu cuenta</a>
+                    <a href="../auth/login.html" class="ml-user-link">Ingresa</a>
+                    <a href="../user/my-orders.html" class="ml-user-link">Mis compras</a>
+                    <a href="../checkout/cart.html" class="ml-cart-btn" aria-label="Carrito">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-counter ml-cart-counter" id="cartCounter">0</span>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="page-header-content">
-            <h1>CATEGORIES</h1>
+    <!-- Main Content -->
+    <main class="cat-page-container">
+        <!-- Hero Banner -->
+        <div class="cat-hero-banner">
+            <div class="cat-hero-text">
+                <h1>Categorías para comprar y vender</h1>
+                <p>Encuentra millones de productos organizados en nuestras categorías oficiales con envío gratis y garantía Mercado Libre.</p>
+            </div>
+            <div>
+                <i class="ph-fill ph-squares-four" style="font-size: 54px; color: #FFE600; opacity: 0.9;"></i>
+            </div>
         </div>
-    </div>
 
-    <main class="main-container">
-        <div class="content-card">
-            <h2>Página en construcción: categories.html</h2>
+        <!-- Categories Grid -->
+        <div class="cat-grid">
+
+            <!-- 1. Tecnología -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=technology" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #EBF3FF; color: #3483FA;">
+                        <i class="ph ph-laptop"></i>
+                    </div>
+                    <h2 class="cat-card-title">Tecnología</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=celulares" class="cat-sub-link">Celulares y Smartphones <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=computadores" class="cat-sub-link">Computación y Laptops <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=audifonos" class="cat-sub-link">Audio y Auriculares <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=smartwatch" class="cat-sub-link">Smartwatches y Wearables <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=technology" class="btn-view-all-cat">Ver todo en Tecnología <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 2. Moda -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=fashion" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #FDF2F8; color: #D1005A;">
+                        <i class="ph ph-t-shirt"></i>
+                    </div>
+                    <h2 class="cat-card-title">Moda y Calzado</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=tenis" class="cat-sub-link">Calzado y Zapatillas <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=ropa" class="cat-sub-link">Ropa para Hombre y Mujer <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=bolsos" class="cat-sub-link">Bolsos y Carteras <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=gafas" class="cat-sub-link">Gafas de sol y Accesorios <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=fashion" class="btn-view-all-cat">Ver todo en Moda <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 3. Supermercado -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=supermarket" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #ECFDF5; color: #00A650;">
+                        <i class="ph ph-basket"></i>
+                    </div>
+                    <h2 class="cat-card-title">Supermercado</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=cafe" class="cat-sub-link">Café y Bebidas <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=despensa" class="cat-sub-link">Despensa y Alimentos <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=chocolates" class="cat-sub-link">Dulces y Snacks <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=limpieza" class="cat-sub-link">Cuidado del Hogar <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=supermarket" class="btn-view-all-cat">Ver todo en Supermercado <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 4. Hogar y Muebles -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=home" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #FFFBEB; color: #D97706;">
+                        <i class="ph ph-armchair"></i>
+                    </div>
+                    <h2 class="cat-card-title">Hogar y Muebles</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=sillas" class="cat-sub-link">Sillas de oficina y ergonómicas <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=escritorios" class="cat-sub-link">Escritorios y Muebles <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=sabanas" class="cat-sub-link">Camas y Ropa de Cama <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=decoracion" class="cat-sub-link">Iluminación y Decoración <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=home" class="btn-view-all-cat">Ver todo en Hogar <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 5. Electrodomésticos -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=appliances" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #F3F4F6; color: #4B5563;">
+                        <i class="ph ph-plug"></i>
+                    </div>
+                    <h2 class="cat-card-title">Electrodomésticos</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=televisores" class="cat-sub-link">Televisores y Smart TV <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=freidoras" class="cat-sub-link">Freidoras de Aire y Cocina <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=neveras" class="cat-sub-link">Neveras y Refrigeración <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=lavadoras" class="cat-sub-link">Lavadoras y Secadoras <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=appliances" class="btn-view-all-cat">Ver todo en Electro <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 6. Deportes y Fitness -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=sports" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #EFF6FF; color: #2563EB;">
+                        <i class="ph ph-barbell"></i>
+                    </div>
+                    <h2 class="cat-card-title">Deportes y Fitness</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=bicicleta" class="cat-sub-link">Bicicletas y Ciclismo <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=mancuernas" class="cat-sub-link">Pesas y Máquinas de Ejercicio <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=futbol" class="cat-sub-link">Fútbol y Deportes de Pelota <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=camping" class="cat-sub-link">Camping y Aventura <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=sports" class="btn-view-all-cat">Ver todo en Deportes <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 7. Belleza y Cuidado Personal -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=beauty" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #FFF1F2; color: #E11D48;">
+                        <i class="ph ph-flower"></i>
+                    </div>
+                    <h2 class="cat-card-title">Belleza y Cuidado Personal</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=perfume" class="cat-sub-link">Perfumes y Fragancias <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=secador" class="cat-sub-link">Secadores y Planchas de Pelo <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=serum" class="cat-sub-link">Cuidado Facial y Serums <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=maquillaje" class="cat-sub-link">Maquillaje y Cosméticos <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=beauty" class="btn-view-all-cat">Ver todo en Belleza <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 8. Vehículos y Accesorios -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=vehicles" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #F5F3FF; color: #7C3AED;">
+                        <i class="ph ph-car"></i>
+                    </div>
+                    <h2 class="cat-card-title">Vehículos y Accesorios</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=casco" class="cat-sub-link">Cascos e Indumentaria de Moto <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=compresor" class="cat-sub-link">Herramientas y Llantas para Carro <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=luces" class="cat-sub-link">Luces y Alarmas <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=gps" class="cat-sub-link">GPS y Cámaras DVR <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=vehicles" class="btn-view-all-cat">Ver todo en Vehículos <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 9. Herramientas y Construcción -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=tools" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #FEF3C7; color: #B45309;">
+                        <i class="ph ph-wrench"></i>
+                    </div>
+                    <h2 class="cat-card-title">Herramientas</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=taladro" class="cat-sub-link">Taladros y Atornilladores <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=herramientas" class="cat-sub-link">Kits y Cajas de Herramientas <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=pulidora" class="cat-sub-link">Pulidoras y Sierras <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=soldador" class="cat-sub-link">Soldadores y Equipos <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=tools" class="btn-view-all-cat">Ver todo en Herramientas <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 10. Juegos y Juguetes -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=toys" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #FCE7F3; color: #DB2777;">
+                        <i class="ph ph-game-controller"></i>
+                    </div>
+                    <h2 class="cat-card-title">Juegos y Juguetes</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=lego" class="cat-sub-link">Bloques y Sets LEGO <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=hot+wheels" class="cat-sub-link">Pistas y Autos a Escala <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=nintendo" class="cat-sub-link">Consolas y Videojuegos <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=monopoly" class="cat-sub-link">Juegos de Mesa y Familia <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=toys" class="btn-view-all-cat">Ver todo en Juegos <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 11. Mascotas -->
+            <div class="cat-card">
+                <a href="../public/search.html?category=pets" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #ECFDF5; color: #059669;">
+                        <i class="ph ph-paw-print"></i>
+                    </div>
+                    <h2 class="cat-card-title">Mascotas</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../public/search.html?q=alimento+perro" class="cat-sub-link">Alimento para Perros Premium <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=rascador+gatos" class="cat-sub-link">Rascadores y Torres para Gatos <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=cama+perro" class="cat-sub-link">Camas y Casas Ortopédicas <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../public/search.html?q=arnes" class="cat-sub-link">Arneses y Juguetes Caninos <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../public/search.html?category=pets" class="btn-view-all-cat">Ver todo en Mascotas <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 12. Cupones y Beneficios -->
+            <div class="cat-card">
+                <a href="../seller/coupons.html" class="cat-card-header">
+                    <div class="cat-icon-badge" style="background: #FFFBEB; color: #F59E0B;">
+                        <i class="ph ph-ticket"></i>
+                    </div>
+                    <h2 class="cat-card-title">Cupones y Ofertas</h2>
+                    <i class="ph ph-caret-right cat-card-arrow"></i>
+                </a>
+                <ul class="cat-sub-list">
+                    <li><a href="../seller/coupons.html" class="cat-sub-link">Cupones de Descuento Activos <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../marketing/offers.html" class="cat-sub-link">Ofertas Relámpago del Día <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../user/subscriptions.html" class="cat-sub-link">Beneficios Meli+ <i class="ph ph-arrow-up-right"></i></a></li>
+                    <li><a href="../logistics/free-shipping.html" class="cat-sub-link">Envíos Gratis Nacionales <i class="ph ph-arrow-up-right"></i></a></li>
+                </ul>
+                <div class="cat-card-footer">
+                    <a href="../seller/coupons.html" class="btn-view-all-cat">Ver todos los Cupones <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
         </div>
     </main>
 
+    <!-- Scripts -->
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/meli-api.js"></script>
     <script src="../../js/api.js"></script>
+    <script src="../../js/cart.js"></script>
 </body>
 </html>

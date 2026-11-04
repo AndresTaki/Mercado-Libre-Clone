@@ -65,14 +65,96 @@
                 });
             }
 
-            // Filter by main category or subcategory
+    const CATEGORY_MAP = {
+        'tecnologia': 'technology',
+        'technology': 'technology',
+        'tech': 'technology',
+        'celulares': 'technology',
+        'smartphones': 'technology',
+        'computacion': 'technology',
+        'laptops': 'technology',
+        'audio': 'technology',
+        'videojuegos': 'technology',
+        'gaming': 'technology',
+
+        'moda': 'fashion',
+        'fashion': 'fashion',
+        'ropa': 'fashion',
+        'calzado': 'fashion',
+
+        'supermercado': 'supermarket',
+        'supermarket': 'supermarket',
+        'mercado': 'supermarket',
+        'alimentos': 'supermarket',
+        'despensa': 'supermarket',
+
+        'hogar': 'home',
+        'home': 'home',
+        'muebles': 'home',
+        'decoracion': 'home',
+
+        'electro': 'appliances',
+        'electrodomesticos': 'appliances',
+        'appliances': 'appliances',
+        'tvs': 'appliances',
+        'televisores': 'appliances',
+
+        'deportes': 'sports',
+        'sports': 'sports',
+        'fitness': 'sports',
+        'ejercicio': 'sports',
+        'bicicletas': 'sports',
+
+        'belleza': 'beauty',
+        'beauty': 'beauty',
+        'cuidado-personal': 'beauty',
+        'perfumes': 'beauty',
+
+        'vehiculos': 'vehicles',
+        'vehicles': 'vehicles',
+        'motos': 'vehicles',
+        'carros': 'vehicles',
+        'autos': 'vehicles',
+        'accesorios-vehiculos': 'vehicles',
+
+        'herramientas': 'tools',
+        'tools': 'tools',
+        'construccion': 'tools',
+        'ferreteria': 'tools',
+
+        'juegos': 'toys',
+        'juguetes': 'toys',
+        'toys': 'toys',
+        'bebes': 'toys',
+        'babies': 'toys',
+
+        'mascotas': 'pets',
+        'pets': 'pets',
+        'perros': 'pets',
+        'gatos': 'pets'
+    };
+
+    meliApi.CATEGORY_MAP = CATEGORY_MAP;
+
+            // Filter by main category or subcategory with bidirectional normalization
             if (category && category !== 'all') {
-                const catLower = category.toLowerCase().trim();
+                const raw = category.toLowerCase().trim();
+                const normalized = CATEGORY_MAP[raw] || raw;
                 results = results.filter(p => {
                     const c = (p.category || '').toLowerCase();
                     const sub = (p.subcategory || '').toLowerCase();
-                    return c === catLower || sub === catLower || c.includes(catLower) || sub.includes(catLower);
+                    return c === normalized || c === raw || sub === normalized || sub === raw ||
+                           c.includes(normalized) || sub.includes(normalized) ||
+                           c.includes(raw) || sub.includes(raw);
                 });
+
+                // Fallback search across title/description if direct match is empty
+                if (results.length === 0) {
+                    results = catalog.filter(p => {
+                        const text = `${p.title} ${p.brand || ''} ${p.category || ''} ${p.subcategory || ''} ${p.description || ''}`.toLowerCase();
+                        return text.includes(raw) || text.includes(normalized);
+                    });
+                }
             }
 
             if (subcategory) {
@@ -164,16 +246,18 @@
         // ----------------------------------------------------------------------
         getCategories() {
             return [
-                { id: 'technology', name: 'Tecnología', icon: 'ph-laptop', count: 18 },
-                { id: 'smartphones', name: 'Celulares y Teléfonos', icon: 'ph-device-mobile', count: 10 },
-                { id: 'laptops', name: 'Computación y Laptops', icon: 'ph-desktop', count: 8 },
-                { id: 'appliances', name: 'Electrodomésticos y TVs', icon: 'ph-television', count: 9 },
-                { id: 'audio', name: 'Audio y Video', icon: 'ph-headphones', count: 4 },
-                { id: 'gaming', name: 'Consolas y Videojuegos', icon: 'ph-game-controller', count: 5 },
-                { id: 'home', name: 'Hogar y Muebles', icon: 'ph-armchair', count: 6 },
-                { id: 'fashion', name: 'Ropa y Calzado', icon: 'ph-t-shirt', count: 5 },
-                { id: 'supermarket', name: 'Supermercado', icon: 'ph-shopping-bag', count: 4 },
-                { id: 'beauty', name: 'Belleza y Cuidado Personal', icon: 'ph-sparkle', count: 3 }
+                { id: 'technology', name: 'Tecnología', icon: 'ph-laptop', count: 40 },
+                { id: 'fashion', name: 'Moda y Calzado', icon: 'ph-t-shirt', count: 12 },
+                { id: 'supermarket', name: 'Supermercado', icon: 'ph-basket', count: 15 },
+                { id: 'home', name: 'Hogar y Muebles', icon: 'ph-armchair', count: 10 },
+                { id: 'appliances', name: 'Electrodomésticos', icon: 'ph-plug', count: 12 },
+                { id: 'sports', name: 'Deportes y Fitness', icon: 'ph-barbell', count: 8 },
+                { id: 'beauty', name: 'Belleza y Cuidado', icon: 'ph-flower', count: 9 },
+                { id: 'vehicles', name: 'Vehículos y Accesorios', icon: 'ph-car', count: 7 },
+                { id: 'tools', name: 'Herramientas', icon: 'ph-wrench', count: 6 },
+                { id: 'toys', name: 'Juegos y Juguetes', icon: 'ph-game-controller', count: 8 },
+                { id: 'pets', name: 'Mascotas', icon: 'ph-paw-print', count: 6 },
+                { id: 'coupons', name: 'Cupones & Ofertas', icon: 'ph-ticket', count: 14 }
             ];
         },
 
@@ -278,6 +362,9 @@
     // Expose globally
     if (typeof window !== 'undefined') {
         window.meliApi = meliApi;
+    }
+    if (typeof global !== 'undefined') {
+        global.meliApi = meliApi;
     }
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = { meliApi };

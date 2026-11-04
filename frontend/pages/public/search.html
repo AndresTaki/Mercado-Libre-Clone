@@ -680,14 +680,32 @@
                 <div class="filter-option" onclick="filterByCategory('fashion')">
                     <i class="ph ph-t-shirt"></i> Moda
                 </div>
-                <div class="filter-option" onclick="filterByCategory('home')">
-                    <i class="ph ph-armchair"></i> Hogar & Muebles
-                </div>
                 <div class="filter-option" onclick="filterByCategory('supermarket')">
                     <i class="ph ph-basket"></i> Supermercado
                 </div>
+                <div class="filter-option" onclick="filterByCategory('home')">
+                    <i class="ph ph-armchair"></i> Hogar & Muebles
+                </div>
+                <div class="filter-option" onclick="filterByCategory('appliances')">
+                    <i class="ph ph-plug"></i> Electrodomésticos
+                </div>
+                <div class="filter-option" onclick="filterByCategory('sports')">
+                    <i class="ph ph-barbell"></i> Deportes & Fitness
+                </div>
                 <div class="filter-option" onclick="filterByCategory('beauty')">
                     <i class="ph ph-flower"></i> Belleza
+                </div>
+                <div class="filter-option" onclick="filterByCategory('vehicles')">
+                    <i class="ph ph-car"></i> Vehículos
+                </div>
+                <div class="filter-option" onclick="filterByCategory('tools')">
+                    <i class="ph ph-wrench"></i> Herramientas
+                </div>
+                <div class="filter-option" onclick="filterByCategory('toys')">
+                    <i class="ph ph-game-controller"></i> Juegos & Juguetes
+                </div>
+                <div class="filter-option" onclick="filterByCategory('pets')">
+                    <i class="ph ph-paw-print"></i> Mascotas
                 </div>
             </div>
 
@@ -956,13 +974,43 @@
             const inputTop = document.getElementById('search-input-top');
             const breadcrumbEl = document.getElementById('search-breadcrumb');
 
+            const categoryLabels = {
+                'technology': 'Tecnología y Electrónica',
+                'tecnologia': 'Tecnología y Electrónica',
+                'fashion': 'Moda y Calzado',
+                'moda': 'Moda y Calzado',
+                'supermarket': 'Supermercado y Despensa',
+                'supermercado': 'Supermercado y Despensa',
+                'home': 'Hogar y Muebles',
+                'hogar': 'Hogar y Muebles',
+                'appliances': 'Electrodomésticos y Climatización',
+                'electro': 'Electrodomésticos y Climatización',
+                'electrodomesticos': 'Electrodomésticos y Climatización',
+                'sports': 'Deportes y Fitness',
+                'deportes': 'Deportes y Fitness',
+                'beauty': 'Belleza y Cuidado Personal',
+                'belleza': 'Belleza y Cuidado Personal',
+                'vehicles': 'Vehículos y Accesorios',
+                'vehiculos': 'Vehículos y Accesorios',
+                'tools': 'Herramientas y Construcción',
+                'herramientas': 'Herramientas y Construcción',
+                'toys': 'Juegos y Juguetes',
+                'juegos': 'Juegos y Juguetes',
+                'juguetes': 'Juegos y Juguetes',
+                'pets': 'Mascotas',
+                'mascotas': 'Mascotas'
+            };
+
             if (activeQuery) {
                 titleEl.textContent = activeQuery;
                 inputTop.value = activeQuery;
                 breadcrumbEl.textContent = `Inicio > Búsqueda > ${activeQuery}`;
+                document.title = `${activeQuery} - Mercado Libre`;
             } else if (activeCategory) {
-                titleEl.textContent = `Categoría: ${activeCategory}`;
-                breadcrumbEl.textContent = `Inicio > Categorías > ${activeCategory}`;
+                const niceTitle = categoryLabels[activeCategory.toLowerCase()] || activeCategory;
+                titleEl.textContent = niceTitle;
+                breadcrumbEl.textContent = `Inicio > Categorías > ${niceTitle}`;
+                document.title = `${niceTitle} - Mercado Libre`;
             } else {
                 titleEl.textContent = "Catálogo General";
                 breadcrumbEl.textContent = `Inicio > Catálogo de Productos`;

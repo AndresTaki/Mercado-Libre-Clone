@@ -57,6 +57,7 @@ const salesApi = {
     // Reference to meliApi engine
     getMeliApi() {
         if (typeof window !== 'undefined' && window.meliApi) return window.meliApi;
+        if (typeof global !== 'undefined' && global.meliApi) return global.meliApi;
         try {
             if (typeof require !== 'undefined') {
                 const m = require('./meli-api.js');
@@ -69,6 +70,7 @@ const salesApi = {
     // Reference to current active catalog
     getCatalog() {
         if (typeof window !== 'undefined' && window.MELI_CATALOG) return window.MELI_CATALOG;
+        if (typeof global !== 'undefined' && global.MELI_CATALOG) return global.MELI_CATALOG;
         try {
             if (typeof require !== 'undefined') {
                 const c = require('./catalog.js');
@@ -121,8 +123,23 @@ const salesApi = {
             list = list.filter(p => p.title.toLowerCase().includes(q) || (p.brand && p.brand.toLowerCase().includes(q)));
         }
         if (category) {
-            const c = category.toLowerCase();
-            list = list.filter(p => (p.category || '').toLowerCase().includes(c));
+            const meli = this.getMeliApi();
+            const map = (meli && meli.CATEGORY_MAP) ? meli.CATEGORY_MAP : {
+                'tecnologia': 'technology', 'moda': 'fashion', 'supermercado': 'supermarket',
+                'hogar': 'home', 'electro': 'appliances', 'electrodomesticos': 'appliances',
+                'deportes': 'sports', 'belleza': 'beauty', 'vehiculos': 'vehicles',
+                'herramientas': 'tools', 'juegos': 'toys', 'juguetes': 'toys', 'mascotas': 'pets'
+            };
+            const raw = category.toLowerCase().trim();
+            const norm = map[raw] || raw;
+            list = list.filter(p => {
+                const c = (p.category || '').toLowerCase();
+                const sub = (p.subcategory || '').toLowerCase();
+                return c === norm || c === raw || sub === norm || sub === raw || c.includes(norm) || sub.includes(norm) || c.includes(raw) || sub.includes(raw);
+            });
+            if (list.length === 0) {
+                list = catalog.filter(p => `${p.title} ${p.brand || ''} ${p.category || ''} ${p.subcategory || ''}`.toLowerCase().includes(raw) || `${p.title} ${p.brand || ''} ${p.category || ''} ${p.subcategory || ''}`.toLowerCase().includes(norm));
+            }
         }
         return list.slice(0, limit);
     },
@@ -221,10 +238,14 @@ const salesApi = {
     }
 };
 
-// Expose globally to window and modules
+// Expose globally to window, global and modules
 if (typeof window !== 'undefined') {
     window.salesApi = salesApi;
     window.httpClient = httpClient;
+}
+if (typeof global !== 'undefined') {
+    global.salesApi = salesApi;
+    global.httpClient = httpClient;
 }
 
 if (typeof module !== 'undefined' && module.exports) {

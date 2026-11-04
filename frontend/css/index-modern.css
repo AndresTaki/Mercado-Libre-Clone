@@ -203,18 +203,15 @@ body.modern-index {
 }
 
 /* Bottom Row: Navigation links & user session */
+/* Bottom Row: Navigation links & user session */
 .ml-header-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 13.5px;
     gap: 16px;
-    overflow-x: auto;
-    scrollbar-width: none; /* Hide scrollbar for clean UI */
-}
-
-.ml-header-bottom::-webkit-scrollbar {
-    display: none;
+    overflow: visible;
+    position: relative;
 }
 
 .ml-location-box {
@@ -297,22 +294,39 @@ body.modern-index {
     left: 0;
     background: #2b3377;
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-dropdown);
-    min-width: 240px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    min-width: 250px;
     padding: 8px 0;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-    transition: all var(--transition);
-    z-index: 1000;
+    display: none;
+    z-index: 99999;
     max-height: 480px;
     overflow-y: auto;
 }
 
-.ml-dropdown-container:hover .ml-dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+.ml-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+}
+
+.ml-dropdown-container:hover .ml-dropdown-menu,
+.ml-dropdown-container:focus-within .ml-dropdown-menu {
+    display: block;
+    animation: mlDropdownFade 0.15s ease-out;
+}
+
+@keyframes mlDropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .ml-dropdown-menu a {
@@ -1578,6 +1592,10 @@ body.modern-index {
 }
 
 @media (max-width: 768px) {
+    .ml-dropdown-menu {
+        display: none !important;
+    }
+
     body.modern-index {
         padding-bottom: 64px;
     }

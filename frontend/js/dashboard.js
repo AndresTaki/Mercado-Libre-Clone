@@ -69,8 +69,7 @@ async function loadProducts() {
     try {
         let products = [];
         const currentPath = window.location.pathname.toLowerCase();
-        let category = 'general';
-        if (currentPath.includes('supermarket')) category = 'groceries';
+        if (currentPath.includes('supermarket')) category = 'supermarket';
         if (currentPath.includes('fashion')) category = 'fashion';
         if (currentPath.includes('technology')) category = 'technology';
 
