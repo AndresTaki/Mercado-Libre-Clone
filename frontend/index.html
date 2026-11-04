@@ -16,8 +16,8 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/index-modern.css">
+    <link rel="stylesheet" href="./css/style.css?v=2.5">
+    <link rel="stylesheet" href="./css/index-modern.css?v=2.5">
 </head>
 <body class="modern-index">
 
@@ -1124,6 +1124,29 @@
         const nextBtn = document.getElementById('heroNextBtn');
         if (prevBtn) prevBtn.addEventListener('click', prevSlide);
         if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+        // Mobile touch swipe gesture support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const heroSliderEl = document.getElementById('heroSlider');
+        if (heroSliderEl) {
+            heroSliderEl.addEventListener('touchstart', e => {
+                if (e.changedTouches && e.changedTouches[0]) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }
+            }, { passive: true });
+            heroSliderEl.addEventListener('touchend', e => {
+                if (e.changedTouches && e.changedTouches[0]) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    const diff = touchStartX - touchEndX;
+                    if (diff > 45) {
+                        nextSlide();
+                    } else if (diff < -45) {
+                        prevSlide();
+                    }
+                }
+            }, { passive: true });
+        }
 
         resetHeroTimer();
 

@@ -1174,9 +1174,15 @@ body.modern-index {
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
     .ml-hero-slider {
         height: 280px;
+    }
+    .ml-hero-arrow {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
     }
     .ml-hero-image-wrap img {
         max-width: 280px;
@@ -1195,17 +1201,27 @@ body.modern-index {
 @media (max-width: 768px) {
     /* Header mobile navigation */
     .ml-header {
-        padding: 8px 12px;
+        padding: 8px 12px 6px !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1000 !important;
+    }
+    .ml-header-container {
+        padding: 0 !important;
+        gap: 6px !important;
     }
     .ml-header-top {
-        gap: 8px;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
     }
     .ml-logo-badge,
     .ml-logo-box,
     .ml-logo-icon {
         width: 38px !important;
         height: 30px !important;
-        border-radius: 10px !important;
+        border-radius: 8px !important;
     }
     .ml-logo-badge i,
     .ml-logo-box i,
@@ -1219,267 +1235,450 @@ body.modern-index {
         display: none !important;
     }
     .ml-search-form {
-        height: 40px;
-        max-width: none;
+        flex: 1 !important;
+        height: 38px !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border-radius: 6px !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
     }
     .ml-search-input {
-        font-size: 13.5px;
-        padding: 0 12px;
+        font-size: 13px !important;
+        padding: 0 10px !important;
     }
     .ml-search-btn {
-        width: 42px;
-        font-size: 1.1rem;
+        width: auto !important;
+        padding: 0 12px !important;
+        font-size: 1.1rem !important;
     }
 
     /* Swipeable horizontal bottom bar */
     .ml-header-bottom {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-top: 6px;
-        gap: 12px;
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        padding: 2px 0 4px 0 !important;
+        gap: 10px !important;
+        width: 100% !important;
     }
     .ml-header-bottom::-webkit-scrollbar {
-        display: none;
+        display: none !important;
     }
     .ml-location-box {
-        flex-shrink: 0;
-        font-size: 12px;
-        gap: 6px;
+        flex-shrink: 0 !important;
+        font-size: 11.5px !important;
+        gap: 4px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        color: #333 !important;
+        cursor: pointer !important;
     }
     .ml-location-city {
-        font-size: 12.5px;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        color: #1a1a1a !important;
     }
     .ml-nav-links {
-        display: flex;
-        flex-shrink: 0;
-        gap: 12px;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        gap: 8px !important;
     }
     .ml-nav-link {
-        white-space: nowrap;
-        font-size: 12.5px;
-        padding: 4px 6px;
+        white-space: nowrap !important;
+        font-size: 12px !important;
+        padding: 2px 4px !important;
+        color: #333 !important;
+        font-weight: 500 !important;
     }
     .ml-user-links {
-        margin-left: auto;
-        flex-shrink: 0;
-        gap: 10px;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        gap: 8px !important;
+        margin-left: auto !important;
     }
     .ml-user-link {
-        font-size: 12px;
+        font-size: 11.5px !important;
+        color: #333 !important;
+        white-space: nowrap !important;
     }
 
-    /* Hero Carousel for phones */
+    /* Hero Carousel for phones - NEVER cramped or cut off */
     .ml-hero-slider {
-        height: 220px;
+        height: auto !important;
+        min-height: 250px !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+    .ml-hero-slide {
+        min-height: 250px !important;
+        height: auto !important;
+        padding: 20px 16px 36px 16px !important;
+        display: flex !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
     }
     .ml-hero-content {
-        padding: 0 16px;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
     .ml-hero-image-wrap {
         display: none !important;
     }
     .ml-hero-text {
-        max-width: 100%;
+        max-width: 100% !important;
     }
     .ml-hero-tag {
-        font-size: 10.5px;
-        padding: 3px 8px;
-        margin-bottom: 8px;
+        font-size: 10.5px !important;
+        padding: 3px 8px !important;
+        margin-bottom: 8px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
     }
     .ml-hero-title {
-        font-size: 21px;
-        line-height: 1.15;
-        margin-bottom: 8px;
-        letter-spacing: -0.5px;
+        font-size: 21px !important;
+        line-height: 1.15 !important;
+        margin: 0 0 8px 0 !important;
+        letter-spacing: -0.5px !important;
     }
     .ml-hero-desc {
-        font-size: 12px;
-        margin-bottom: 12px;
-        line-height: 1.35;
-        display: -webkit-box;
-        line-clamp: 2;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        font-size: 12px !important;
+        margin: 0 0 12px 0 !important;
+        line-height: 1.35 !important;
+        display: -webkit-box !important;
+        line-clamp: 2 !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        max-width: 95% !important;
     }
     .ml-hero-btn {
-        padding: 8px 18px;
-        font-size: 12.5px;
+        padding: 9px 18px !important;
+        font-size: 12.5px !important;
+        border-radius: 9999px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
     }
     .ml-hero-arrow {
         display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
     }
     .ml-hero-dots {
-        bottom: 8px;
+        bottom: 8px !important;
+        z-index: 10 !important;
     }
     .ml-hero-dot {
-        width: 7px;
-        height: 7px;
+        width: 7px !important;
+        height: 7px !important;
     }
     .ml-hero-dot.active {
-        width: 22px;
+        width: 22px !important;
     }
 
-    /* Swipeable Payment Bar */
+    /* Authentic Mercado Libre Mobile Payment & Benefits Bar (Horizontal Swipeable Chips) */
+    .ml-payment-bar-wrap {
+        margin: 12px auto 20px auto !important;
+        padding: 0 12px !important;
+        position: relative !important;
+        z-index: 5 !important;
+    }
     .ml-payment-bar {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 10px;
-        gap: 10px;
-        margin: 12px auto;
-        border-radius: var(--radius-sm);
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-snap-type: x mandatory !important;
+        scrollbar-width: none !important;
+        gap: 10px !important;
+        padding: 4px 2px 10px 2px !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
     }
     .ml-payment-bar::-webkit-scrollbar {
-        display: none;
+        display: none !important;
     }
-    .ml-payment-col {
-        min-width: 220px;
-        flex-shrink: 0;
-        scroll-snap-align: start;
-        border-right: none;
-        background: #f8fafc;
-        padding: 10px 14px;
-        border-radius: var(--radius-sm);
+    .ml-payment-item {
+        flex: 0 0 auto !important;
+        min-width: 190px !important;
+        max-width: 220px !important;
+        background: white !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        scroll-snap-align: start !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        text-decoration: none !important;
+        color: inherit !important;
+        transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+    }
+    .ml-payment-item:hover, .ml-payment-item:active {
+        background: #FAFAFA !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08) !important;
+    }
+    .ml-payment-icon {
+        font-size: 24px !important;
+        color: var(--meli-blue) !important;
+        flex-shrink: 0 !important;
+    }
+    .ml-payment-info {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .ml-payment-title {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: #1e293b !important;
+        line-height: 1.2 !important;
+        margin-bottom: 2px !important;
+        white-space: nowrap !important;
+    }
+    .ml-payment-sub {
+        font-size: 11px !important;
+        color: #64748b !important;
+        font-weight: 500 !important;
+        white-space: nowrap !important;
     }
     .ml-payment-cta {
-        min-width: 180px;
-        flex-shrink: 0;
-        scroll-snap-align: start;
-        border-top: none;
-        background: #f1f5f9;
-        border-radius: var(--radius-sm);
+        flex: 0 0 auto !important;
+        min-width: 140px !important;
+        background: #F1F5F9 !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 10px !important;
+        padding: 12px 16px !important;
+        scroll-snap-align: start !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        color: var(--meli-blue) !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+    }
+
+    /* Categories Carousel on Mobile */
+    .ml-categories-section {
+        margin: 16px auto 24px auto !important;
+        padding: 0 12px !important;
+    }
+    .ml-categories-carousel {
+        display: flex !important;
+        gap: 12px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-snap-type: x mandatory !important;
+        scrollbar-width: none !important;
+        padding: 4px 2px 12px 2px !important;
+    }
+    .ml-categories-carousel::-webkit-scrollbar {
+        display: none !important;
+    }
+    .ml-category-bubble {
+        flex: 0 0 68px !important;
+        min-width: 68px !important;
+        scroll-snap-align: start !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+    .ml-bubble-icon {
+        width: 56px !important;
+        height: 56px !important;
+        border-radius: 50% !important;
+        font-size: 24px !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+    }
+    .ml-bubble-title {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        margin-top: 6px !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        word-break: break-word !important;
     }
 
     /* Product Grids 2-Columns on Mobile */
     .ml-product-section {
-        margin: 20px auto;
-        padding: 0 10px;
+        margin: 18px auto !important;
+        padding: 0 10px !important;
     }
     .ml-section-header {
-        margin-bottom: 10px;
+        margin-bottom: 10px !important;
     }
     .ml-section-title {
-        font-size: 16px;
+        font-size: 16px !important;
     }
     .ml-section-link {
-        font-size: 12px;
+        font-size: 12px !important;
     }
     .ml-product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
     }
     .ml-card {
-        border-radius: 8px;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        background: white !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
     }
     .ml-card-img-box {
-        height: 145px;
-        padding: 8px;
+        height: 140px !important;
+        padding: 8px !important;
+    }
+    .ml-card-img-box img {
+        max-height: 124px !important;
     }
     .ml-card-body {
-        padding: 10px;
+        padding: 8px 10px 10px 10px !important;
     }
     .ml-card-title {
-        font-size: 12.5px;
-        height: 32px;
-        line-height: 1.3;
-        line-clamp: 2;
-        -webkit-line-clamp: 2;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        margin-bottom: 6px;
+        font-size: 12px !important;
+        height: 30px !important;
+        line-height: 1.25 !important;
+        line-clamp: 2 !important;
+        -webkit-line-clamp: 2 !important;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        margin-bottom: 4px !important;
     }
     .ml-price-old {
-        font-size: 11px;
+        font-size: 10.5px !important;
     }
     .ml-discount-tag {
-        font-size: 10.5px;
-        padding: 1px 4px;
+        font-size: 10px !important;
+        padding: 1px 4px !important;
     }
     .ml-price-main {
-        font-size: 19px;
-        letter-spacing: -0.3px;
+        font-size: 18px !important;
+        letter-spacing: -0.3px !important;
+        margin-bottom: 2px !important;
     }
     .ml-installments {
-        font-size: 10.5px;
-        margin-bottom: 6px;
+        font-size: 10px !important;
+        margin-bottom: 4px !important;
     }
     .ml-shipping-full {
-        font-size: 10.5px;
-        margin-bottom: 8px;
+        font-size: 10px !important;
+        margin-bottom: 6px !important;
     }
     .ml-btn-add-cart {
-        padding: 7px 10px;
-        font-size: 11.5px;
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+        border-radius: 6px !important;
     }
 
     /* VIP Meli+ on Mobile */
     .ml-vip-section {
-        margin: 20px auto;
-        padding: 0 10px;
+        margin: 18px auto !important;
+        padding: 0 10px !important;
     }
     .ml-vip-banner-box {
-        padding: 20px 16px;
-        border-radius: 12px;
+        padding: 18px 14px !important;
+        border-radius: 12px !important;
     }
     .ml-vip-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
     }
     .ml-vip-header h3 {
-        font-size: 19px;
+        font-size: 18px !important;
     }
     .ml-vip-btn {
-        width: 100%;
-        text-align: center;
-        justify-content: center;
-        padding: 10px 16px;
-        font-size: 13px;
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        padding: 10px 16px !important;
+        font-size: 13px !important;
     }
     .ml-vip-perks {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-top: 16px;
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+        margin-top: 14px !important;
     }
     .ml-vip-perk-card {
-        padding: 12px 14px;
+        padding: 10px 12px !important;
+    }
+    .ml-vip-perk-title {
+        font-size: 13.5px !important;
+    }
+    .ml-vip-perk-desc {
+        font-size: 11.5px !important;
     }
 
     /* Footer on Mobile */
     .ml-footer {
-        padding: 24px 12px 16px;
+        padding: 20px 12px 14px !important;
+        margin-top: 30px !important;
     }
     .ml-footer-trust-row {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding-bottom: 20px !important;
+        margin-bottom: 20px !important;
     }
     .ml-footer-links-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        padding-bottom: 20px !important;
+    }
+    .ml-footer-col h4 {
+        margin-bottom: 8px !important;
+    }
+    .ml-footer-copy {
+        font-size: 11px !important;
+        padding-top: 14px !important;
     }
 
     /* Toast for Mobile */
     .ml-toast {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        padding: 10px 14px;
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 64px !important;
+        padding: 10px 14px !important;
+    }
+}
+
+/* SMARTPHONES NARROW (≤ 520px) */
+@media (max-width: 520px) {
+    .ml-user-links {
+        display: none !important; /* Mobile bottom nav has user links */
+    }
+    .ml-header-bottom {
+        gap: 8px !important;
+    }
+    .ml-payment-item {
+        min-width: 175px !important;
+        padding: 10px 12px !important;
     }
 }
 
 /* VERY SMALL SCREENS (≤ 360px) */
 @media (max-width: 360px) {
     .ml-product-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
     }
     .ml-card-img-box {
-        height: 180px;
+        height: 180px !important;
     }
 }
 

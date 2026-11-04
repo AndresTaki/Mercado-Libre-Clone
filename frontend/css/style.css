@@ -1757,6 +1757,127 @@ body {
         min-width: 220px !important;
         height: 220px !important;
     }
+
+    /* --- Product Detail Page on Mobile --- */
+    .product-page-container {
+        padding: 0 10px !important;
+        margin: 12px auto 40px !important;
+    }
+    .product-sheet {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        padding: 16px 12px !important;
+        border-radius: 8px !important;
+    }
+    .gallery-thumbs {
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        order: 2 !important;
+        padding-bottom: 4px !important;
+        gap: 8px !important;
+    }
+    .gallery-thumbs::-webkit-scrollbar {
+        display: none !important;
+    }
+    .thumb-btn {
+        width: 58px !important;
+        height: 58px !important;
+        flex-shrink: 0 !important;
+    }
+    .main-image-viewport {
+        height: 280px !important;
+        order: 1 !important;
+        padding: 10px !important;
+    }
+    .product-info-column {
+        order: 3 !important;
+        padding: 0 !important;
+    }
+    .product-info-column h1 {
+        font-size: 20px !important;
+        line-height: 1.25 !important;
+    }
+    .product-buy-box {
+        order: 4 !important;
+        width: 100% !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        padding: 16px 14px !important;
+        margin-top: 10px !important;
+    }
+
+    /* --- My Orders Page on Mobile --- */
+    .orders-page-container {
+        padding: 0 12px !important;
+        margin: 14px auto 60px !important;
+    }
+    .orders-header-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+    .orders-header-row h1 {
+        font-size: 22px !important;
+    }
+    .orders-search-input {
+        width: 100% !important;
+        font-size: 14px !important;
+    }
+    .orders-tabs {
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        gap: 6px !important;
+        margin-bottom: 16px !important;
+    }
+    .orders-tabs::-webkit-scrollbar {
+        display: none !important;
+    }
+    .order-tab {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+    .order-card {
+        border-radius: 8px !important;
+        margin-bottom: 14px !important;
+    }
+    .order-card-header {
+        padding: 12px 14px !important;
+        font-size: 12px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+    }
+    .order-card-body {
+        padding: 16px 14px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+    }
+    .order-item-row {
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .order-item-row img {
+        width: 64px !important;
+        height: 64px !important;
+        flex-shrink: 0 !important;
+    }
+    .order-actions {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+    .order-actions a, .order-actions button {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        padding: 10px 14px !important;
+        box-sizing: border-box !important;
+    }
 }
 
 /* Extra Small Phones (≤ 360px) */
