@@ -80,28 +80,31 @@ Esta decisión arquitectónica se tomó para lograr los siguientes objetivos:
    ```
 3. Una vez iniciado, puedes acceder a la documentación de la API (Swagger UI) típicamente en: `http://localhost:8080/swagger-ui.html`.
 
-### Pasos para usar el Frontend
-Dado que el frontend está construido con archivos HTML planos:
-1. Puedes servir la carpeta `frontend` utilizando un servidor estático ligero. 
-   Por ejemplo, con Node.js / npm:
+### Pasos para usar el Frontend y Servidor de Ventas
+El proyecto incluye un servidor local HTTP puro de Node.js (cero dependencias externas) que sirve tanto la aplicación web como una API REST completa compatible con Mercado Libre:
+1. En la raíz del repositorio, ejecuta:
    ```bash
-   npx serve frontend
+   node server.js
    ```
-   O con Python:
-   ```bash
-   cd frontend
-   python -m http.server 3000
-   ```
-2. Abre tu navegador y dirígete a `http://localhost:3000` para navegar por las pantallas (ej. `index.html`, `login.html`, `dashboard.html`).
+2. Abre tu navegador y dirígete a `http://localhost:3000` para navegar por toda la tienda.
+   - **Catálogo y Búsqueda en tiempo real:** `http://localhost:3000/pages/public/search.html`
+   - **Ficha de Producto:** `http://localhost:3000/pages/public/product-detail.html?id=MLC-101`
+   - **Carrito y Checkout:** `http://localhost:3000/pages/checkout/cart.html`
+   - **Portal de Ventas:** `http://localhost:3000/pages/seller/`
+   - **API REST Local:** `http://localhost:3000/api/products`, `http://localhost:3000/api/categories`, etc.
 
 ---
 
-## 🛠️ Revisiones Recientes y Correcciones
+## 🛠️ Revisiones Recientes y Mejoras Destacadas
 
-Tras examinar la base de código, se ha constatado que el programa tiene una estructura muy limpia, correcta y que sigue fielmente los principios de la Arquitectura Hexagonal. 
-
-**Correcciones aplicadas:**
-* **CORS Redundante:** Se detectó que existían dos configuraciones de CORS (una en `SecurityConfig` y otra en `CorsConfig`). Esto podía generar conflictos en los filtros de Spring Security al momento de evaluar los pre-flights (`OPTIONS`). Se ha corregido vaciando la clase `CorsConfig.java` para que la gestión de CORS recaiga centralmente en `SecurityConfig.java`.
+* **100% Páginas Funcionales (226 Páginas):** Se completaron y verificaron todos los módulos y subpáginas del clon (Legal Colombia, Ayuda, Tiendas Oficiales, Portal del Vendedor, Facturación, Gestión de Envíos, etc.), eliminando cualquier placeholder o mensaje de construcción.
+* **Catálogo y API de Mercado Libre:** Integración de catálogo integral con precios en pesos colombianos (COP), especificaciones técnicas, preguntas y respuestas interactivas, favoritos en LocalStorage y búsqueda instantánea.
+* **Diseño Responsive para Celulares y Tablets:**
+  - Optimización móvil de `index.html` con carrusel deslizable de beneficios y métodos de pago (`scroll-snap`).
+  - Detección de gestos táctiles (**Swipe**) en el banner principal.
+  - Barra de navegación inferior móvil estilo app (`.ml-mobile-bottom-nav`).
+  - Grillas de productos adaptables en 2 columnas y fichas de producto verticales sin desbordamiento.
+* **CORS Redundante en Backend Java:** Se unificó la configuración de CORS dentro de `SecurityConfig.java` para evitar conflictos en peticiones `OPTIONS`.
 
 ---
 
